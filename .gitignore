@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Notebooks / Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Build artifacts of the patched MAgent2 engine
+*.so
+*.dylib
+*.dll
+battle_zones/battle_zones/csrc/**/*.o
+
+# Experiment outputs (policies, gifs, metrics, logs)
+outputs/
+*.pt
+*.gif
+*.png
+*.log
+wandb/
+runs/
+
+# Kaggle
+.kaggle/
+
+# OS junk
+.DS_Store
+__MACOSX/
+Thumbs.db
