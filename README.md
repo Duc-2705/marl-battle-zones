@@ -14,14 +14,21 @@ Course assignment: `description.pdf` (AAAI-20 style, 8-page IEEE report, teams o
 ├── description.pdf          # assignment statement
 ├── starter_kit.ipynb        # official starting kit (IPPO vs random, 10 min/setting)
 ├── battle_zones/            # pip-installable environment (patched MAgent2 engine)
+│   ├── setup.py
 │   └── battle_zones/
 │       ├── env.py           # PettingZoo ParallelEnv, mirrored blue team
 │       ├── zones.py         # easy layout + hard random zone distribution
 │       ├── engine.py        # builds csrc with g++ on install / first import
 │       └── csrc/            # MAgent2 0.3.4 engine + [battle_zones] recover_map patch
-└── notebooks/
-    ├── A_value_based.ipynb  # VDN (+ self-play)
-    └── A_policy_based.ipynb # MAPPO (+ self-play)
+├── notebooks/
+│   ├── A_value_based.ipynb  # VDN (+ self-play)
+│   ├── A_policy_based.ipynb # MAPPO (+ self-play)
+│   └── src/                 # jupytext sources used to build the notebooks
+└── scripts/
+    ├── build_notebooks.py   # src/*.py -> notebooks/A_*.ipynb
+    ├── smoke_kit.py         # environment smoke test
+    ├── smoke_notebooks.sh   # tiny-budget run of both notebooks
+    └── wsl_setup.sh         # venv + install + smoke test (WSL/Linux)
 ```
 
 ## Setup
@@ -52,9 +59,43 @@ print(env.get_stats())                          # alive, kills, deaths, winner
 
 ## Notebooks
 
-Each notebook is self-contained and runs top-to-bottom on Kaggle (GPU + Internet).
-Hardware budget: **60 minutes of training per notebook** for both settings together.
-Artifacts: `<algo>_easy.pt`, `<algo>_hard.pt` (TorchScript `obs -> logits`), `results_A.json`.
+| Notebook | Algorithm | Self-play |
+|---|---|---|
+| `notebooks/A_value_based.ipynb` | **VDN** (value decomposition, replay + target net) | frozen Q snapshots |
+| `notebooks/A_policy_based.ipynb` | **MAPPO** (centralised critic, CTDE) | frozen actor snapshots |
+
+Both are self-contained, run top-to-bottom, train on `easy` and `hard`, export
+`<algo>_easy.pt` / `<algo>_hard.pt` (TorchScript `obs -> logits`) and write
+`results_A.json` with the official evaluation table.
+
+### Run on Kaggle
+
+1. Upload the notebook to Kaggle; set **Accelerator = GPU** and **Internet = On**.
+2. Add data: attach the course `battle-zones` dataset (any layout where
+   `*/battle_zones/setup.py` exists), or upload the `battle_zones/` folder from this repo
+   as a dataset.
+3. Run all. Outputs land in `/kaggle/working`.
+
+Training uses a fixed schedule (`BZ_MAX_ITERS` / `BZ_MAX_ENV_STEPS`) plus a wall-clock
+guard (`CFG["total_train_minutes"]`, 54 min by default). If the guard cuts a run short,
+lower the schedule so that runs stay reproducible.
+
+### Build from source
+
+The notebooks are assembled from `notebooks/src/` (jupytext percent format):
+
+```bash
+pip install jupytext
+python scripts/build_notebooks.py          # -> notebooks/A_*.ipynb
+```
+
+### Local smoke test (WSL / Linux)
+
+```bash
+bash scripts/wsl_setup.sh                  # venv + env + environment smoke test
+bash scripts/smoke_notebooks.sh            # both notebooks with a tiny budget
+```
+
 
 ## Deadlines
 
