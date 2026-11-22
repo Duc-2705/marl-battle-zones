@@ -71,9 +71,11 @@ Both are self-contained, run top-to-bottom, train on `easy` and `hard`, export
 ### Run on Kaggle
 
 1. Upload the notebook to Kaggle; set **Accelerator = GPU** and **Internet = On**.
-2. Add data: attach the course `battle-zones` dataset (any layout where
-   `*/battle_zones/setup.py` exists), or upload the `battle_zones/` folder from this repo
-   as a dataset.
+2. Add data: attach the course `battle-zones` dataset, or upload the `battle_zones/`
+   folder from this repo as a dataset. The install cell accepts any of these layouts:
+   `<root>/<ds>/setup.py`, `<root>/<ds>/battle_zones/setup.py`, or a package-only folder
+   (`battle_zones/{__init__.py,env.py,csrc}`). Override the search with
+   `BZ_SRC=<folder containing setup.py>` (or `BZ_GIT=<url>`).
 3. Run all. Outputs land in `/kaggle/working`.
 
 Training uses a fixed schedule (`BZ_MAX_ITERS` / `BZ_MAX_ENV_STEPS`) plus a wall-clock

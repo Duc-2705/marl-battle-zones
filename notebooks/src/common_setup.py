@@ -5,25 +5,76 @@
 
 # %%
 import os, sys, shutil, subprocess, glob
+from pathlib import Path
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "magent2==0.3.4"], check=True)
 
-BZ_GIT = os.environ.get("BZ_GIT", "")   # e.g. "git+https://github.com/<course>/battle_zones.git"
-candidates = ([os.path.join(os.environ.get("BZ_SRC", "/nonexistent"), "setup.py")]
-              + glob.glob("/kaggle/input/*/battle_zones/setup.py")
-              + glob.glob("/kaggle/input/*/*/battle_zones/setup.py")
-              + ["../battle_zones/setup.py", "./battle_zones/setup.py"])
-src = next((os.path.dirname(p) for p in candidates if os.path.exists(p)), None)
+
+def _is_project(d):
+    """A directory `pip install` can build: setup.py + battle_zones/__init__.py."""
+    d = Path(d)
+    return (d / "setup.py").is_file() and (d / "battle_zones" / "__init__.py").is_file()
+
+
+def _is_package(d):
+    """The battle_zones package folder itself (dataset uploaded without setup.py)."""
+    d = Path(d)
+    return (d / "__init__.py").is_file() and (d / "env.py").is_file() and (d / "csrc").is_dir()
+
+
+# Common Kaggle dataset layouts, then an exhaustive recursive fallback.
+# BZ_INPUT_ROOT lets you point the search at another mount (default: /kaggle/input).
+INPUT_ROOT = os.environ.get("BZ_INPUT_ROOT", "/kaggle/input")
+proj_dirs = []
+if os.environ.get("BZ_SRC"):
+    proj_dirs.append(os.environ["BZ_SRC"])
+for pat in (f"{INPUT_ROOT}/*/setup.py", f"{INPUT_ROOT}/*/*/setup.py",
+            f"{INPUT_ROOT}/*/battle_zones/setup.py", f"{INPUT_ROOT}/*/*/battle_zones/setup.py"):
+    proj_dirs += [str(Path(p).parent) for p in glob.glob(pat)]
+proj_dirs += ["../battle_zones", "./battle_zones"]
+
+src = next((d for d in proj_dirs if os.path.isdir(d) and _is_project(d)), None)
+if src is None:  # e.g. <root>/<dataset>/<sub>/<sub>/battle_zones/setup.py
+    for sp in glob.glob(f"{INPUT_ROOT}/**/setup.py", recursive=True):
+        if _is_project(Path(sp).parent):
+            src = str(Path(sp).parent)
+            break
+
+BUILD_DIR = "/tmp/battle_zones_src"
 if src is not None:
-    tmp = "/tmp/battle_zones_src"            # /kaggle/input is read-only -> build from a copy
-    shutil.rmtree(tmp, ignore_errors=True)
-    shutil.copytree(src, tmp)
-    target = tmp
-elif BZ_GIT:
-    target = BZ_GIT
+    shutil.rmtree(BUILD_DIR, ignore_errors=True)      # /kaggle/input is read-only
+    shutil.copytree(src, BUILD_DIR)
+    target = BUILD_DIR
 else:
-    raise FileNotFoundError("battle_zones not found: attach the dataset or set BZ_GIT")
-print("installing battle_zones from", src or BZ_GIT)
+    # Last resort: the dataset contains only the package folder (no setup.py).
+    pkg = next((Path(p).parent for p in glob.glob(f"{INPUT_ROOT}/**/__init__.py", recursive=True)
+                if _is_package(Path(p).parent)), None)
+    if pkg is not None:
+        shutil.rmtree(BUILD_DIR, ignore_errors=True)
+        os.makedirs(BUILD_DIR)
+        shutil.copytree(pkg, Path(BUILD_DIR) / "battle_zones")
+        Path(BUILD_DIR, "setup.py").write_text(
+            "from setuptools import setup\n"
+            "setup(name='battle_zones', version='1.0.0', packages=['battle_zones'],\n"
+            "      package_data={'battle_zones': ['csrc/*', 'csrc/*/*']}, include_package_data=True)\n")
+        target = BUILD_DIR
+        print("built a minimal setup.py around", pkg)
+    elif os.environ.get("BZ_GIT"):
+        target = os.environ["BZ_GIT"]
+    else:
+        tree = []
+        for root, dirs, _ in os.walk(INPUT_ROOT):
+            depth = Path(root).relative_to(INPUT_ROOT).parts
+            if len(depth) <= 3:
+                tree.append("  " * len(depth) + (depth[-1] if depth else "/") + "/")
+            if len(depth) >= 3:
+                dirs[:] = []
+        raise FileNotFoundError(
+            "battle_zones not found (no setup.py next to battle_zones/__init__.py).\n"
+            "Attach the course dataset or set BZ_GIT / BZ_SRC.\n"
+            "/kaggle/input tree:\n" + "\n".join(tree[:80]))
+
+print("installing battle_zones from", target)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", target], check=True)
 
 # %% [markdown]
