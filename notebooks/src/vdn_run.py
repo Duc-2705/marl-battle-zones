@@ -1,82 +1,112 @@
 # %% [markdown]
-# ## 5. Train on both settings (shared training budget)
+# ## 7. Train Easy and Hard (shared 60-minute budget)
+#
+# Wall-clock training time counts environment stepping, optimiser updates and
+# checkpointing; evaluation below is **not** counted.
 
 # %%
-t0 = time.time()
+EASY_BUDGET = 0.25 if SMOKE_TEST else EASY_MINUTES
+HARD_BUDGET = 0.25 if SMOKE_TEST else HARD_MINUTES
 
-q_easy, hist_easy, eps_easy, pool_easy = train_vdn("easy")
-export_actor(QValueActor(q_easy), f"{OUT_DIR}/vdn_easy.pt")
+t0 = time.monotonic()
+easy_model, easy_history, easy_episodes = train_one_setting(
+    'easy', TRAIN_SEEDS['easy'], allowed_training_seconds(EASY_BUDGET))
+easy_seconds = time.monotonic() - t0
+train_seconds_used += easy_seconds
+save_policy(easy_model, os.path.join(OUT_DIR, f'{ALG_NAME}_easy.pt'))
+torch.save(easy_model.state_dict(), os.path.join(OUT_DIR, f'{ALG_NAME}_easy_state.pt'))
 
-q_hard, hist_hard, eps_hard, pool_hard = train_vdn("hard")
-export_actor(QValueActor(q_hard), f"{OUT_DIR}/vdn_hard.pt")
+t0 = time.monotonic()
+hard_model, hard_history, hard_episodes = train_one_setting(
+    'hard', TRAIN_SEEDS['hard'], allowed_training_seconds(HARD_BUDGET))
+hard_seconds = time.monotonic() - t0
+train_seconds_used += hard_seconds
+save_policy(hard_model, os.path.join(OUT_DIR, f'{ALG_NAME}_hard.pt'))
+torch.save(hard_model.state_dict(), os.path.join(OUT_DIR, f'{ALG_NAME}_hard_state.pt'))
 
-print(f"total training wall-clock: {(time.time() - t0) / 60:.1f} min "
-      f"(budget {CFG['total_train_minutes']:.0f} min)")
-
-# %%
-fig, axes = plt.subplots(1, 4, figsize=(18, 3.8))
-for name, hist in [("easy", hist_easy), ("hard", hist_hard)]:
-    mins = [h["minutes"] for h in hist]
-    for ax, key, title in zip(axes, ["win", "kill_pct", "death_pct", "ret"],
-                              ["win rate (last 10 eps)", "kill %", "death %", "mean agent return"]):
-        ax.plot(mins, [h[key] for h in hist], label=name)
-        ax.set_title(title); ax.set_xlabel("minutes")
-for ax in axes:
-    ax.grid(alpha=.3); ax.legend()
-plt.tight_layout(); plt.savefig(f"{OUT_DIR}/vdn_training_curves.png", dpi=120); plt.show()
+print(f"Wall-clock training: easy {easy_seconds:.1f}s | hard {hard_seconds:.1f}s | "
+      f"total {train_seconds_used:.1f}s ({train_seconds_used / 60:.1f} min)")
+assert train_seconds_used <= TRAINING_LIMIT_SECONDS + 2, 'Training exceeded total budget'
 
 # %% [markdown]
-# ## 6. Evaluation with the official protocol
-#
-# * `easy` policy on `easy` (20 episodes), `hard` policy on `hard` (50), transfer
-#   `easy -> hard` (50), each against the random policy and — when available after
-#   09/12 — the released base policy.
-# * Policies are **loaded back from the exported TorchScript files**, exactly as in
-#   Subtask B (`Q * 10` logits, softmax sampling).
+# ## 8. Policy export and interface validation
 
 # %%
-base = load_policy(CFG["base_policy_path"]) if CFG["base_policy_path"] else None
-policies = {"easy": load_policy(f"{OUT_DIR}/vdn_easy.pt"),
-            "hard": load_policy(f"{OUT_DIR}/vdn_hard.pt")}
+for setting in ['easy', 'hard']:
+    path = os.path.join(OUT_DIR, f'{ALG_NAME}_{setting}.pt')
+    exported = torch.jit.load(path, map_location='cpu').eval()
+    with torch.no_grad():
+        logits = exported(torch.zeros((81, 13, 13, 7), dtype=torch.float32))
+    assert logits.shape == (81, 21), (setting, logits.shape)
+    assert torch.isfinite(logits).all(), setting
+    print('PASS TorchScript interface', setting, tuple(logits.shape))
 
+# %% [markdown]
+# ## 9. Performance evaluation (official protocol)
+#
+# Three experiments × two opponents. If the staff base policy is not attached, those
+# rows are written with `status: "pending_base_policy"` instead of being skipped.
+
+# %%
+policy_easy = load_policy(os.path.join(OUT_DIR, f'{ALG_NAME}_easy.pt'))
+policy_hard = load_policy(os.path.join(OUT_DIR, f'{ALG_NAME}_hard.pt'))
+
+EVAL_PLAN = [
+    ('easy_to_easy', 'easy', policy_easy, N_EASY),
+    ('hard_to_hard', 'hard', policy_hard, N_HARD),
+    ('easy_to_hard', 'hard', policy_easy, N_HARD),
+]
 rows = []
+for experiment, setting, policy, neps in EVAL_PLAN:
+    for opponent_name, other in [('random', RandomPolicy(seed=928)), ('base_policy', base_policy)]:
+        row = dict(experiment=experiment, setting=setting, opponent=opponent_name,
+                   episodes=neps, eval_seed=EVAL_SEED)
+        if other is None:
+            row.update(status='pending_base_policy', metrics=None)
+            print(experiment, opponent_name, ': pending (attach staff base policy)')
+        else:
+            result = evaluate(policy, other, setting, n_episodes=neps, seed=EVAL_SEED)
+            row.update(status='evaluated', metrics=to_jsonable(result))
+            print(experiment, opponent_name, fmt(result))
+        rows.append(row)
 
-
-def run_row(train_on, eval_on, opponent_name, opponent, n_episodes):
-    r = evaluate(policies[train_on], opponent, eval_on, n_episodes=n_episodes, seed=CFG["eval_seed"])
-    rows.append(dict(train_on=train_on, eval_on=eval_on, opponent=opponent_name, **r))
-    print(f"{train_on:4s} -> {eval_on:4s} | vs {opponent_name:6s} |", fmt(r))
-
-
-opponents = [("random", RandomPolicy(seed=7))]
-if base is not None:
-    opponents.append(("base", base))
-for name, opp in opponents:
-    run_row("easy", "easy", name, opp, CFG["eval_easy_eps"])
-    run_row("hard", "hard", name, opp, CFG["eval_hard_eps"])
-    run_row("easy", "hard", name, opp, CFG["eval_hard_eps"])
-
-# %%
-results = dict(
-    algorithm="VDN",
-    policy_for_subtask_b="vdn_hard",
-    config={k: v for k, v in CFG.items() if k != "reward_args"},
-    vdn_config={k: v for k, v in VDN_CFG.items()},
-    seeds=dict(training=CFG["seed"], evaluation=CFG["eval_seed"]),
-    rows=rows,
-)
-path = f"{OUT_DIR}/results_A.json"
-with open(path, "w") as f:
-    json.dump(to_jsonable(results), f, indent=2)
-print("wrote", path)
+results_A = dict(
+    algorithm=ALG_NAME, family=ALG_FAMILY,
+    training_seconds=train_seconds_used,
+    training_seconds_easy=easy_seconds, training_seconds_hard=hard_seconds,
+    train_seeds=TRAIN_SEEDS, eval_seed=EVAL_SEED,
+    training_opponent_mode=TRAIN_OPPONENT_MODE, base_policy=BASE_POLICY_PATH or None,
+    settings=['easy', 'hard'], rows=rows)
+results_file = os.path.join(OUT_DIR, 'results_A.json')
+with open(results_file, 'w', encoding='utf-8') as f:
+    json.dump(to_jsonable(results_A), f, indent=2, ensure_ascii=False)
+print('Saved', results_file)
 
 # %% [markdown]
-# ## 7. Submission checklist
+# ## 10. Training diagnostics
 #
-# * `vdn_easy.pt`, `vdn_hard.pt` — TorchScript `obs -> logits`, same interface as the kit.
-# * `results_A.json` — every row of the Subtask A table.
-# * Nominated policy for Subtask B: **`vdn_hard.pt`**.
+# These are **training** metrics, not official evaluation metrics.
 
 # %%
-print("outputs:", sorted(os.listdir(OUT_DIR)))
-print("nominated for Subtask B: vdn_hard.pt")
+fig, axes = plt.subplots(1, 3, figsize=(16, 4))
+for setting, h in [('easy', easy_history), ('hard', hard_history)]:
+    if not h:
+        continue
+    for ax, key, label in zip(axes, ['win', 'death_pct', 'loss'],
+                              ['Train win (last 10 eps)', 'Train death % (last 10 eps)', 'Optimization loss']):
+        ax.plot([a['env_steps'] for a in h], [a.get(key, float('nan')) for a in h], label=setting)
+for ax, label in zip(axes, ['Train win rate (recent)', 'Train death % (recent)', 'Optimization loss']):
+    ax.set_xlabel('Environment steps'); ax.set_title(label); ax.legend(); ax.grid(alpha=.2)
+plt.tight_layout()
+plt.savefig(os.path.join(OUT_DIR, f'{ALG_NAME}_training_curves.png'), dpi=130)
+plt.show()
+
+# %% [markdown]
+# ## 11. Submission checklist
+#
+# * `vdn_easy.pt`, `vdn_hard.pt` + `*_state.pt`, `results_A.json`, training curves.
+# * For the final submission, merge the `results_A.json` of the value-based and
+#   policy-based notebooks into one file containing **both algorithms**.
+
+# %%
+print('outputs:', sorted(os.listdir(OUT_DIR)))

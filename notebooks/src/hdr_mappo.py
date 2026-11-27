@@ -1,14 +1,16 @@
 # %% [markdown]
-# # Subtask A — Policy-based: MAPPO with self-play
+# # Subtask A — Policy-based: MAPPO
 #
-# **Multi-Agent PPO** (Yu et al. 2022) with parameter sharing and a **centralised critic**
-# on the global state `env.state()` `(45, 45, 7)`:
+# This notebook follows the **staff template** layout (`policy-based-baseline`):
+# environment setup, official evaluation utilities, a student-editable configuration
+# cell, MAPPO networks and learner, training on Easy + Hard with a shared 60-minute
+# wall-clock budget, official evaluations, and `results_A.json`.
 #
-# * every red agent acts from its own `13 x 13 x 7` observation (decentralised execution);
-# * the critic sees the global state during training only;
-# * a pool of frozen actor snapshots provides **self-play** opponents for the blue team
-#   (the environment mirrors blue observations/actions, so one policy can play both sides).
-#
-# The notebook is self-contained and runs top-to-bottom on Kaggle (GPU + Internet).
-# Training budget: at most **60 minutes** for both settings together
-# (`CFG["total_train_minutes"]`, 54 min by default to leave room for evaluation).
+# * **Algorithm:** MAPPO with parameter sharing and a centralised critic conditioned on
+#   the agent's local observation and a downsampled global state (training only).
+# * **Deployment:** the exported actor uses local `13 x 13 x 7` observations only.
+# * **Opponents:** `TRAIN_OPPONENT_MODE = 'random'` or `'mixed'` (50 % staff base policy /
+#   50 % random). The updated rules allow the staff base policy as an opponent or for
+#   initialisation; state its use in the report.
+# * **Evaluation:** Easy→Easy (20), Hard→Hard (50), Easy→Hard transfer (50), each against
+#   random and the staff base policy when attached.

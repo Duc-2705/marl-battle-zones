@@ -1,41 +1,10 @@
 # %% [markdown]
-# ## 3. Environment helpers, policy interface and evaluation
+# ## 3. Policy interface and official evaluation (DO NOT MODIFY)
 #
-# `evaluate()` is the official evaluation function of the starting kit and is **not**
-# modified: fixed seeds, win/draw/loss with "more survivors wins", kill/death percentages.
+# `run_episode()` / `evaluate()` are copied verbatim from the starting kit:
+# fixed seeds, win/draw/loss by survivors, kill/death percentages.
 
 # %%
-def team_names(env, team):
-    return [a for a in env.possible_agents if a.startswith(team)]
-
-
-def stack_obs(obs_dict, names, live, shape=(13, 13, 7)):
-    """dict -> (N, 13, 13, 7) array + alive mask over a fixed list of agent slots."""
-    x = np.zeros((len(names),) + shape, dtype=np.float32)
-    m = np.zeros(len(names), dtype=np.float32)
-    for i, n in enumerate(names):
-        if n in live:
-            x[i] = obs_dict[n]; m[i] = 1.0
-    return x, m
-
-
-def make_train_env(setting, seed):
-    """Training env with the shaping-friendly reward configuration."""
-    return bz.parallel_env(setting, max_cycles=CFG["max_cycles"], seed=seed, **CFG["reward_args"])
-
-
-def shaped_rewards(rew_dict, prev_obs, next_obs, names, alive, term):
-    """Per-agent reward + potential-based shaping phi = #visible enemies (Ng et al. 1999)."""
-    r = np.array([rew_dict.get(n, 0.0) for n in names], dtype=np.float32)
-    if CFG["approach_coef"]:
-        phi = prev_obs[..., 3].sum((1, 2))
-        phi_next = np.array([
-            next_obs[n][..., 3].sum() if (n in next_obs and not term.get(n, False)) else 0.0
-            for n in names], dtype=np.float32)
-        r = r + CFG["approach_coef"] * (CFG["gamma"] * phi_next - phi)
-    return r * alive
-
-
 class Policy:
     def act(self, obs: np.ndarray) -> np.ndarray:
         raise NotImplementedError
@@ -70,20 +39,21 @@ def load_policy(path, **kw) -> TorchPolicy:
     return TorchPolicy(torch.jit.load(path, map_location=DEVICE), **kw)
 
 
-def export_actor(module, path):
-    """Export obs (N,13,13,7) -> logits (N,21) as a TorchScript module."""
-    m = copy.deepcopy(module).to("cpu").eval()
-    with torch.no_grad():
-        traced = torch.jit.trace(m, torch.zeros(1, 13, 13, 7))
-    traced.save(path)
-    return path
+def team_names(env, team):
+    return [a for a in env.possible_agents if a.startswith(team)]
 
 
-# %% [markdown]
-# ### Official evaluation protocol (unchanged from the starting kit)
+def stack_obs(obs_dict, names, live, shape=(13, 13, 7)):
+    # dict -> (N, 13, 13, 7) array + alive mask over a fixed list of agent slots
+    x = np.zeros((len(names),) + shape, dtype=np.float32)
+    m = np.zeros(len(names), dtype=np.float32)
+    for i, n in enumerate(names):
+        if n in live:
+            x[i] = obs_dict[n]; m[i] = 1.0
+    return x, m
 
-# %%
-EVAL_SEED = CFG["eval_seed"]
+
+EVAL_SEED = 2026_12_16
 
 
 def run_episode(env, red_policy, blue_policy, seed, record=False):
@@ -125,15 +95,11 @@ def fmt(r):
             f"K/D {r['kd_ratio']:.2f} | len {r['mean_len']:.0f}")
 
 
-def to_jsonable(x):
-    if isinstance(x, dict):
-        return {k: to_jsonable(v) for k, v in x.items()}
-    if isinstance(x, (list, tuple)):
-        return [to_jsonable(v) for v in x]
-    if isinstance(x, (np.floating, float)):
-        return float(x)
-    if isinstance(x, (np.integer,)):
-        return int(x)
-    if isinstance(x, (np.bool_, bool)):
-        return bool(x)
-    return x
+def to_jsonable(v):
+    if isinstance(v, dict):
+        return {k: to_jsonable(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [to_jsonable(x) for x in v]
+    if isinstance(v, np.generic):
+        return v.item()
+    return v

@@ -1,14 +1,18 @@
 # %% [markdown]
-# # Subtask A — Value-based: VDN with self-play
+# # Subtask A — Value-based: VDN
 #
-# **Value Decomposition Networks** (Sunehag et al. 2018) with parameter sharing:
+# This notebook follows the **staff template** layout (`value-based-baseline`):
+# environment setup, official evaluation utilities, a student-editable configuration
+# cell, VDN networks and learner, training on Easy + Hard with a shared 60-minute
+# wall-clock budget, official evaluations, and `results_A.json`.
 #
-# * one shared Q-network per agent on the local `13 x 13 x 7` observation;
-# * `Q_tot(o, a) = sum_i Q_i(o_i, a_i)` (dead agents masked), trained off-policy with a
-#   replay buffer and a target network;
-# * a pool of frozen Q-network snapshots provides **self-play** opponents for the blue team
-#   (the environment mirrors blue observations/actions, so one policy can play both sides).
-#
-# The notebook is self-contained and runs top-to-bottom on Kaggle (GPU + Internet).
-# Training budget: at most **60 minutes** for both settings together
-# (`CFG["total_train_minutes"]`, 54 min by default to leave room for evaluation).
+# * **Algorithm:** VDN — one shared local Q-network, `Q_tot = mean_i Q_i` over alive
+#   agents (masked additive factorisation, the template's normalisation).
+# * **Deployment:** the exported module maps local observations to **greedy** action
+#   logits (one-hot × 25), because the official loader samples from a Categorical
+#   distribution and raw Q-values are not logits.
+# * **Opponents:** `TRAIN_OPPONENT_MODE = 'random'` or `'mixed'` (50 % staff base policy /
+#   50 % random). The updated rules allow the staff base policy as an opponent or for
+#   initialisation; state its use in the report.
+# * **Evaluation:** Easy→Easy (20), Hard→Hard (50), Easy→Hard transfer (50), each against
+#   random and the staff base policy when attached.

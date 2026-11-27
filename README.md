@@ -21,11 +21,13 @@ Course assignment: `description.pdf` (AAAI-20 style, 8-page IEEE report, teams o
 │       ├── engine.py        # builds csrc with g++ on install / first import
 │       └── csrc/            # MAgent2 0.3.4 engine + [battle_zones] recover_map patch
 ├── notebooks/
-│   ├── A_value_based.ipynb  # VDN (+ self-play)
-│   ├── A_policy_based.ipynb # MAPPO (+ self-play)
+│   ├── A_value_based.ipynb  # VDN (staff-template layout)
+│   ├── A_policy_based.ipynb # MAPPO (staff-template layout)
 │   └── src/                 # jupytext sources used to build the notebooks
 └── scripts/
     ├── build_notebooks.py   # src/*.py -> notebooks/A_*.ipynb
+    ├── merge_results.py     # merge both per-notebook results_A.json
+    ├── eval_policies.py     # evaluate exported policies vs random or another policy
     ├── smoke_kit.py         # environment smoke test
     ├── smoke_notebooks.sh   # tiny-budget run of both notebooks
     └── wsl_setup.sh         # venv + install + smoke test (WSL/Linux)
@@ -59,28 +61,41 @@ print(env.get_stats())                          # alive, kills, deaths, winner
 
 ## Notebooks
 
-| Notebook | Algorithm | Self-play |
-|---|---|---|
-| `notebooks/A_value_based.ipynb` | **VDN** (value decomposition, replay + target net) | frozen Q snapshots |
-| `notebooks/A_policy_based.ipynb` | **MAPPO** (centralised critic, CTDE) | frozen actor snapshots |
+Both notebooks follow the **staff template** layout (`value-based-baseline` /
+`policy-based-baseline`, updated 22/11):
 
-Both are self-contained, run top-to-bottom, train on `easy` and `hard`, export
-`<algo>_easy.pt` / `<algo>_hard.pt` (TorchScript `obs -> logits`) and write
-`results_A.json` with the official evaluation table.
+| Notebook | Algorithm | Training opponents |
+|---|---|---|
+| `notebooks/A_value_based.ipynb` | **VDN** (shared Q, masked additive mix) | `random` or `mixed` (50 % staff base policy / 50 % random) |
+| `notebooks/A_policy_based.ipynb` | **MAPPO** (centralised critic `V(o_i, s)`, CTDE) | `random` or `mixed` |
+
+* Config cell: `SMOKE_TEST`, `EASY_MINUTES=25`, `HARD_MINUTES=30`, `TRAIN_SEEDS`,
+  `TRAIN_OPPONENT_MODE`, base-policy auto-detection. Training time is accumulated and
+  asserted `<= 60 min` (evaluation excluded).
+* The updated assignment allows the staff base policy as an **opponent or for
+  initialisation** (declare it in the report). It is used automatically when attached.
+* Evaluation: Easy→Easy (20), Hard→Hard (50), Easy→Hard transfer (50) × {random, base};
+  missing base rows are written as `status: "pending_base_policy"`.
+* Exports: `<algo>_easy.pt`, `<algo>_hard.pt` (+ `*_state.pt`) and `results_A.json`.
 
 ### Run on Kaggle
 
-1. Upload the notebook to Kaggle; set **Accelerator = GPU** and **Internet = On**.
-2. Add data: attach the course `battle-zones` dataset, or upload the `battle_zones/`
-   folder from this repo as a dataset. The install cell accepts any of these layouts:
-   `<root>/<ds>/setup.py`, `<root>/<ds>/battle_zones/setup.py`, or a package-only folder
-   (`battle_zones/{__init__.py,env.py,csrc}`). Override the search with
-   `BZ_SRC=<folder containing setup.py>` (or `BZ_GIT=<url>`).
+1. Upload the notebook; set **Accelerator = GPU** and **Internet = On**.
+2. Add data:
+   * dataset `kimanh2002/battle-zones` (environment; any layout with `setup.py` +
+     `battle_zones/__init__.py`, or a package-only folder), and
+   * model `kimanh2002/base-policy` (variant `PyTorch/state3/1`) for the mixed opponent
+     and the base-policy evaluation rows.
 3. Run all. Outputs land in `/kaggle/working`.
 
-Training uses a fixed schedule (`BZ_MAX_ITERS` / `BZ_MAX_ENV_STEPS`) plus a wall-clock
-guard (`CFG["total_train_minutes"]`, 54 min by default). If the guard cuts a run short,
-lower the schedule so that runs stay reproducible.
+### Merge both results
+
+Each notebook writes its own `results_A.json`; the submission needs one file with both
+algorithms:
+
+```bash
+python scripts/merge_results.py value_results_A.json policy_results_A.json -o results_A.json
+```
 
 ### Build from source
 

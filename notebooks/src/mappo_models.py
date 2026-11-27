@@ -1,64 +1,69 @@
 # %% [markdown]
-# ## 4. MAPPO networks, self-play opponents and training
+# ## 5. Policy-based networks (MAPPO) — student editable
 #
-# * **Actor** (shared by all 81 agents): 2 conv layers -> 256 -> 21 logits. It is the only
-#   part exported for evaluation (decentralised execution).
-# * **Critic**: centralised value V(s) on the global state `(45, 45, 7)`.
-# * **Self-play**: frozen snapshots of the actor are added to a pool along training;
-#   each episode the blue team is controlled either by a snapshot or by a random policy.
+# * `MAPPOActor` — shared local actor `(N,13,13,7) -> (N,21)`; the only exported part.
+# * `downsample_state` — 45×45×7 global state -> 9×9×7 spatial summary.
+# * `CentralCritic` — V(o_i, s) conditioned on the agent's local observation and the
+#   global summary; used for training only.
+# Replace this cell to try HAPPO / COMA / MADDPG while preserving the actor interface.
 
 # %%
-class Actor(nn.Module):
-    def __init__(self, obs_shape=(13, 13, 7), n_actions=bz.N_ACTIONS, hidden=256):
+ALG_NAME = "mappo"
+ALG_FAMILY = "policy-based"
+
+
+class MAPPOActor(nn.Module):
+    def __init__(self, hidden=256):
         super().__init__()
-        h, w, c = obs_shape
-        self.trunk = nn.Sequential(
-            nn.Conv2d(c, 32, 3), nn.ReLU(),
+        self.features = nn.Sequential(
+            nn.Conv2d(7, 32, 3), nn.ReLU(),
             nn.Conv2d(32, 32, 3), nn.ReLU(),
-            nn.Flatten(), nn.Linear(32 * (h - 4) * (w - 4), hidden), nn.ReLU())
-        self.pi = nn.Linear(hidden, n_actions)
-        nn.init.orthogonal_(self.pi.weight, 0.01); nn.init.zeros_(self.pi.bias)
+            nn.Flatten(), nn.Linear(32 * 9 * 9, hidden), nn.ReLU())
+        self.logits = nn.Linear(hidden, bz.N_ACTIONS)
+        nn.init.orthogonal_(self.logits.weight, 0.01)
+        nn.init.zeros_(self.logits.bias)
 
     def forward(self, obs):
-        return self.pi(self.trunk(obs.permute(0, 3, 1, 2)))
+        return self.logits(self.features(obs.permute(0, 3, 1, 2).contiguous()))
 
 
-class Critic(nn.Module):
-    def __init__(self, state_shape=(45, 45, 7), hidden=256):
+def downsample_state(state):
+    """(45,45,7) -> (9,9,7) by mean pooling non-overlapping 5x5 blocks."""
+    return np.asarray(state, dtype=np.float32).reshape(9, 5, 9, 5, 7).mean(axis=(1, 3))
+
+
+class CentralCritic(nn.Module):
+    """V(o_i, s): shared critic conditioned on the local observation and global summary."""
+
+    def __init__(self):
         super().__init__()
-        c = state_shape[-1]
-        self.trunk = nn.Sequential(
-            nn.Conv2d(c, 32, 4, stride=2), nn.ReLU(),      # 45 -> 21
-            nn.Conv2d(32, 64, 3), nn.ReLU(),               # 21 -> 19
-            nn.Conv2d(64, 64, 3), nn.ReLU(),               # 19 -> 17
-            nn.Flatten(), nn.Linear(64 * 17 * 17, hidden), nn.ReLU())
-        self.v = nn.Linear(hidden, 1)
-        nn.init.orthogonal_(self.v.weight, 1.0); nn.init.zeros_(self.v.bias)
+        self.local = nn.Sequential(nn.Flatten(), nn.Linear(13 * 13 * 7, 128), nn.ReLU())
+        self.global_net = nn.Sequential(
+            nn.Conv2d(7, 16, 3, padding=1), nn.ReLU(),
+            nn.Conv2d(16, 16, 3, stride=2, padding=1), nn.ReLU(),
+            nn.Flatten(), nn.Linear(16 * 5 * 5, 128), nn.ReLU())
+        self.value = nn.Sequential(nn.Linear(256, 128), nn.ReLU(), nn.Linear(128, 1))
 
-    def forward(self, state):
-        if state.dim() == 3:
-            state = state.unsqueeze(0)
-        return self.v(self.trunk(state.permute(0, 3, 1, 2))).squeeze(-1)
+    def forward(self, obs, state9):
+        if state9.ndim == 3:
+            state9 = state9.unsqueeze(0).expand(obs.shape[0], -1, -1, -1)
+        local = self.local(obs)
+        g = self.global_net(state9.permute(0, 3, 1, 2).contiguous())
+        return self.value(torch.cat([local, g], dim=-1)).squeeze(-1)
 
 
-class FrozenActor(nn.Module):
-    """A frozen snapshot of the actor, used as a blue-team opponent."""
-
-    def __init__(self, actor):
+class MAPPO(nn.Module):
+    def __init__(self):
         super().__init__()
-        self.actor = copy.deepcopy(actor).eval()
-        for p in self.actor.parameters():
-            p.requires_grad_(False)
+        self.actor = MAPPOActor()
+        self.critic = CentralCritic()
 
-    @torch.no_grad()
-    def act(self, obs):
-        if len(obs) == 0:
-            return np.zeros(0, dtype=np.int64)
-        logits = self.actor(torch.as_tensor(obs, dtype=torch.float32, device=DEVICE))
-        return torch.distributions.Categorical(logits=logits).sample().cpu().numpy()
+    def forward(self, obs, state9):
+        return self.actor(obs), self.critic(obs, state9)
 
 
-def choose_opponent(pool, rng, selfplay_prob):
-    if pool and rng.random() < selfplay_prob:
-        return pool[int(rng.integers(len(pool)))]
-    return RandomPolicy(seed=int(rng.integers(1 << 31)))
+def save_policy(model, path):
+    model.actor.cpu().eval()
+    torch.jit.save(torch.jit.trace(model.actor, torch.zeros(2, 13, 13, 7)), path)
+    model.to(DEVICE)
+    return path
