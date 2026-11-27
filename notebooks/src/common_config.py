@@ -10,8 +10,12 @@
 
 # %%
 SMOKE_TEST = os.environ.get("BZ_SMOKE", "0") == "1"
-EASY_MINUTES = float(os.environ.get("BZ_EASY_MINUTES", 25.0))
-HARD_MINUTES = float(os.environ.get("BZ_HARD_MINUTES", 30.0))
+
+# Experiment knobs (kept on one line so scripts/experiment_runner.py can replace it).
+EXP = {"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.5, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "INIT_HARD_FROM_EASY": False, "DETERMINISTIC_EVAL": False}
+
+EASY_MINUTES = float(os.environ.get("BZ_EASY_MINUTES", EXP["EASY_MINUTES"]))
+HARD_MINUTES = float(os.environ.get("BZ_HARD_MINUTES", EXP["HARD_MINUTES"]))
 assert EASY_MINUTES + HARD_MINUTES <= 55.0, "Leave a buffer under the 60-minute training limit"
 TRAINING_LIMIT_SECONDS = 60 * 60
 
@@ -47,7 +51,8 @@ def make_opponent_sampler(seed):
     if TRAIN_OPPONENT_MODE == "mixed":
         if base_policy is None:
             raise RuntimeError("mixed opponent training requires base_policy_hard.pt")
-        return lambda: base_policy if rng.random() < 0.5 else random_policy
+        p = float(EXP["BASE_MIX_PROB"])
+        return lambda: base_policy if rng.random() < p else random_policy
     if TRAIN_OPPONENT_MODE != "random":
         raise ValueError("TRAIN_OPPONENT_MODE must be 'random' or 'mixed'")
     return lambda: random_policy
@@ -66,4 +71,5 @@ def allowed_training_seconds(requested_minutes):
 
 print(dict(SMOKE_TEST=SMOKE_TEST, EASY_MINUTES=EASY_MINUTES, HARD_MINUTES=HARD_MINUTES,
            TRAIN_SEEDS=TRAIN_SEEDS, TRAIN_OPPONENT_MODE=TRAIN_OPPONENT_MODE,
-           base_policy=bool(base_policy), eval_episodes=dict(easy=N_EASY, hard=N_HARD)))
+           base_policy=bool(base_policy), eval_episodes=dict(easy=N_EASY, hard=N_HARD),
+           EXP=EXP))

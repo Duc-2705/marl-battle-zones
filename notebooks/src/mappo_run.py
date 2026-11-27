@@ -16,9 +16,10 @@ train_seconds_used += easy_seconds
 save_policy(easy_model, os.path.join(OUT_DIR, f'{ALG_NAME}_easy.pt'))
 torch.save(easy_model.state_dict(), os.path.join(OUT_DIR, f'{ALG_NAME}_easy_state.pt'))
 
+hard_init = easy_model if EXP["INIT_HARD_FROM_EASY"] else None
 t0 = time.monotonic()
 hard_model, hard_history, hard_episodes = train_one_setting(
-    'hard', TRAIN_SEEDS['hard'], allowed_training_seconds(HARD_BUDGET))
+    'hard', TRAIN_SEEDS['hard'], allowed_training_seconds(HARD_BUDGET), init_model=hard_init)
 hard_seconds = time.monotonic() - t0
 train_seconds_used += hard_seconds
 save_policy(hard_model, os.path.join(OUT_DIR, f'{ALG_NAME}_hard.pt'))
@@ -48,8 +49,10 @@ for setting in ['easy', 'hard']:
 # rows are written with `status: "pending_base_policy"` instead of being skipped.
 
 # %%
-policy_easy = load_policy(os.path.join(OUT_DIR, f'{ALG_NAME}_easy.pt'))
-policy_hard = load_policy(os.path.join(OUT_DIR, f'{ALG_NAME}_hard.pt'))
+policy_easy = load_policy(os.path.join(OUT_DIR, f'{ALG_NAME}_easy.pt'),
+                          deterministic=bool(EXP["DETERMINISTIC_EVAL"]))
+policy_hard = load_policy(os.path.join(OUT_DIR, f'{ALG_NAME}_hard.pt'),
+                          deterministic=bool(EXP["DETERMINISTIC_EVAL"]))
 
 EVAL_PLAN = [
     ('easy_to_easy', 'easy', policy_easy, N_EASY),
@@ -72,6 +75,7 @@ for experiment, setting, policy, neps in EVAL_PLAN:
 
 results_A = dict(
     algorithm=ALG_NAME, family=ALG_FAMILY,
+    experiment_config=EXP,
     training_seconds=train_seconds_used,
     training_seconds_easy=easy_seconds, training_seconds_hard=hard_seconds,
     train_seeds=TRAIN_SEEDS, eval_seed=EVAL_SEED,

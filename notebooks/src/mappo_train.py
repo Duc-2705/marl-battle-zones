@@ -11,17 +11,19 @@ MAPPO_CFG = dict(
     max_cycles=MAX_CYCLES, rollout_len=128, gamma=.99, gae_lambda=.95,
     lr=3e-4, epochs=4, minibatch=2048, clip=.2,
     entropy_coef=.01, vf_coef=.5, max_grad_norm=.5,
-    reward_args=dict(step_reward=0., dead_penalty=-1., attack_penalty=-0.02),
+    reward_args=dict(step_reward=0., dead_penalty=EXP["DEAD_PENALTY"], attack_penalty=-0.02),
     approach_coef=.05, print_every=10,
 )
 
 
-def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG):
+def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=None):
     seed_everything(seed)
     env = bz.parallel_env(setting, max_cycles=cfg['max_cycles'], seed=seed, **cfg['reward_args'])
     R, B = team_names(env, 'red'), team_names(env, 'blue')
     N, T = len(R), cfg['rollout_len']; assert N == 81
     model = MAPPO().to(DEVICE)
+    if init_model is not None:
+        model.load_state_dict(init_model.state_dict())
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg['lr'], eps=1e-5)
     sampler = make_opponent_sampler(seed); opponent = sampler()
 
@@ -68,6 +70,16 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG):
                 phi_next = np.array([nxt[n][..., 3].sum() if n in nxt and not terms.get(n, False) else 0.
                                      for n in R], np.float32)
                 r += cfg['approach_coef'] * (cfg['gamma'] * phi_next - phi)
+            if EXP["HP_SHAPING"]:
+                phi_hp = x[..., 2].sum((1, 2))
+                phi_hp_next = np.array([nxt[n][..., 2].sum() if n in nxt and not terms.get(n, False) else 0.
+                                        for n in R], np.float32)
+                r += float(EXP["HP_SHAPING"]) * (cfg['gamma'] * phi_hp_next - phi_hp)
+            if EXP["GREEN_SHAPING"]:
+                phi_g = x[..., 6].sum((1, 2))
+                phi_g_next = np.array([nxt[n][..., 6].sum() if n in nxt and not terms.get(n, False) else 0.
+                                       for n in R], np.float32)
+                r += float(EXP["GREEN_SHAPING"]) * (cfg['gamma'] * phi_g_next - phi_g)
             finished = not env.agents
             # Important: no GAE propagation across env.reset() within a rollout.
             if finished:

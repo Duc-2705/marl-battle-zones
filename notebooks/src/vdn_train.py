@@ -15,18 +15,20 @@ VDN_CFG = dict(
     train_every=4, target_every=150,
     epsilon_start=1.0, epsilon_end=0.05, epsilon_decay_steps=50000,
     max_grad_norm=10.0, print_every=1000,
-    reward_args=dict(step_reward=0., dead_penalty=-1., attack_penalty=-0.02),
+    reward_args=dict(step_reward=0., dead_penalty=EXP["DEAD_PENALTY"], attack_penalty=-0.02),
     approach_coef=0.05,
 )
 
 
-def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG):
+def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=None):
     global train_seconds_used
     seed_everything(seed)
     env = bz.parallel_env(setting, max_cycles=cfg['max_cycles'], seed=seed, **cfg['reward_args'])
     R, B = team_names(env, 'red'), team_names(env, 'blue')
     N = len(R); assert N == 81
     online = AgentQ().to(DEVICE)
+    if init_model is not None:
+        online.load_state_dict(init_model.state_dict())
     target = AgentQ().to(DEVICE); target.load_state_dict(online.state_dict()); target.eval()
     optim = torch.optim.Adam(online.parameters(), lr=cfg['lr'])
     buffer = deque(maxlen=cfg['replay_size'])
@@ -66,6 +68,16 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG):
             phi_next = np.array([nxt[n][..., 3].sum() if n in nxt and not terms.get(n, False) else 0.
                                  for n in R], np.float32)
             r += cfg['approach_coef'] * (cfg['gamma'] * phi_next - phi)
+        if EXP["HP_SHAPING"]:
+            phi_hp = x[..., 2].sum((1, 2))
+            phi_hp_next = np.array([nxt[n][..., 2].sum() if n in nxt and not terms.get(n, False) else 0.
+                                    for n in R], np.float32)
+            r += float(EXP["HP_SHAPING"]) * (cfg['gamma'] * phi_hp_next - phi_hp)
+        if EXP["GREEN_SHAPING"]:
+            phi_g = x[..., 6].sum((1, 2))
+            phi_g_next = np.array([nxt[n][..., 6].sum() if n in nxt and not terms.get(n, False) else 0.
+                                   for n in R], np.float32)
+            r += float(EXP["GREEN_SHAPING"]) * (cfg['gamma'] * phi_g_next - phi_g)
         finished = not env.agents
         xn, mn = stack_obs(nxt, R, set(env.agents))
 

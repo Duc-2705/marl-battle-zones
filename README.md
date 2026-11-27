@@ -97,6 +97,23 @@ algorithms:
 python scripts/merge_results.py value_results_A.json policy_results_A.json -o results_A.json
 ```
 
+### Parallel experiment batch
+
+`scripts/experiment_runner.py` runs the config matrix from `scripts/experiment_specs.py`
+across the Kaggle accounts stored in `~/.kaggle/accounts.txt` (API tokens are read
+locally and never printed). Each experiment is a private kernel with the course dataset
+and the staff base policy attached.
+
+```bash
+python scripts/experiment_runner.py --plan        # variant notebooks + state
+python scripts/experiment_runner.py --push-one    # pilot one run
+python scripts/experiment_runner.py --run         # push/poll/download until done
+python scripts/experiment_runner.py --status
+```
+
+Results are ranked by `S_B` (against the staff base policy) in
+`reports/experiments.md`; raw outputs land in `experiments/<tag>/output/`.
+
 ### Build from source
 
 The notebooks are assembled from `notebooks/src/` (jupytext percent format):
