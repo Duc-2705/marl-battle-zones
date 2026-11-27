@@ -23,6 +23,7 @@ battle_zones/battle_zones/csrc/**/*.o
 
 # Experiment outputs (policies, gifs, metrics, logs)
 outputs/
+_kaggle_outputs/
 *.pt
 *.gif
 *.png

@@ -2,7 +2,7 @@
 # Local smoke test in WSL (Ubuntu): installs the env and runs scripts/smoke_kit.py.
 set -euo pipefail
 
-PROJ=/mnt/f/Tac_tu_thong_minh_Robot/Project
+PROJ="$(cd "$(dirname "$0")/.." && pwd)"
 VENV="$HOME/venvs/bz"
 
 cd "$PROJ"

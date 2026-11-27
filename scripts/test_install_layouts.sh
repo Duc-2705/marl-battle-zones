@@ -2,7 +2,7 @@
 # Checks that the notebook install cell finds battle_zones in the common Kaggle layouts.
 set -euo pipefail
 
-PROJ=/mnt/f/Tac_tu_thong_minh_Robot/Project
+PROJ="$(cd "$(dirname "$0")/.." && pwd)"
 source "$HOME/venvs/bz/bin/activate"
 cd "$PROJ"
 
