@@ -12,7 +12,7 @@
 SMOKE_TEST = os.environ.get("BZ_SMOKE", "0") == "1"
 
 # Experiment knobs (kept on one line so scripts/experiment_runner.py can replace it).
-EXP = {"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.5, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "INIT_HARD_FROM_EASY": False, "DETERMINISTIC_EVAL": False}
+EXP = {"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.5, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "INIT_HARD_FROM_EASY": False, "INIT_FROM_BASE": False, "CRITIC_MODE": "global", "VALUE_ALGO": "vdn", "DETERMINISTIC_EVAL": False}
 
 EASY_MINUTES = float(os.environ.get("BZ_EASY_MINUTES", EXP["EASY_MINUTES"]))
 HARD_MINUTES = float(os.environ.get("BZ_HARD_MINUTES", EXP["HARD_MINUTES"]))

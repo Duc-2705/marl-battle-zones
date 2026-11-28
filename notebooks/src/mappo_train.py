@@ -16,7 +16,7 @@ MAPPO_CFG = dict(
 )
 
 
-def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=None):
+def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=None, init_base=None):
     seed_everything(seed)
     env = bz.parallel_env(setting, max_cycles=cfg['max_cycles'], seed=seed, **cfg['reward_args'])
     R, B = team_names(env, 'red'), team_names(env, 'blue')
@@ -24,6 +24,10 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
     model = MAPPO().to(DEVICE)
     if init_model is not None:
         model.load_state_dict(init_model.state_dict())
+    elif init_base is not None and EXP.get("INIT_FROM_BASE"):
+        stats = init_actor_from_base(model.actor, init_base)
+        print(f"[{setting}] base-policy actor init: matched={stats[0]} "
+              f"missing={len(stats[1])} unexpected={len(stats[2])}")
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg['lr'], eps=1e-5)
     sampler = make_opponent_sampler(seed); opponent = sampler()
 

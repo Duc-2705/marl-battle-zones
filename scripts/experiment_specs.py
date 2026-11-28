@@ -8,6 +8,9 @@ DEFAULT_EXP = {
     "HP_SHAPING": 0.0,
     "GREEN_SHAPING": 0.0,
     "INIT_HARD_FROM_EASY": False,
+    "INIT_FROM_BASE": False,
+    "CRITIC_MODE": "global",
+    "VALUE_ALGO": "vdn",
     "DETERMINISTIC_EVAL": False,
 }
 
@@ -35,6 +38,23 @@ EXPERIMENTS = [
      "overrides": {"BASE_MIX_PROB": 1.0}},
     {"algo": "mappo", "tag": "mix70b2035", "desc": "20/35 min + 70% base",
      "overrides": {"EASY_MINUTES": 20.0, "HARD_MINUTES": 35.0, "BASE_MIX_PROB": 0.7}},
+    # --- round 3: base-policy initialisation and other algorithms ----------------
+    {"algo": "mappo", "tag": "baseinit_mix70", "desc": "actor init from staff base + 70% base",
+     "overrides": {"INIT_FROM_BASE": True, "BASE_MIX_PROB": 0.7}},
+    {"algo": "mappo", "tag": "baseinit_mix100", "desc": "actor init from staff base + base-only",
+     "overrides": {"INIT_FROM_BASE": True, "BASE_MIX_PROB": 1.0}},
+    {"algo": "mappo", "tag": "ippo_mix70", "desc": "IPPO (local critic) + 70% base",
+     "overrides": {"CRITIC_MODE": "local", "BASE_MIX_PROB": 0.7}},
+    {"algo": "mappo", "tag": "ippo_mix100", "desc": "IPPO (local critic) + base-only",
+     "overrides": {"CRITIC_MODE": "local", "BASE_MIX_PROB": 1.0}},
+    {"algo": "vdn", "tag": "baseinit_mix70", "desc": "Q trunk init from base + 70% base",
+     "overrides": {"INIT_FROM_BASE": True, "BASE_MIX_PROB": 0.7}},
+    {"algo": "vdn", "tag": "qmix_mix70", "desc": "QMIX mixer + 70% base",
+     "overrides": {"VALUE_ALGO": "qmix", "BASE_MIX_PROB": 0.7}},
+    {"algo": "vdn", "tag": "qmix_mix100", "desc": "QMIX mixer + base-only",
+     "overrides": {"VALUE_ALGO": "qmix", "BASE_MIX_PROB": 1.0}},
+    {"algo": "vdn", "tag": "qmix_baseinit_mix70", "desc": "QMIX + trunk init + 70% base",
+     "overrides": {"VALUE_ALGO": "qmix", "INIT_FROM_BASE": True, "BASE_MIX_PROB": 0.7}},
     # --- VDN (completeness / report) --------------------------------------------
     {"algo": "vdn", "tag": "d2", "desc": "death -2 + HP/green shaping",
      "overrides": dict(SHAPING)},

@@ -8,7 +8,7 @@
 # Replace this cell to try HAPPO / COMA / MADDPG while preserving the actor interface.
 
 # %%
-ALG_NAME = "mappo"
+ALG_NAME = "ippo" if EXP.get("CRITIC_MODE") == "local" else "mappo"
 ALG_FAMILY = "policy-based"
 
 
@@ -27,9 +27,7 @@ class MAPPOActor(nn.Module):
         return self.logits(self.features(obs.permute(0, 3, 1, 2).contiguous()))
 
 
-def downsample_state(state):
-    """(45,45,7) -> (9,9,7) by mean pooling non-overlapping 5x5 blocks."""
-    return np.asarray(state, dtype=np.float32).reshape(9, 5, 9, 5, 7).mean(axis=(1, 3))
+# downsample_state() lives in common_env_eval.py (shared with the value-based notebook).
 
 
 class CentralCritic(nn.Module):
@@ -52,14 +50,47 @@ class CentralCritic(nn.Module):
         return self.value(torch.cat([local, g], dim=-1)).squeeze(-1)
 
 
+class LocalCritic(nn.Module):
+    """V(o_i): independent (IPPO-style) critic that ignores the global state."""
+
+    def __init__(self, hidden=128):
+        super().__init__()
+        self.net = nn.Sequential(nn.Flatten(), nn.Linear(13 * 13 * 7, hidden), nn.ReLU(),
+                                 nn.Linear(hidden, 1))
+
+    def forward(self, obs, state9=None):
+        return self.net(obs).squeeze(-1)
+
+
 class MAPPO(nn.Module):
     def __init__(self):
         super().__init__()
         self.actor = MAPPOActor()
-        self.critic = CentralCritic()
+        self.critic = LocalCritic() if EXP.get("CRITIC_MODE") == "local" else CentralCritic()
 
     def forward(self, obs, state9):
         return self.actor(obs), self.critic(obs, state9)
+
+
+def init_actor_from_base(actor, base_policy):
+    """Copy the staff base-policy actor weights into our actor (same architecture)."""
+    sd = base_policy.m.state_dict() if hasattr(base_policy, "m") else base_policy.state_dict()
+    options = ((("trunk.", "features."), ("pi.", "logits.")),
+               (("features.", "features."), ("logits.", "logits.")))
+    actor_keys = set(actor.state_dict().keys())
+    best, best_score = {}, -1
+    for pairs in options:
+        mapped = {}
+        for k, v in sd.items():
+            for src, dst in pairs:
+                if k.startswith(src):
+                    mapped[dst + k[len(src):]] = v
+                    break
+        score = len(set(mapped) & actor_keys)
+        if score > best_score:
+            best, best_score = mapped, score
+    missing, unexpected = actor.load_state_dict(best, strict=False)
+    return best_score, list(missing), list(unexpected)
 
 
 def save_policy(model, path):

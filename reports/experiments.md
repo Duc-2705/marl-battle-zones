@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-11-28T09:22  
+Generated 2026-11-28T09:48  
 Accounts: Viettran12, zhongzhing, TrgDinKai, tbmdemi  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
@@ -8,10 +8,10 @@ Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
 | # | tag | algo | config | best S_B | policy | W/D/L | kill/death | hard random | train min |
 |---:|---|---|---|---:|---|---|---|---|---:|
-| 1 | mappo_mix70 | mappo | mix=0.70 | 0.992 | hard | 100/0/0 | 100.0/7.8 | 100% / kill 100.0% | 55.0 |
-| 2 | mappo_init | mappo | init=yes | 0.988 | hard | 100/0/0 | 100.0/11.8 | 100% / kill 100.0% | 55.0 |
-| 3 | mappo_d2 | mappo | dead=-2.0, hp=0.02, green=0.01 | 0.430 | hard | 0/84/16 | 0.0/6.3 | 0% / kill 0.0% | 55.0 |
-| 4 | mappo_initd2mix70 | mappo | mix=0.70, dead=-2.0, hp=0.02, green=0.01, init=yes | 0.381 | hard | 0/72/28 | 0.0/6.9 | 0% / kill 0.0% | 55.0 |
+| 1 | mappo_mix70 | mappo | mix=0.70, baseinit=yes, critic=None, algo=None | 0.992 | hard | 100/0/0 | 100.0/7.8 | 100% / kill 100.0% | 55.0 |
+| 2 | mappo_init | mappo | init=yes, baseinit=yes, critic=None, algo=None | 0.988 | hard | 100/0/0 | 100.0/11.8 | 100% / kill 100.0% | 55.0 |
+| 3 | mappo_d2 | mappo | dead=-2.0, hp=0.02, green=0.01, baseinit=yes, critic=None, algo=None | 0.430 | hard | 0/84/16 | 0.0/6.3 | 0% / kill 0.0% | 55.0 |
+| 4 | mappo_initd2mix70 | mappo | mix=0.70, dead=-2.0, hp=0.02, green=0.01, init=yes, baseinit=yes, critic=None, algo=None | 0.381 | hard | 0/72/28 | 0.0/6.9 | 0% / kill 0.0% | 55.0 |
 
 ## Controls (previous run)
 
@@ -24,9 +24,17 @@ Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
 | tag | algo | status | account | error |
 |---|---|---|---|---|
-| mappo_mix70init | mappo | pending | - |  |
-| mappo_mix100 | mappo | pending | - |  |
-| mappo_mix70b2035 | mappo | pending | - |  |
+| mappo_baseinit_mix70 | mappo | pending | - |  |
+| mappo_baseinit_mix100 | mappo | pending | - |  |
+| mappo_ippo_mix70 | mappo | pending | - |  |
+| mappo_ippo_mix100 | mappo | pending | - |  |
+| vdn_baseinit_mix70 | vdn | pending | - |  |
+| vdn_qmix_mix70 | vdn | pending | - |  |
+| vdn_qmix_mix100 | vdn | pending | - |  |
+| vdn_qmix_baseinit_mix70 | vdn | pending | - |  |
+| mappo_mix70init | mappo | running | Viettran12 |  |
+| mappo_mix100 | mappo | pending | - | session limit, retry later |
+| mappo_mix70b2035 | mappo | pending | - | session limit, retry later |
 | mappo_d2mix70 | mappo | skipped | zhongzhing | unreachable slug; d2 shaping ablation covered by mappo_d2/initd2mix70 |
 | mappo_budget2035 | mappo | skipped | tbmdemi | unreachable slug; d2 shaping ablation covered by mappo_d2/initd2mix70 |
 | vdn_d2 | vdn | pending | - |  |

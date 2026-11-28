@@ -53,6 +53,11 @@ def stack_obs(obs_dict, names, live, shape=(13, 13, 7)):
     return x, m
 
 
+def downsample_state(state):
+    """(45,45,7) -> (9,9,7) by mean pooling non-overlapping 5x5 blocks."""
+    return np.asarray(state, dtype=np.float32).reshape(9, 5, 9, 5, 7).mean(axis=(1, 3))
+
+
 EVAL_SEED = 2026_12_16
 
 

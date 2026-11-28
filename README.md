@@ -72,6 +72,9 @@ Both notebooks follow the **staff template** layout (`value-based-baseline` /
 * Config cell: `SMOKE_TEST`, `EASY_MINUTES=25`, `HARD_MINUTES=30`, `TRAIN_SEEDS`,
   `TRAIN_OPPONENT_MODE`, base-policy auto-detection. Training time is accumulated and
   asserted `<= 60 min` (evaluation excluded).
+* Algorithm options: value-based `VALUE_ALGO` = `vdn` / `qmix`; policy-based
+  `CRITIC_MODE` = `global` (MAPPO) / `local` (IPPO). `INIT_FROM_BASE=True` initialises
+  the actor/trunk from the staff base policy (allowed; declare it in the report).
 * The updated assignment allows the staff base policy as an **opponent or for
   initialisation** (declare it in the report). It is used automatically when attached.
 * Evaluation: Easy→Easy (20), Hard→Hard (50), Easy→Hard transfer (50) × {random, base};

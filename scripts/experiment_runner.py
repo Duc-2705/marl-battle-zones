@@ -121,12 +121,17 @@ def working_accounts():
         if acc[0] in EXCLUDED_ACCOUNTS:
             log(f"account {acc[0]}: excluded")
             continue
-        try:
-            r = kaggle_run(acc, ["quota"])
-        except Exception as e:  # noqa: BLE001
-            log(f"account {acc[0]}: {type(e).__name__}")
-            continue
-        if r.returncode == 0:
+        r = None
+        for attempt in range(3):
+            try:
+                r = kaggle_run(acc, ["quota"])
+            except Exception as e:  # noqa: BLE001
+                log(f"account {acc[0]}: {type(e).__name__} (try {attempt + 1})")
+                r = None
+            if r is not None and r.returncode == 0:
+                break
+            time.sleep(5)
+        if r is not None and r.returncode == 0:
             out.append(acc)
             log(f"account {acc[0]}: available")
         else:

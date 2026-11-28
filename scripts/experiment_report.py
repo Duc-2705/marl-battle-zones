@@ -62,6 +62,12 @@ def cfg_str(exp):
         parts.append(f"green={exp.get('GREEN_SHAPING'):.2f}")
     if exp.get("INIT_HARD_FROM_EASY") != DEFAULT_EXP["INIT_HARD_FROM_EASY"]:
         parts.append("init=yes")
+    if exp.get("INIT_FROM_BASE") != DEFAULT_EXP["INIT_FROM_BASE"]:
+        parts.append("baseinit=yes")
+    if exp.get("CRITIC_MODE") != DEFAULT_EXP["CRITIC_MODE"]:
+        parts.append(f"critic={exp.get('CRITIC_MODE')}")
+    if exp.get("VALUE_ALGO") != DEFAULT_EXP["VALUE_ALGO"]:
+        parts.append(f"algo={exp.get('VALUE_ALGO')}")
     if exp.get("DETERMINISTIC_EVAL") != DEFAULT_EXP["DETERMINISTIC_EVAL"]:
         parts.append("det=yes")
     return ", ".join(parts) or "control"
