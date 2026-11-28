@@ -11,6 +11,7 @@ import tempfile
 
 ACCOUNTS_FILE = os.path.expanduser("~/.kaggle/accounts.txt")
 _ROOT = os.path.join(tempfile.gettempdir(), "kaggle_accts")
+EXCLUDED = {"ducnehehe"}  # no GPU/internet in kernels
 
 
 def load_accounts():

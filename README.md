@@ -112,6 +112,7 @@ python scripts/experiment_runner.py --plan        # variant notebooks + state
 python scripts/experiment_runner.py --push-one    # pilot one run
 python scripts/experiment_runner.py --run         # push/poll/download until done
 python scripts/experiment_runner.py --status
+python scripts/kaggle_sessions.py --hours 48      # recent kernels + session status per account
 ```
 
 Results are ranked by `S_B` (against the staff base policy) in
