@@ -48,27 +48,31 @@ def summarize(results):
 def cfg_str(exp):
     if not exp:
         return ""
+
+    def val(key):
+        return exp.get(key, DEFAULT_EXP[key])
+
     parts = []
-    if (exp.get("EASY_MINUTES"), exp.get("HARD_MINUTES")) != (
+    if (val("EASY_MINUTES"), val("HARD_MINUTES")) != (
             DEFAULT_EXP["EASY_MINUTES"], DEFAULT_EXP["HARD_MINUTES"]):
-        parts.append(f"budget={exp.get('EASY_MINUTES'):.0f}/{exp.get('HARD_MINUTES'):.0f}")
-    if exp.get("BASE_MIX_PROB") != DEFAULT_EXP["BASE_MIX_PROB"]:
-        parts.append(f"mix={exp.get('BASE_MIX_PROB'):.2f}")
-    if exp.get("DEAD_PENALTY") != DEFAULT_EXP["DEAD_PENALTY"]:
-        parts.append(f"dead={exp.get('DEAD_PENALTY'):.1f}")
-    if exp.get("HP_SHAPING") != DEFAULT_EXP["HP_SHAPING"]:
-        parts.append(f"hp={exp.get('HP_SHAPING'):.2f}")
-    if exp.get("GREEN_SHAPING") != DEFAULT_EXP["GREEN_SHAPING"]:
-        parts.append(f"green={exp.get('GREEN_SHAPING'):.2f}")
-    if exp.get("INIT_HARD_FROM_EASY") != DEFAULT_EXP["INIT_HARD_FROM_EASY"]:
+        parts.append(f"budget={val('EASY_MINUTES'):.0f}/{val('HARD_MINUTES'):.0f}")
+    if val("BASE_MIX_PROB") != DEFAULT_EXP["BASE_MIX_PROB"]:
+        parts.append(f"mix={val('BASE_MIX_PROB'):.2f}")
+    if val("DEAD_PENALTY") != DEFAULT_EXP["DEAD_PENALTY"]:
+        parts.append(f"dead={val('DEAD_PENALTY'):.1f}")
+    if val("HP_SHAPING") != DEFAULT_EXP["HP_SHAPING"]:
+        parts.append(f"hp={val('HP_SHAPING'):.2f}")
+    if val("GREEN_SHAPING") != DEFAULT_EXP["GREEN_SHAPING"]:
+        parts.append(f"green={val('GREEN_SHAPING'):.2f}")
+    if val("INIT_HARD_FROM_EASY") != DEFAULT_EXP["INIT_HARD_FROM_EASY"]:
         parts.append("init=yes")
-    if exp.get("INIT_FROM_BASE") != DEFAULT_EXP["INIT_FROM_BASE"]:
+    if val("INIT_FROM_BASE") != DEFAULT_EXP["INIT_FROM_BASE"]:
         parts.append("baseinit=yes")
-    if exp.get("CRITIC_MODE") != DEFAULT_EXP["CRITIC_MODE"]:
-        parts.append(f"critic={exp.get('CRITIC_MODE')}")
-    if exp.get("VALUE_ALGO") != DEFAULT_EXP["VALUE_ALGO"]:
-        parts.append(f"algo={exp.get('VALUE_ALGO')}")
-    if exp.get("DETERMINISTIC_EVAL") != DEFAULT_EXP["DETERMINISTIC_EVAL"]:
+    if val("CRITIC_MODE") != DEFAULT_EXP["CRITIC_MODE"]:
+        parts.append(f"critic={val('CRITIC_MODE')}")
+    if val("VALUE_ALGO") != DEFAULT_EXP["VALUE_ALGO"]:
+        parts.append(f"algo={val('VALUE_ALGO')}")
+    if val("DETERMINISTIC_EVAL") != DEFAULT_EXP["DETERMINISTIC_EVAL"]:
         parts.append("det=yes")
     return ", ".join(parts) or "control"
 

@@ -1,5 +1,6 @@
 """Plan, launch, poll and download parallel Kaggle experiments."""
 import argparse
+import atexit
 import json
 import os
 import re
@@ -17,6 +18,7 @@ EXP_ROOT = ROOT / "experiments"
 STATE_PATH = EXP_ROOT / "state.json"
 LOG_PATH = EXP_ROOT / "runner.log"
 REPORT_PATH = ROOT / "reports" / "experiments.md"
+LOCK_PATH = EXP_ROOT / "runner.lock"
 NOTEBOOK = {"mappo": ROOT / "notebooks" / "A_policy_based.ipynb",
             "vdn": ROOT / "notebooks" / "A_value_based.ipynb"}
 DATASET = "kimanh2002/battle-zones"
@@ -41,6 +43,40 @@ def slug(algo, tag):
 
 def redact(text, key):
     return (text or "").replace(key, "***")
+
+
+def _pid_alive(pid):
+    if os.name == "nt":
+        import ctypes
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
+        if handle:
+            ctypes.windll.kernel32.CloseHandle(handle)
+            return True
+        return False
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+
+
+def acquire_lock():
+    if LOCK_PATH.is_file():
+        try:
+            pid = int(LOCK_PATH.read_text(encoding="utf-8").strip())
+        except Exception:  # noqa: BLE001
+            pid = None
+        if pid and _pid_alive(pid):
+            raise SystemExit(f"experiment runner already running (pid {pid})")
+    EXP_ROOT.mkdir(parents=True, exist_ok=True)
+    LOCK_PATH.write_text(str(os.getpid()), encoding="utf-8")
+
+
+def release_lock():
+    try:
+        LOCK_PATH.unlink()
+    except OSError:
+        pass
 
 
 def load_state():
@@ -230,6 +266,8 @@ def push_one():
 
 
 def run_loop(poll_seconds=POLL_SECONDS):
+    acquire_lock()
+    atexit.register(release_lock)
     state = load_state()
     if state is None:
         state = plan()
