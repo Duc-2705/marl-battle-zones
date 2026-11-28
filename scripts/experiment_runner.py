@@ -22,6 +22,7 @@ DATASET = "kimanh2002/battle-zones"
 MODEL = "kimanh2002/base-policy/pytorch/state3/1"
 MAX_ACTIVE = 2
 POLL_SECONDS = 60
+EXCLUDED_ACCOUNTS = {"ducnehehe"}  # no GPU / no internet in kernels
 
 
 def log(msg):
@@ -116,6 +117,9 @@ def plan(force=False):
 def working_accounts():
     out = []
     for acc in load_accounts():
+        if acc[0] in EXCLUDED_ACCOUNTS:
+            log(f"account {acc[0]}: excluded")
+            continue
         try:
             r = kaggle_run(acc, ["quota"])
         except Exception as e:  # noqa: BLE001
@@ -266,6 +270,21 @@ def run_loop(poll_seconds=POLL_SECONDS):
         time.sleep(poll_seconds)
 
 
+def requeue_errors():
+    state = load_state()
+    if state is None:
+        raise SystemExit("no state")
+    n = 0
+    for e in state["experiments"].values():
+        if e["status"] == "error":
+            e.update(status="pending", account=None, kernel_id=None, pushed_at=None,
+                     result=None, summary=None, error=None, download_tries=0)
+            n += 1
+    save_state(state)
+    report(state)
+    log(f"requeued {n} experiments")
+
+
 def status():
     state = load_state()
     if state is None:
@@ -284,6 +303,7 @@ def main():
     ap.add_argument("--push-one", action="store_true")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--requeue-errors", action="store_true")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--poll-seconds", type=int, default=POLL_SECONDS)
     args = ap.parse_args()
@@ -298,6 +318,8 @@ def main():
         if state is None:
             raise SystemExit("no state")
         report(state)
+    elif args.requeue_errors:
+        requeue_errors()
     elif args.status:
         status()
     else:

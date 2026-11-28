@@ -33,6 +33,10 @@ def load_accounts():
 def config_dir(user, key):
     d = os.path.join(_ROOT, user)
     os.makedirs(d, exist_ok=True)
+    for stale in ("kaggle.json",):  # legacy file would take precedence over the token
+        p0 = os.path.join(d, stale)
+        if os.path.isfile(p0):
+            os.remove(p0)
     p = os.path.join(d, "access_token")
     with open(p, "w", encoding="utf-8") as f:
         f.write(key)
