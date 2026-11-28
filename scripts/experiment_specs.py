@@ -28,6 +28,13 @@ EXPERIMENTS = [
      "overrides": {"INIT_HARD_FROM_EASY": True, **SHAPING, **MIX70}},
     {"algo": "mappo", "tag": "budget2035", "desc": "20/35 min + death -2 + shaping + 70% base",
      "overrides": {"EASY_MINUTES": 20.0, "HARD_MINUTES": 35.0, **SHAPING, **MIX70}},
+    # --- round 2: best directions (no shaping; shaping collapsed the policy) -----
+    {"algo": "mappo", "tag": "mix70init", "desc": "70% base + hard init from easy",
+     "overrides": {"BASE_MIX_PROB": 0.7, "INIT_HARD_FROM_EASY": True}},
+    {"algo": "mappo", "tag": "mix100", "desc": "base-policy-only opponent",
+     "overrides": {"BASE_MIX_PROB": 1.0}},
+    {"algo": "mappo", "tag": "mix70b2035", "desc": "20/35 min + 70% base",
+     "overrides": {"EASY_MINUTES": 20.0, "HARD_MINUTES": 35.0, "BASE_MIX_PROB": 0.7}},
     # --- VDN (completeness / report) --------------------------------------------
     {"algo": "vdn", "tag": "d2", "desc": "death -2 + HP/green shaping",
      "overrides": dict(SHAPING)},

@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -143,11 +144,17 @@ def push(entry, tag, account):
         return False
     text = (r.stdout or "") + (r.stderr or "")
     if r.returncode == 0 and "successfully pushed" in text.lower():
-        entry.update(status="running", account=account[0],
-                     kernel_id=f"{account[0]}/{slug(entry['algo'], short)}",
-                     pushed_at=time.time(), error=None)
-        log(f"pushed {tag} -> {entry['kernel_id']}")
+        m = re.search(r"https://www\.kaggle\.com/code/([^/\s]+)/([^/\s]+)", text)
+        kid = f"{m.group(1)}/{m.group(2)}" if m else f"{account[0]}/{slug(entry['algo'], short)}"
+        entry.update(status="running", account=account[0], kernel_id=kid,
+                     pushed_at=time.time(), error=None, retry_at=0)
+        log(f"pushed {tag} -> {kid}")
         return True
+    if "maximum batch gpu session count" in text.lower():
+        entry.update(status="pending", error="session limit, retry later",
+                     retry_at=time.time() + 600)
+        log(f"session limit {tag}; retry in 10 min")
+        return False
     entry.update(status="error", error=redact(text, account[1])[-300:])
     log(f"push failed {tag}: {entry['error'][:120]}")
     return False
@@ -233,6 +240,8 @@ def run_loop(poll_seconds=POLL_SECONDS):
         for tag, e in state["experiments"].items():
             if e["status"] != "pending":
                 continue
+            if e.get("retry_at", 0) > time.time():
+                continue
             cands = [u for u in active if active[u] < MAX_ACTIVE]
             if not cands:
                 break
@@ -263,11 +272,40 @@ def run_loop(poll_seconds=POLL_SECONDS):
                 active[e["account"]] -= 1
         report(state); save_state(state)
 
-        terminal = all(e["status"] in ("complete", "error") for e in state["experiments"].values())
+        terminal = all(e["status"] in ("complete", "error", "skipped")
+                       for e in state["experiments"].values())
         if terminal:
             log("all experiments finished")
             break
         time.sleep(poll_seconds)
+
+
+def add_missing():
+    state = load_state()
+    if state is None:
+        raise SystemExit("no state")
+    added = {}
+    for spec in EXPERIMENTS:
+        key = f"{spec['algo']}_{spec['tag']}"
+        if key in state["experiments"]:
+            continue
+        exp = dict(DEFAULT_EXP)
+        exp.update(spec["overrides"])
+        d = EXP_ROOT / key
+        code = build_notebook(spec["algo"], exp, d)
+        added[key] = {
+            "algo": spec["algo"], "tag": spec["tag"], "desc": spec["desc"], "exp": exp,
+            "dir": str(d), "code_file": code, "status": "pending",
+            "account": None, "kernel_id": None, "pushed_at": None,
+            "result": None, "summary": None, "error": None, "download_tries": 0,
+            "retry_at": 0,
+        }
+        log(f"added {key} exp={json.dumps(exp)}")
+    if added:
+        state["experiments"] = {**added, **state["experiments"]}
+        save_state(state)
+        report(state)
+    log(f"added {len(added)} experiments")
 
 
 def requeue_errors():
@@ -278,7 +316,7 @@ def requeue_errors():
     for e in state["experiments"].values():
         if e["status"] == "error":
             e.update(status="pending", account=None, kernel_id=None, pushed_at=None,
-                     result=None, summary=None, error=None, download_tries=0)
+                     result=None, summary=None, error=None, download_tries=0, retry_at=0)
             n += 1
     save_state(state)
     report(state)
@@ -304,6 +342,7 @@ def main():
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--requeue-errors", action="store_true")
+    ap.add_argument("--add-missing", action="store_true")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--poll-seconds", type=int, default=POLL_SECONDS)
     args = ap.parse_args()
@@ -320,6 +359,8 @@ def main():
         report(state)
     elif args.requeue_errors:
         requeue_errors()
+    elif args.add_missing:
+        add_missing()
     elif args.status:
         status()
     else:
