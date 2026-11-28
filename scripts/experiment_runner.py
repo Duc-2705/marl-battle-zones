@@ -135,7 +135,9 @@ def working_accounts():
             out.append(acc)
             log(f"account {acc[0]}: available")
         else:
-            log(f"account {acc[0]}: unavailable")
+            # Quota checks are dynamically rate-limited; keep the account and let push decide.
+            out.append(acc)
+            log(f"account {acc[0]}: quota check unavailable, using anyway")
     return out
 
 

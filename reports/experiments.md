@@ -1,7 +1,7 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-11-28T09:48  
-Accounts: Viettran12, zhongzhing, TrgDinKai, tbmdemi  
+Generated 2026-11-28T10:17  
+Accounts: Viettran12, TrgDinKai, truongdinhduc06  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
 ## Ranking (completed)
@@ -24,23 +24,23 @@ Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
 | tag | algo | status | account | error |
 |---|---|---|---|---|
-| mappo_baseinit_mix70 | mappo | pending | - |  |
-| mappo_baseinit_mix100 | mappo | pending | - |  |
-| mappo_ippo_mix70 | mappo | pending | - |  |
-| mappo_ippo_mix100 | mappo | pending | - |  |
-| vdn_baseinit_mix70 | vdn | pending | - |  |
-| vdn_qmix_mix70 | vdn | pending | - |  |
-| vdn_qmix_mix100 | vdn | pending | - |  |
-| vdn_qmix_baseinit_mix70 | vdn | pending | - |  |
+| mappo_baseinit_mix70 | mappo | running | TrgDinKai |  |
+| mappo_baseinit_mix100 | mappo | pending | - | session limit, retry later |
+| mappo_ippo_mix70 | mappo | pending | - | session limit, retry later |
+| mappo_ippo_mix100 | mappo | pending | - | session limit, retry later |
+| vdn_baseinit_mix70 | vdn | pending | - | session limit, retry later |
+| vdn_qmix_mix70 | vdn | pending | - | session limit, retry later |
+| vdn_qmix_mix100 | vdn | pending | - | session limit, retry later |
+| vdn_qmix_baseinit_mix70 | vdn | pending | - | session limit, retry later |
 | mappo_mix70init | mappo | running | Viettran12 |  |
 | mappo_mix100 | mappo | pending | - | session limit, retry later |
 | mappo_mix70b2035 | mappo | pending | - | session limit, retry later |
 | mappo_d2mix70 | mappo | skipped | zhongzhing | unreachable slug; d2 shaping ablation covered by mappo_d2/initd2mix70 |
 | mappo_budget2035 | mappo | skipped | tbmdemi | unreachable slug; d2 shaping ablation covered by mappo_d2/initd2mix70 |
-| vdn_d2 | vdn | pending | - |  |
-| vdn_mix70 | vdn | pending | - |  |
-| vdn_init | vdn | pending | - |  |
-| vdn_d2mix70 | vdn | pending | - |  |
+| vdn_d2 | vdn | pending | - | session limit, retry later |
+| vdn_mix70 | vdn | pending | - | session limit, retry later |
+| vdn_init | vdn | pending | - | session limit, retry later |
+| vdn_d2mix70 | vdn | pending | - | session limit, retry later |
 
 ## Details
 
