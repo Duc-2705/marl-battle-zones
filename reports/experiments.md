@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-11-28T10:30  
+Generated 2026-11-28T10:39  
 Accounts: Viettran12, zhongzhing, TrgDinKai, tbmdemi, truongdinhduc06  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
@@ -28,11 +28,11 @@ Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 | tag | algo | status | account | error |
 |---|---|---|---|---|
 | mappo_baseinit_mix70 | mappo | running | TrgDinKai |  |
-| mappo_baseinit_mix100 | mappo | pending | - | session limit, retry later |
-| mappo_ippo_mix70 | mappo | pending | - | session limit, retry later |
-| mappo_ippo_mix100 | mappo | pending | - | session limit, retry later |
-| vdn_baseinit_mix70 | vdn | pending | - | session limit, retry later |
-| vdn_qmix_mix70 | vdn | pending | - | session limit, retry later |
+| mappo_baseinit_mix100 | mappo | running | Viettran12 |  |
+| mappo_ippo_mix70 | mappo | running | truongdinhduc06 |  |
+| mappo_ippo_mix100 | mappo | running | Viettran12 |  |
+| vdn_baseinit_mix70 | vdn | running | TrgDinKai |  |
+| vdn_qmix_mix70 | vdn | running | truongdinhduc06 |  |
 | vdn_qmix_mix100 | vdn | pending | - | session limit, retry later |
 | vdn_qmix_baseinit_mix70 | vdn | pending | - | session limit, retry later |
 | mappo_mix100 | mappo | pending | - | session limit, retry later |
