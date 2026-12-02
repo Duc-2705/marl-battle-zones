@@ -342,9 +342,6 @@ EXPERIMENTS = [
      "overrides": {**SHAPING, **MIX70}},
 ]
 
-CONTROLS = [
-    ("mappo_ctl", "mappo", "_kaggle_outputs/run2/policy_based/results_A.json",
-     "mixed 0.5, no shaping (run 2)"),
-    ("vdn_ctl", "vdn", "_kaggle_outputs/run2/value_based/results_A.json",
-     "mixed 0.5, no shaping (run 2)"),
-]
+# Reference runs from the previous batch are dropped: they trained against the staff
+# baseline (mixed opponent), which the course rule makes evaluation-only.
+CONTROLS = []

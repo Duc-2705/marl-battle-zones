@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-02T11:18  
+Generated 2026-12-02T11:28  
 Accounts: phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
@@ -95,13 +95,6 @@ Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 | 85 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
 | 86 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
 | 87 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
-
-## Controls (previous run — protocol-invalid: mixed opponent)
-
-| tag | family | algo | opp | account | kernel | ver | pulled | config | best S_B | policy | W/D/L | kill/death | hard random | train min |
-|---|---|---|---|---|---|---|---|---|---:|---|---|---|---|---|
-| mappo_ctl | policy-based | MAPPO | random | - | - | - | - | control | 0.944 | easy | 98/0/2 | 99.5/39.2 | 100% / kill 100.0% | 55.0 |
-| vdn_ctl | value-based | VDN | random | - | - | - | - | control | 0.460 | easy | 24/42/34 | 1.5/1.9 | 100% / kill 83.5% | 55.1 |
 
 ## Pending / running / failed
 
