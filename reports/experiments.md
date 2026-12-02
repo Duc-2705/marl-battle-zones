@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-02T18:33  
+Generated 2026-12-02T21:34  
 Accounts: phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
