@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "rand_ippo_nopen",
+    "desc": "IPPO (local critic) + random opponent + no attack penalty",
+    "overrides": {"CRITIC_MODE": "local", "ATTACK_PENALTY": 0.0}
+  }
+]

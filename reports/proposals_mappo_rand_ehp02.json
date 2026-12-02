@@ -1,0 +1,17 @@
+[
+  {
+    "tag": "rand_ehp02_step01",
+    "desc": "Enemy-HP shaping 0.2 + step reward -0.01",
+    "overrides": {"ENEMY_HP_SHAPING": 0.2, "STEP_REWARD": -0.01}
+  },
+  {
+    "tag": "rand_ehp02_b2035",
+    "desc": "Enemy-HP shaping 0.2 + easy 20 / hard 35 min",
+    "overrides": {"ENEMY_HP_SHAPING": 0.2, "EASY_MINUTES": 20.0, "HARD_MINUTES": 35.0}
+  },
+  {
+    "tag": "rand_b2035",
+    "desc": "Default shaping + easy 20 / hard 35 min",
+    "overrides": {"EASY_MINUTES": 20.0, "HARD_MINUTES": 35.0}
+  }
+]

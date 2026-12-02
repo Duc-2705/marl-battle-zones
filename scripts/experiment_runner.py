@@ -9,13 +9,15 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kaggle_accounts import load_accounts, run as kaggle_run  # noqa: E402
+from kaggle_accounts import (load_accounts, run as kaggle_run, token_owner,
+                             kernel_version)  # noqa: E402
 from experiment_specs import DEFAULT_EXP, EXPERIMENTS, CONTROLS  # noqa: E402
-from experiment_report import summarize, build_report  # noqa: E402
+from experiment_report import summarize, build_report, algo_info  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EXP_ROOT = ROOT / "experiments"
 STATE_PATH = EXP_ROOT / "state.json"
+ANALYSIS_QUEUE = EXP_ROOT / "analysis_queue.json"
 LOG_PATH = EXP_ROOT / "runner.log"
 REPORT_PATH = ROOT / "reports" / "experiments.md"
 LOCK_PATH = EXP_ROOT / "runner.lock"
@@ -36,9 +38,14 @@ def log(msg):
     print(line, flush=True)
 
 
-def slug(algo, tag):
-    s = f"a-{'policy' if algo == 'mappo' else 'value'}-{tag}".lower().replace("_", "-")
-    return s[:50]
+def slug(algo, tag, exp=None):
+    """Kernel slug: {family}-{algo}-{config}, e.g. policy-mappo-mix70."""
+    family, alg = algo_info(algo, exp)
+    fam = family.split("-")[0]
+    parts = [p for p in str(tag).lower().replace("_", "-").split("-")
+             if p and p not in ("mappo", "vdn", alg.lower())]
+    config = "-".join(parts) or "run"
+    return f"{fam}-{alg.lower()}-{config}"[:50]
 
 
 def redact(text, key):
@@ -110,10 +117,11 @@ def build_notebook(algo, exp, out_dir):
     return name
 
 
-def write_metadata(algo, tag, account, code_file, out_dir):
+def write_metadata(algo, tag, account, code_file, out_dir, exp=None):
+    name = slug(algo, tag, exp)
     meta = {
-        "id": f"{account}/{slug(algo, tag)}",
-        "title": slug(algo, tag),
+        "id": f"{account}/{name}",
+        "title": name,
         "code_file": code_file,
         "language": "python",
         "kernel_type": "notebook",
@@ -151,11 +159,15 @@ def plan(force=False):
     return state
 
 
-def working_accounts():
+def working_accounts(allow_zero_quota=False):
     out = []
     for acc in load_accounts():
         if acc[0] in EXCLUDED_ACCOUNTS:
             log(f"account {acc[0]}: excluded")
+            continue
+        owner = token_owner(acc)
+        if owner and owner.lower() != acc[0].lower():
+            log(f"account {acc[0]}: token belongs to {owner} -> SKIPPED")
             continue
         r = None
         for attempt in range(3):
@@ -168,10 +180,29 @@ def working_accounts():
                 break
             time.sleep(5)
         if r is not None and r.returncode == 0:
+            remaining = None
+            for line in ((r.stdout or "") + (r.stderr or "")).splitlines():
+                parts = line.split()
+                if len(parts) >= 3 and parts[0].upper() == "GPU":
+                    try:
+                        remaining = float(parts[2].rstrip("hH"))
+                    except ValueError:
+                        remaining = None
+                    break
+            if remaining is not None and remaining <= 0.05:
+                if allow_zero_quota:
+                    out.append(acc)
+                    log(f"account {acc[0]}: no GPU quota left (polling only)")
+                    continue
+                log(f"account {acc[0]}: no GPU quota left -> SKIPPED")
+                continue
             out.append(acc)
-            log(f"account {acc[0]}: available")
+            log(f"account {acc[0]}: available" + (f" ({remaining:.2f}h left)" if remaining is not None else ""))
+        elif owner is None:
+            # Unknown identity and no working quota call: almost always a broken token.
+            log(f"account {acc[0]}: unknown owner + quota failed -> SKIPPED")
         else:
-            # Quota checks are dynamically rate-limited; keep the account and let push decide.
+            # Quota checks are dynamically rate-limited; keep a verified account.
             out.append(acc)
             log(f"account {acc[0]}: quota check unavailable, using anyway")
     return out
@@ -179,7 +210,8 @@ def working_accounts():
 
 def push(entry, tag, account):
     short = entry.get("tag", tag)
-    write_metadata(entry["algo"], short, account[0], entry["code_file"], entry["dir"])
+    write_metadata(entry["algo"], short, account[0], entry["code_file"], entry["dir"],
+                   entry.get("exp"))
     try:
         r = kaggle_run(account, ["kernels", "push", "-p", entry["dir"]], timeout=900)
     except Exception as e:  # noqa: BLE001
@@ -188,7 +220,8 @@ def push(entry, tag, account):
     text = (r.stdout or "") + (r.stderr or "")
     if r.returncode == 0 and "successfully pushed" in text.lower():
         m = re.search(r"https://www\.kaggle\.com/code/([^/\s]+)/([^/\s]+)", text)
-        kid = f"{m.group(1)}/{m.group(2)}" if m else f"{account[0]}/{slug(entry['algo'], short)}"
+        kid = (f"{m.group(1)}/{m.group(2)}" if m
+               else f"{account[0]}/{slug(entry['algo'], short, entry.get('exp'))}")
         entry.update(status="running", account=account[0], kernel_id=kid,
                      pushed_at=time.time(), error=None, retry_at=0)
         log(f"pushed {tag} -> {kid}")
@@ -209,6 +242,11 @@ def poll_status(entry, account):
     except Exception as e:  # noqa: BLE001
         return "running", type(e).__name__
     text = ((r.stdout or "") + (r.stderr or "")).upper()
+    # Transient DNS/SSL/auth failures carry "ERROR" in their text; never treat them as
+    # a kernel failure or the entry is lost while the kernel is still running.
+    if any(k in text for k in ("NAMERESOLUTIONERROR", "INTROSPECTTOKEN", "SSLERROR",
+                               "MAX RETRIES EXCEEDED", "CONNECTIONERROR", "TIMED OUT")):
+        return "running", ""
     if "COMPLETE" in text:
         return "complete", ""
     if any(k in text for k in ("ERROR", "FAILED", "CANCEL")):
@@ -229,10 +267,105 @@ def download(entry, account):
     results = json.loads(p.read_text(encoding="utf-8"))
     entry["result"] = results
     entry["summary"] = summarize(results)
+    entry["kernel_version"] = kernel_version(account, entry["kernel_id"])
+    entry["downloaded_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
     entry["status"] = "complete"
     entry["error"] = None
     log(f"downloaded {entry['kernel_id']} best_S_B={entry['summary'].get('best_sb')}")
     return True
+
+
+def _exp_sig(exp):
+    return tuple(sorted((k, (exp or {}).get(k, DEFAULT_EXP[k])) for k in DEFAULT_EXP))
+
+
+def add_proposals(state, parent_tag, algo, proposals):
+    """Queue follow-up experiments proposed by the analysis (deduplicated per algo)."""
+    existing = {(e.get("algo"), _exp_sig(e.get("exp")))
+                for e in state["experiments"].values()}
+    added = []
+    for p in proposals or []:
+        exp = dict(DEFAULT_EXP)
+        exp.update(p.get("overrides") or {})
+        sig = _exp_sig(exp)
+        if (algo, sig) in existing:
+            continue
+        tag = str(p.get("tag") or "auto")[:40]
+        key = f"{algo}_{tag}"
+        if key in state["experiments"]:
+            continue
+        d = EXP_ROOT / key
+        try:
+            code = build_notebook(algo, exp, d)
+        except Exception as e:  # noqa: BLE001
+            log(f"proposal build failed {key}: {type(e).__name__}")
+            continue
+        state["experiments"][key] = {
+            "algo": algo, "tag": tag, "desc": p.get("desc", "auto proposal"),
+            "exp": exp, "dir": str(d), "code_file": code, "status": "pending",
+            "account": None, "kernel_id": None, "pushed_at": None,
+            "result": None, "summary": None, "error": None, "download_tries": 0,
+            "retry_at": 0, "proposed_by": parent_tag,
+        }
+        existing.add((algo, sig))
+        added.append(key)
+        log(f"proposed {key} from {parent_tag} exp={json.dumps(exp)}")
+    return added
+
+
+def load_analysis_queue():
+    if ANALYSIS_QUEUE.is_file():
+        try:
+            return json.loads(ANALYSIS_QUEUE.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            return []
+    return []
+
+
+def save_analysis_queue(queue):
+    EXP_ROOT.mkdir(parents=True, exist_ok=True)
+    ANALYSIS_QUEUE.write_text(json.dumps(queue, indent=2), encoding="utf-8")
+
+
+def queue_analysis(tag, entry):
+    """Flag a finished result for Claude's deep analysis (no rule-based analysis)."""
+    queue = load_analysis_queue()
+    if any(item.get("tag") == tag for item in queue):
+        return
+    queue.append({"tag": tag, "algo": entry.get("algo"),
+                  "queued_at": time.strftime("%Y-%m-%d %H:%M:%S")})
+    save_analysis_queue(queue)
+
+
+def _post_download(state, tag, entry):
+    # Mode for routing straight to the interactive Claude session: stop the runner on
+    # download so Claude Code notifies the session, which then analyses with full context.
+    if os.environ.get("RUNNER_EXIT_ON_DOWNLOAD", "0") == "1":
+        entry["needs_analysis"] = True
+        entry["analysis_queued_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+        queue_analysis(tag, entry)
+        save_state(state)
+        report(state)
+        log(f"exit-on-download: {tag} (session should analyse and restart)")
+        raise SystemExit(0)
+    # Event-driven: Claude runs ONLY when a result is downloaded (no idle schedule).
+    if os.environ.get("CLAUDE_ANALYST", "1") == "1":
+        try:
+            from claude_analyst import analyze_result
+            text, proposals = analyze_result(tag, entry, state)
+            entry["analysis_text"] = text
+            entry["analysis_done_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            entry["needs_analysis"] = False
+            entry["proposals_added"] = add_proposals(state, tag, entry["algo"], proposals)
+            save_analysis_queue([x for x in load_analysis_queue() if x.get("tag") != tag])
+            log(f"claude analysis done: {tag}; new proposals={len(entry['proposals_added'])}")
+            return
+        except Exception as e:  # noqa: BLE001
+            log(f"claude analysis failed {tag}: {type(e).__name__}; queueing for later")
+    entry["needs_analysis"] = True
+    entry["analysis_queued_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    queue_analysis(tag, entry)
+    log(f"queued for Claude analysis: {tag}")
 
 
 def controls():
@@ -272,6 +405,11 @@ def run_loop(poll_seconds=POLL_SECONDS):
     if state is None:
         state = plan()
     accounts = working_accounts()
+    push_enabled = bool(accounts)
+    if not accounts:
+        accounts = working_accounts(allow_zero_quota=True)
+        push_enabled = False
+        log("no GPU quota on any account: polling-only mode (no new pushes)")
     if not accounts:
         raise SystemExit("no working accounts")
     by_user = {u: (u, k) for u, k in accounts}
@@ -282,7 +420,9 @@ def run_loop(poll_seconds=POLL_SECONDS):
             active[e["account"]] += 1
 
     while True:
-        for tag, e in state["experiments"].items():
+        for tag, e in list(state["experiments"].items()):
+            if not push_enabled:
+                break
             if e["status"] != "pending":
                 continue
             if e.get("retry_at", 0) > time.time():
@@ -295,7 +435,7 @@ def run_loop(poll_seconds=POLL_SECONDS):
                 active[u] += 1
             report(state); save_state(state)
 
-        for tag, e in state["experiments"].items():
+        for tag, e in list(state["experiments"].items()):
             if e["status"] not in ("running", "queued"):
                 continue
             acc = by_user.get(e["account"])
@@ -304,6 +444,7 @@ def run_loop(poll_seconds=POLL_SECONDS):
             st, info = poll_status(e, acc)
             if st == "complete":
                 if download(e, acc):
+                    _post_download(state, tag, e)
                     active[e["account"]] -= 1
                     report(state); save_state(state)
                 else:
@@ -368,6 +509,23 @@ def requeue_errors():
     log(f"requeued {n} experiments")
 
 
+def queue_completed():
+    state = load_state()
+    if state is None:
+        raise SystemExit("no state")
+    n = 0
+    for tag, e in state["experiments"].items():
+        if (e.get("status") == "complete" and e.get("summary")
+                and not e.get("analysis_text") and not e.get("analysis")
+                and not e.get("needs_analysis")):
+            e["needs_analysis"] = True
+            queue_analysis(tag, e)
+            n += 1
+    save_state(state)
+    report(state)
+    log(f"queued {n} completed results for Claude analysis")
+
+
 def status():
     state = load_state()
     if state is None:
@@ -387,6 +545,8 @@ def main():
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--requeue-errors", action="store_true")
+    ap.add_argument("--analyze", action="store_true", help="queue completed results for Claude")
+    ap.add_argument("--queue-analysis", action="store_true", help="same as --analyze")
     ap.add_argument("--add-missing", action="store_true")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--poll-seconds", type=int, default=POLL_SECONDS)
@@ -404,6 +564,8 @@ def main():
         report(state)
     elif args.requeue_errors:
         requeue_errors()
+    elif args.analyze or args.queue_analysis:
+        queue_completed()
     elif args.add_missing:
         add_missing()
     elif args.status:

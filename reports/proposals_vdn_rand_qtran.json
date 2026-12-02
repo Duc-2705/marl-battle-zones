@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "rand_qtran_ehp02",
+    "desc": "QTRAN, random opponent + enemy-HP shaping 0.2",
+    "overrides": {"VALUE_ALGO": "qtran", "ENEMY_HP_SHAPING": 0.2}
+  }
+]

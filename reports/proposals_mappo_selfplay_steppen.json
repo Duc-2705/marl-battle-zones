@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "selfplay_step01_hi",
+    "desc": "MAPPO self-play + step -0.01 + hard init from easy",
+    "overrides": {"OPPONENT_MODE": "selfplay", "STEP_REWARD": -0.01, "INIT_HARD_FROM_EASY": true}
+  }
+]

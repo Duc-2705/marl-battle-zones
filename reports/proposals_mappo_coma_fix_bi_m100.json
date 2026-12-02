@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "coma_bi_m85",
+    "desc": "COMA + base-init + 85% base",
+    "overrides": {"CRITIC_MODE": "coma", "BASE_MIX_PROB": 0.85, "INIT_FROM_BASE": true}
+  }
+]

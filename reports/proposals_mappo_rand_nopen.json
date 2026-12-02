@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "rand_nopen_dead15",
+    "desc": "Random opponent + no attack penalty + death -1.5",
+    "overrides": {"ATTACK_PENALTY": 0.0, "DEAD_PENALTY": -1.5}
+  },
+  {
+    "tag": "rand_nopen_adv005",
+    "desc": "Random opponent + no attack penalty + numerical-advantage shaping 0.05",
+    "overrides": {"ATTACK_PENALTY": 0.0, "ADV_SHAPING": 0.05}
+  }
+]

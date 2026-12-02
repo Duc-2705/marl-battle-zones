@@ -1,0 +1,55 @@
+## PENDING
+- vdn_qplex_fix_mix70 [QPLEX] mix=0.7 bi=0 hi=0 kl=0.0 easy=25.0 attack=-0.02 appr=0.05 src=-
+- vdn_qplex_fix_baseinit_mix70 [QPLEX] mix=0.7 bi=1 hi=0 kl=0.0 easy=25.0 attack=-0.02 appr=0.05 src=-
+- mappo_coma_fix_mix70 [COMA] mix=0.7 bi=0 hi=0 kl=0.0 easy=25.0 attack=-0.02 appr=0.05 src=-
+- mappo_coma_fix_baseinit_mix70 [COMA] mix=0.7 bi=1 hi=0 kl=0.0 easy=25.0 attack=-0.02 appr=0.05 src=-
+- mappo_b3025 [MAPPO] mix=0.7 bi=0 hi=0 kl=0.0 easy=30.0 attack=-0.02 appr=0.05 src=-
+- vdn_m100_bi [VDN] mix=1.0 bi=1 hi=0 kl=0.0 easy=25.0 attack=-0.02 appr=0.05 src=-
+- mappo_kl01 [MAPPO] mix=0.7 bi=0 hi=0 kl=0.1 easy=25.0 attack=-0.02 appr=0.05 src=-
+- mappo_kl01_bi [MAPPO] mix=0.7 bi=1 hi=0 kl=0.1 easy=25.0 attack=-0.02 appr=0.05 src=-
+- mappo_m85_hi [MAPPO] mix=0.85 bi=0 hi=1 kl=None easy=25.0 attack=None appr=None src=mappo_mix70init
+- mappo_m85 [MAPPO] mix=0.85 bi=0 hi=0 kl=None easy=25.0 attack=None appr=None src=mappo_mix70
+- mappo_m65_hi [MAPPO] mix=0.65 bi=0 hi=1 kl=None easy=25.0 attack=None appr=None src=mappo_init
+- vdn_m85_bi [VDN] mix=0.85 bi=1 hi=0 kl=None easy=25.0 attack=None appr=None src=vdn_baseinit_mix70
+- mappo_m70_bi_b2035 [MAPPO] mix=0.7 bi=1 hi=0 kl=None easy=20.0 attack=None appr=None src=mappo_mix70b2035
+- vdn_m100_bi_qmix [QMIX] mix=1.0 bi=1 hi=0 kl=None easy=25.0 attack=None appr=None src=vdn_qmix_mix100
+- vdn_m85_bi_qmix [QMIX] mix=0.85 bi=1 hi=0 kl=None easy=25.0 attack=None appr=None src=vdn_qmix_baseinit_mix70
+- vdn_bi_hi [VDN] mix=0.5 bi=1 hi=1 kl=None easy=25.0 attack=None appr=None src=vdn_init
+- mappo_m85_bi_local [IPPO] mix=0.85 bi=1 hi=0 kl=None easy=25.0 attack=-0.02 appr=0.05 src=mappo_m70_bi_local
+- mappo_m100_bi_hi_local [IPPO] mix=1.0 bi=1 hi=1 kl=None easy=25.0 attack=-0.02 appr=0.05 src=mappo_m100_bi_local
+## RUNNING
+- mappo_green005 [MAPPO]
+- mappo_dead05 [MAPPO]
+- mappo_nopen [MAPPO]
+- mappo_appr0 [MAPPO]
+- mappo_coma_baseinit_mix70 [COMA]
+- vdn_d2mix70 [VDN]
+## COMPLETED (key)
+- mappo_hp01 [MAPPO] S_B=0.826
+- vdn_qplex_mix70 [QPLEX] S_B=0.006
+- vdn_qplex_baseinit_mix70 [QPLEX] S_B=0.237
+- mappo_coma_mix70 [COMA] S_B=0.399
+- mappo_baseinit_mix70 [MAPPO] S_B=0.977
+- mappo_baseinit_mix100 [MAPPO] S_B=0.975
+- mappo_ippo_mix70 [IPPO] S_B=0.872
+- mappo_ippo_mix100 [IPPO] S_B=0.465
+- vdn_baseinit_mix70 [VDN] S_B=0.968
+- vdn_qmix_mix70 [QMIX] S_B=0.131
+- vdn_qmix_mix100 [QMIX] S_B=0.786
+- vdn_qmix_baseinit_mix70 [QMIX] S_B=0.975
+- mappo_mix70init [MAPPO] S_B=0.969
+- mappo_mix100 [MAPPO] S_B=0.384
+- mappo_mix70b2035 [MAPPO] S_B=0.290
+- mappo_d2 [MAPPO] S_B=0.430
+- mappo_mix70 [MAPPO] S_B=0.992
+- mappo_d2mix70 [MAPPO] S_B=0.433
+- mappo_init [MAPPO] S_B=0.988
+- mappo_initd2mix70 [MAPPO] S_B=0.381
+- mappo_budget2035 [MAPPO] S_B=0.404
+- vdn_d2 [VDN] S_B=0.334
+- vdn_mix70 [VDN] S_B=0.316
+- vdn_init [VDN] S_B=0.231
+- mappo_m85_bi [MAPPO] S_B=0.975
+- mappo_m100_bi_hi [MAPPO] S_B=0.979
+- mappo_m70_bi_local [IPPO] S_B=0.973
+- mappo_m100_bi_local [IPPO] S_B=0.977

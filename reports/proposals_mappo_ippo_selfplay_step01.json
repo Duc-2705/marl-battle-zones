@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "ippo_selfplay_step01_hi",
+    "desc": "IPPO self-play + step -0.01 + hard init from easy",
+    "overrides": {"CRITIC_MODE": "local", "OPPONENT_MODE": "selfplay", "STEP_REWARD": -0.01, "INIT_HARD_FROM_EASY": true}
+  },
+  {
+    "tag": "selfplay_step01",
+    "desc": "MAPPO self-play + step reward -0.01",
+    "overrides": {"OPPONENT_MODE": "selfplay", "STEP_REWARD": -0.01}
+  }
+]

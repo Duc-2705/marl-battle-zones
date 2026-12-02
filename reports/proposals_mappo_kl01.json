@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "kl005",
+    "desc": "KL-to-base 0.05 + 70% base",
+    "overrides": {"BASE_MIX_PROB": 0.7, "BASE_KL_COEF": 0.05}
+  }
+]

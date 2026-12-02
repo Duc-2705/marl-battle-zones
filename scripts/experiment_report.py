@@ -60,24 +60,119 @@ def cfg_str(exp):
         parts.append(f"mix={val('BASE_MIX_PROB'):.2f}")
     if val("DEAD_PENALTY") != DEFAULT_EXP["DEAD_PENALTY"]:
         parts.append(f"dead={val('DEAD_PENALTY'):.1f}")
+    if val("STEP_REWARD") != DEFAULT_EXP["STEP_REWARD"]:
+        parts.append(f"step={val('STEP_REWARD'):.3f}")
+    if val("REWARD_SCALE") != DEFAULT_EXP["REWARD_SCALE"]:
+        parts.append(f"scale={val('REWARD_SCALE'):.0f}")
+    if val("DOUBLE_Q") != DEFAULT_EXP["DOUBLE_Q"]:
+        parts.append("dq")
+    if val("VDN_LR") != DEFAULT_EXP["VDN_LR"]:
+        parts.append(f"lr={val('VDN_LR'):.0e}")
+    if (val("VDN_BATCH"), val("VDN_TRAIN_EVERY")) != (
+            DEFAULT_EXP["VDN_BATCH"], DEFAULT_EXP["VDN_TRAIN_EVERY"]):
+        parts.append(f"bs={val('VDN_BATCH')}/{val('VDN_TRAIN_EVERY')}")
     if val("HP_SHAPING") != DEFAULT_EXP["HP_SHAPING"]:
         parts.append(f"hp={val('HP_SHAPING'):.2f}")
     if val("GREEN_SHAPING") != DEFAULT_EXP["GREEN_SHAPING"]:
         parts.append(f"green={val('GREEN_SHAPING'):.2f}")
+    if val("ENEMY_HP_SHAPING") != DEFAULT_EXP["ENEMY_HP_SHAPING"]:
+        parts.append(f"ehp={val('ENEMY_HP_SHAPING'):.2f}")
+    if val("ADV_SHAPING") != DEFAULT_EXP["ADV_SHAPING"]:
+        parts.append(f"adv={val('ADV_SHAPING'):.2f}")
+    if val("FOCUS_SHAPING") != DEFAULT_EXP["FOCUS_SHAPING"]:
+        parts.append(f"focus={val('FOCUS_SHAPING'):.2f}")
+    if val("ATTACK_PENALTY") != DEFAULT_EXP["ATTACK_PENALTY"]:
+        parts.append(f"attack={val('ATTACK_PENALTY'):.2f}")
+    if val("ACTION_MASK") != DEFAULT_EXP["ACTION_MASK"]:
+        parts.append("mask")
+    if val("ATK_REWARD") != DEFAULT_EXP["ATK_REWARD"]:
+        parts.append(f"atk={val('ATK_REWARD'):.2f}")
+    if val("APPROACH_COEF") != DEFAULT_EXP["APPROACH_COEF"]:
+        parts.append(f"appr={val('APPROACH_COEF'):.2f}")
+    if val("BASE_KL_COEF") != DEFAULT_EXP["BASE_KL_COEF"]:
+        parts.append(f"kl={val('BASE_KL_COEF'):.2f}")
+    if (val("QTRAN_OPT_WEIGHT") != DEFAULT_EXP["QTRAN_OPT_WEIGHT"]
+            or val("QTRAN_NOPT_WEIGHT") != DEFAULT_EXP["QTRAN_NOPT_WEIGHT"]):
+        parts.append(f"qaux={val('QTRAN_OPT_WEIGHT'):.1f}/{val('QTRAN_NOPT_WEIGHT'):.1f}")
     if val("INIT_HARD_FROM_EASY") != DEFAULT_EXP["INIT_HARD_FROM_EASY"]:
         parts.append("init=yes")
     if val("INIT_FROM_BASE") != DEFAULT_EXP["INIT_FROM_BASE"]:
         parts.append("baseinit=yes")
-    if val("CRITIC_MODE") != DEFAULT_EXP["CRITIC_MODE"]:
-        parts.append(f"critic={val('CRITIC_MODE')}")
-    if val("VALUE_ALGO") != DEFAULT_EXP["VALUE_ALGO"]:
-        parts.append(f"algo={val('VALUE_ALGO')}")
+    if val("OPPONENT_MODE") != DEFAULT_EXP["OPPONENT_MODE"]:
+        parts.append(f"opp={val('OPPONENT_MODE')}")
+    if val("VALUE_ALGO") == "maddpg":
+        parts.append("maddpg")
     if val("DETERMINISTIC_EVAL") != DEFAULT_EXP["DETERMINISTIC_EVAL"]:
         parts.append("det=yes")
     return ", ".join(parts) or "control"
 
 
-def _row_line(tag, algo, desc, exp, summary, status="complete"):
+def _kernel_ref(entry):
+    ref = entry.get("kernel_id")
+    if not ref:
+        return "-"
+    owner, _, slug = ref.partition("/")
+    return f"{owner.lower()}/{slug}" if slug else ref
+
+
+def _version(entry):
+    v = entry.get("kernel_version")
+    return f"v{v}" if v else "-"
+
+
+def algo_info(algo, exp):
+    """(family, concrete algorithm) from the notebook family + EXP knobs."""
+    exp = exp or {}
+    if algo == "mappo":
+        mode = exp.get("CRITIC_MODE", "global")
+        return "policy-based", {"local": "IPPO", "coma": "COMA"}.get(mode, "MAPPO")
+    value = exp.get("VALUE_ALGO", "vdn")
+    if value == "maddpg":
+        # MADDPG is an actor-critic method even though it runs in the value notebook.
+        return "policy-based", "MADDPG"
+    return "value-based", {"qmix": "QMIX", "qplex": "QPLEX", "qtran": "QTRAN"}.get(value, "VDN")
+
+
+def baseline_free(exp):
+    """True when training never used the staff baseline (opponent/init/KL)."""
+    exp = exp or {}
+    return (float(exp.get("BASE_MIX_PROB", 0.0) or 0.0) == 0.0
+            and not exp.get("INIT_FROM_BASE")
+            and float(exp.get("BASE_KL_COEF", 0.0) or 0.0) == 0.0)
+
+
+def _sep(n, right=()):
+    return "|" + "|".join("---:" if i in right else "---" for i in range(n)) + "|"
+
+
+def display_tag(tag, algo, exp):
+    """Consistent tag: {algo}_{config}, stripping the notebook-family prefix."""
+    _, alg = algo_info(algo, exp)
+    a = alg.lower()
+    parts = [p for p in str(tag).lower().replace("-", "_").split("_")
+             if p and p not in ("mappo", "vdn", a)]
+    cfg = "_".join(parts)
+    return f"{a}_{cfg}" if cfg else a
+
+
+def _pulled(entry):
+    ts = entry.get("downloaded_at")
+    if not ts:
+        return "-"
+    try:
+        dt = datetime.datetime.fromisoformat(ts)
+    except ValueError:
+        return ts
+    return dt.strftime("%H:%M %d/%m/%y")
+
+
+def _row_line(tag, algo, desc, exp, summary, account="-", kernel="-", version=None,
+              pulled="-"):
+    ver = f"v{version}" if version else "-"
+    kref = f"`{kernel}`" if kernel and kernel != "-" else "-"
+    family, alg = algo_info(algo, exp)
+    opp = (exp or {}).get("OPPONENT_MODE", "random")
+    dtag = display_tag(tag, algo, exp)
     if summary and summary.get("best_sb") is not None:
         pol = summary["best_policy"]
         m = summary["hard_base"] if pol == "hard" else summary["easy_base"]
@@ -87,17 +182,22 @@ def _row_line(tag, algo, desc, exp, summary, status="complete"):
         hr = summary.get("hard_random")
         hrw = f"{100*hr['win']:.0f}% / kill {hr['kill_pct']:.1f}%" if hr else "-"
         mins = (summary.get("training_seconds") or 0) / 60.0
-        return (f"| {tag} | {algo} | {cfg_str(exp)} | {sbv:.3f} | {pol} | {wdl} | {kd} | "
-                f"{hrw} | {mins:.1f} |")
-    return f"| {tag} | {algo} | {cfg_str(exp)} | - | - | - | - | - | - |"
+        return (f"| {dtag} | {family} | {alg} | {opp} | {account} | {kref} | {ver} | {pulled} | {cfg_str(exp)} | "
+                f"{sbv:.3f} | {pol} | {wdl} | {kd} | {hrw} | {mins:.1f} |")
+    return (f"| {dtag} | {family} | {alg} | {opp} | {account} | {kref} | {ver} | {pulled} | {cfg_str(exp)} | "
+            f"- | - | - | - | - | - |")
 
 
 def build_report(state, controls, classes, path):
     entries = []
     for tag, e in state.get("experiments", {}).items():
         entries.append((tag, e))
-    completed = [(t, e) for t, e in entries if e.get("status") == "complete" and e.get("summary")]
+    completed_all = [(t, e) for t, e in entries
+                     if e.get("status") == "complete" and e.get("summary")]
+    completed = [(t, e) for t, e in completed_all if baseline_free(e.get("exp"))]
+    invalid = [(t, e) for t, e in completed_all if not baseline_free(e.get("exp"))]
     completed.sort(key=lambda x: x[1]["summary"]["best_sb"], reverse=True)
+    invalid.sort(key=lambda x: x[1]["summary"]["best_sb"], reverse=True)
 
     lines = [
         "# Kaggle experiments — batch 1",
@@ -108,33 +208,60 @@ def build_report(state, controls, classes, path):
         "",
         "## Ranking (completed)",
         "",
-        "| # | tag | algo | config | best S_B | policy | W/D/L | kill/death | hard random | train min |",
-        "|---:|---|---|---|---:|---|---|---|---|---:|",
+        "| # | tag | family | algo | opp | account | kernel | ver | pulled | config | best S_B | policy | W/D/L | kill/death | hard random | train min |",
+        _sep(16, {0, 10}),
     ]
     for i, (tag, e) in enumerate(completed, 1):
         lines.append(f"| {i} " + _row_line(tag, e.get("algo"), e.get("desc"),
-                                             e.get("exp"), e.get("summary")))
+                                             e.get("exp"), e.get("summary"),
+                                             account=e.get("account") or "-",
+                                             kernel=_kernel_ref(e),
+                                             version=e.get("kernel_version"),
+                                             pulled=_pulled(e)))
+
+    if invalid:
+        lines += ["", f"_{len(invalid)} experiment dùng baseline trong training "
+                      "(opponent/init/KL) nên **protocol-invalid** theo rule mới; "
+                      "không xếp hạng và không dùng cho submission._"]
 
     if controls:
-        lines += ["", "## Controls (previous run)", "",
-                  "| tag | algo | config | best S_B | policy | W/D/L | kill/death | hard random | train min |",
-                  "|---|---|---|---:|---|---|---|---|---:|"]
+        lines += ["", "## Controls (previous run — protocol-invalid: mixed opponent)", "",
+                  "| tag | family | algo | opp | account | kernel | ver | pulled | config | best S_B | policy | W/D/L | kill/death | hard random | train min |",
+                  _sep(15, {9})]
         for tag, algo, desc, exp, summary in controls:
             lines.append(_row_line(tag, algo, desc, exp, summary))
 
-    pending = [(t, e) for t, e in entries if e.get("status") != "complete"]
+    pending = [(t, e) for t, e in entries
+               if e.get("status") not in ("complete", "skipped")]
     if pending:
-        lines += ["", "## Pending / failed", "",
-                  "| tag | algo | status | account | error |", "|---|---|---|---|---|"]
+        lines += ["", "## Pending / running / failed", "",
+                  "| tag | family | algo | opp | account | kernel | ver | status | source | error |",
+                  _sep(10)]
         for tag, e in pending:
-            err = (e.get("error") or "")[:160].replace("|", "/")
-            lines.append(f"| {tag} | {e.get('algo')} | {e.get('status')} | {e.get('account') or '-'} | {err} |")
+            err = " ".join((e.get("error") or "").split())[:160].replace("|", "/")
+            family, alg = algo_info(e.get("algo"), e.get("exp"))
+            dtag = display_tag(tag, e.get("algo"), e.get("exp"))
+            opp = (e.get("exp") or {}).get("OPPONENT_MODE", "random")
+            lines.append(f"| {dtag} | {family} | {alg} | {opp} | {e.get('account') or '-'} | "
+                         f"`{_kernel_ref(e)}` | {_version(e)} | {e.get('status')} | "
+                         f"{e.get('proposed_by') or '-'} | {err} |")
+    skipped = [(t, e) for t, e in entries if e.get("status") == "skipped"]
+    if skipped:
+        lines += ["", f"_{len(skipped)} experiment đã loại (skipped): "
+                      f"{', '.join(display_tag(t, e.get('algo'), e.get('exp')) for t, e in skipped)}._"]
 
     lines += ["", "## Details", ""]
     for tag, e in completed:
         s = e["summary"]
         exp = e.get("exp") or {}
-        lines += [f"### {tag} — {e.get('desc', '')}", "",
+        family, alg = algo_info(e.get("algo"), e.get("exp"))
+        dtag = display_tag(tag, e.get("algo"), e.get("exp"))
+        lines += [f"### {dtag} — {e.get('desc', '')}", "",
+                  f"family: {family} · algorithm: {alg}  ",
+                  f"protocol: {'valid (baseline-free training)' if baseline_free(e.get('exp')) else 'INVALID (baseline used in training)'}  ",
+                  f"opponent: {(e.get('exp') or {}).get('OPPONENT_MODE', 'random')}  ",
+                  f"account: {e.get('account') or '-'} · kernel: `{_kernel_ref(e)}` · version: {_version(e)}  ",
+                  f"pulled: {_pulled(e)}  ",
                   f"config: `{json.dumps(exp)}`  ",
                   f"training: {(s.get('training_seconds') or 0)/60:.1f} min  ",
                   f"S_B(hard policy) = {s['sb_hard']:.4f} · S_B(easy→hard policy) = {s['sb_easy']:.4f}",
@@ -150,6 +277,29 @@ def build_report(state, controls, classes, path):
             lines.append(f"| {name} | {opp} | {eps} | {100*m['win']:.0f} | {100*m['draw']:.0f} | "
                          f"{100*m['loss']:.0f} | {m['kill_pct']:.2f} | {m['death_pct']:.2f} | "
                          f"{m['kd_ratio']:.2f} | {m['mean_len']:.0f} |")
+        txt = e.get("analysis_text")
+        a = e.get("analysis")
+        if txt:
+            lines.append("")
+            lines.extend(txt.strip().splitlines())
+        elif a:
+            lines.append("")
+            lines.append("**Phân tích**")
+            for x in a.get("strengths", []):
+                lines.append(f"- Tốt: {x}")
+            for x in a.get("weaknesses", []):
+                lines.append(f"- Chưa tốt: {x}")
+            if a.get("causes"):
+                lines.append("**Nguyên nhân:** " + " ".join(a["causes"]))
+            if a.get("proposals"):
+                lines.append("**Đề xuất:** " + "; ".join(
+                    f"`{p['tag']}` — {p['desc']}" for p in a["proposals"]))
+            added = e.get("proposals_added") or []
+            if added:
+                lines.append("**Đã thêm vào pending:** " + ", ".join(f"`{t}`" for t in added))
+        elif e.get("needs_analysis"):
+            lines.append("")
+            lines.append("*Chờ Claude phân tích (analysis queue).*")
         lines.append("")
 
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")

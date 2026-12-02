@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "rand_focus02",
+    "desc": "Random opponent + focus-fire shaping 0.2",
+    "overrides": {"FOCUS_SHAPING": 0.2}
+  },
+  {
+    "tag": "rand_focus05_nopen",
+    "desc": "Random opponent + focus-fire shaping 0.5 + no attack penalty",
+    "overrides": {"FOCUS_SHAPING": 0.5, "ATTACK_PENALTY": 0.0}
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "rand_qmix_ehp02",
+    "desc": "QMIX, random opponent + enemy-HP shaping 0.2",
+    "overrides": {"VALUE_ALGO": "qmix", "ENEMY_HP_SHAPING": 0.2}
+  },
+  {
+    "tag": "rand_qmix_nopen",
+    "desc": "QMIX, random opponent + no attack penalty",
+    "overrides": {"VALUE_ALGO": "qmix", "ATTACK_PENALTY": 0.0}
+  }
+]

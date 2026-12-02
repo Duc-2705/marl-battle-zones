@@ -59,6 +59,83 @@ def run(account, args, timeout=180):
                           timeout=timeout)
 
 
+def token_owner(account, timeout=180):
+    """Best-effort real owner of a token.
+
+    `datasets list -m` only lists datasets owned by the authenticated account, so the
+    ref prefix is the token's real username. Returns None when the account owns nothing
+    (identity cannot be inferred this way).
+    """
+    try:
+        r = run(account, ["datasets", "list", "-m", "--page-size", "50"], timeout=timeout)
+    except Exception:  # noqa: BLE001
+        return None
+    text = (r.stdout or "") + (r.stderr or "")
+    counts = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if "/" not in line or line.lower().startswith("ref"):
+            continue
+        owner = line.split()[0].split("/")[0].strip()
+        if owner and owner.lower() not in ("warning:", "error:"):
+            counts[owner] = counts.get(owner, 0) + 1
+    return max(counts, key=counts.get) if counts else None
+
+
+def kernel_version(account, ref, timeout=120):
+    """Current Kaggle notebook version number for `owner/slug` (best effort)."""
+    user, key = account
+    owner, slug = ref.split("/", 1)
+    old = {k: os.environ.get(k) for k in ("KAGGLE_CONFIG_DIR", "KAGGLE_API_TOKEN")}
+    os.environ["KAGGLE_CONFIG_DIR"] = config_dir(user, key)
+    os.environ["KAGGLE_API_TOKEN"] = key
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
+
+        api = KaggleApi()
+        api.authenticate()
+        with api.build_kaggle_client() as client:
+            req = ApiGetKernelRequest()
+            req.user_name = owner
+            req.kernel_slug = slug
+            resp = client.kernels.kernels_api_client.get_kernel(req)
+        version = int(getattr(resp.metadata, "current_version_number", 0) or 0)
+        return version or None
+    except Exception:  # noqa: BLE001
+        return None
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def verified_accounts(accounts=None, log=print):
+    """Drop accounts whose label does not match the token's real owner.
+
+    A pasted token from another login authenticates as that other user; pushing
+    `{label}/{slug}` then fails with 409 Conflict. Checking ownership up front avoids
+    wasting session slots and mis-attributing kernels.
+    """
+    out = []
+    for acc in accounts or load_accounts():
+        if acc[0] in EXCLUDED:
+            log(f"account {acc[0]}: excluded")
+            continue
+        owner = token_owner(acc)
+        if owner is None:
+            log(f"account {acc[0]}: owner unknown (no owned datasets); keeping")
+            out.append(acc)
+        elif owner.lower() != acc[0].lower():
+            log(f"account {acc[0]}: token belongs to {owner} -> SKIPPED")
+        else:
+            log(f"account {acc[0]}: token verified")
+            out.append(acc)
+    return out
+
+
 def main():
     accounts = load_accounts()
     print("accounts:", len(accounts))

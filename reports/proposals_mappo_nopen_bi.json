@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "nopen_dead12_bi",
+    "desc": "No attack penalty + death -1.2 + base-init + 70% base",
+    "overrides": {"BASE_MIX_PROB": 0.7, "ATTACK_PENALTY": 0.0, "DEAD_PENALTY": -1.2, "INIT_FROM_BASE": true}
+  },
+  {
+    "tag": "nopen_dead15_bi",
+    "desc": "No attack penalty + death -1.5 + base-init + 70% base",
+    "overrides": {"BASE_MIX_PROB": 0.7, "ATTACK_PENALTY": 0.0, "DEAD_PENALTY": -1.5, "INIT_FROM_BASE": true}
+  }
+]

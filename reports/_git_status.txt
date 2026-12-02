@@ -1,0 +1,157 @@
+﻿ M notebooks/A_policy_based.ipynb
+ M notebooks/A_value_based.ipynb
+ M notebooks/src/common_config.py
+ M notebooks/src/common_env_eval.py
+ M notebooks/src/mappo_models.py
+ M notebooks/src/mappo_train.py
+ M notebooks/src/vdn_models.py
+ M notebooks/src/vdn_train.py
+ M reports/experiments.md
+ M scripts/experiment_report.py
+ M scripts/experiment_runner.py
+ M scripts/experiment_specs.py
+ M scripts/kaggle_accounts.py
+?? reports/_deep_data.md
+?? reports/_git_status.txt
+?? reports/_pending_review.md
+?? reports/analysis_mappo_appr0.md
+?? reports/analysis_mappo_appr10.md
+?? reports/analysis_mappo_b3025.md
+?? reports/analysis_mappo_coma_baseinit_mix70.md
+?? reports/analysis_mappo_coma_fix_baseinit_mix70.md
+?? reports/analysis_mappo_coma_fix_bi_m100.md
+?? reports/analysis_mappo_coma_fix_mix70.md
+?? reports/analysis_mappo_coma_league_default.md
+?? reports/analysis_mappo_coma_selfplay_default.md
+?? reports/analysis_mappo_dead05.md
+?? reports/analysis_mappo_dead05_bi.md
+?? reports/analysis_mappo_dead075.md
+?? reports/analysis_mappo_dead12.md
+?? reports/analysis_mappo_green005.md
+?? reports/analysis_mappo_greenneg.md
+?? reports/analysis_mappo_ippo_league_default.md
+?? reports/analysis_mappo_ippo_selfplay_default.md
+?? reports/analysis_mappo_ippo_selfplay_step005.md
+?? reports/analysis_mappo_ippo_selfplay_step01.md
+?? reports/analysis_mappo_ippo_selfplay_step01_combat.md
+?? reports/analysis_mappo_ippo_selfplay_step01_hi.md
+?? reports/analysis_mappo_ippo_selfplay_step01_mask.md
+?? reports/analysis_mappo_kl01.md
+?? reports/analysis_mappo_kl01_bi.md
+?? reports/analysis_mappo_league_default.md
+?? reports/analysis_mappo_nopen.md
+?? reports/analysis_mappo_nopen_bi.md
+?? reports/analysis_mappo_nopen_dead12.md
+?? reports/analysis_mappo_rand.md
+?? reports/analysis_mappo_rand_adv005.md
+?? reports/analysis_mappo_rand_b2035.md
+?? reports/analysis_mappo_rand_b3025.md
+?? reports/analysis_mappo_rand_coma.md
+?? reports/analysis_mappo_rand_combat.md
+?? reports/analysis_mappo_rand_combat_b3025.md
+?? reports/analysis_mappo_rand_dead05.md
+?? reports/analysis_mappo_rand_ehp01.md
+?? reports/analysis_mappo_rand_ehp02.md
+?? reports/analysis_mappo_rand_ehp02_b2035.md
+?? reports/analysis_mappo_rand_ehp02_nopen.md
+?? reports/analysis_mappo_rand_ehp02_step01.md
+?? reports/analysis_mappo_rand_focus02.md
+?? reports/analysis_mappo_rand_focus05.md
+?? reports/analysis_mappo_rand_focus05_nopen.md
+?? reports/analysis_mappo_rand_hi.md
+?? reports/analysis_mappo_rand_ippo.md
+?? reports/analysis_mappo_rand_ippo_nopen.md
+?? reports/analysis_mappo_rand_nopen.md
+?? reports/analysis_mappo_rand_nopen_adv005.md
+?? reports/analysis_mappo_rand_nopen_dead15.md
+?? reports/analysis_mappo_selfplay_default.md
+?? reports/analysis_mappo_selfplay_step01.md
+?? reports/analysis_mappo_selfplay_step01_hi.md
+?? reports/analysis_mappo_selfplay_steppen.md
+?? reports/analysis_vdn_combat.md
+?? reports/analysis_vdn_d2mix70.md
+?? reports/analysis_vdn_double_scale81.md
+?? reports/analysis_vdn_fast.md
+?? reports/analysis_vdn_league_default.md
+?? reports/analysis_vdn_league_steppen.md
+?? reports/analysis_vdn_m100_bi.md
+?? reports/analysis_vdn_m100_bi_qmix.md
+?? reports/analysis_vdn_maddpg_combat_b3025.md
+?? reports/analysis_vdn_maddpg_combat_b3025_seed1.md
+?? reports/analysis_vdn_maddpg_combat_b3520.md
+?? reports/analysis_vdn_maddpg_combat_league.md
+?? reports/analysis_vdn_maddpg_combat_seed0.md
+?? reports/analysis_vdn_maddpg_combat_seed1.md
+?? reports/analysis_vdn_maddpg_combat_seed2.md
+?? reports/analysis_vdn_maddpg_combat_seed3.md
+?? reports/analysis_vdn_maddpg_combat_selfplay.md
+?? reports/analysis_vdn_maddpg_combat_selfplay_b3520.md
+?? reports/analysis_vdn_maddpg_combat_selfplay_seed1.md
+?? reports/analysis_vdn_maddpg_rand.md
+?? reports/analysis_vdn_maddpg_scale81.md
+?? reports/analysis_vdn_qmix_combat.md
+?? reports/analysis_vdn_qmix_double_scale81.md
+?? reports/analysis_vdn_qmix_fast.md
+?? reports/analysis_vdn_qmix_league_default.md
+?? reports/analysis_vdn_qmix_scale81.md
+?? reports/analysis_vdn_qmix_scale81_combat.md
+?? reports/analysis_vdn_qmix_scale81_ehp02.md
+?? reports/analysis_vdn_qmix_scale81_fast.md
+?? reports/analysis_vdn_qmix_scale81_nopen.md
+?? reports/analysis_vdn_qmix_scale81_selfplay.md
+?? reports/analysis_vdn_qmix_scale81_step005.md
+?? reports/analysis_vdn_qmix_selfplay_default.md
+?? reports/analysis_vdn_qplex_fix_baseinit_mix70.md
+?? reports/analysis_vdn_qplex_fix_bi_m100.md
+?? reports/analysis_vdn_qplex_fix_mix70.md
+?? reports/analysis_vdn_qplex_league_default.md
+?? reports/analysis_vdn_qplex_selfplay_default.md
+?? reports/analysis_vdn_qtran_baseinit_mix70.md
+?? reports/analysis_vdn_qtran_league_default.md
+?? reports/analysis_vdn_qtran_mix70.md
+?? reports/analysis_vdn_qtran_selfplay_default.md
+?? reports/analysis_vdn_rand.md
+?? reports/analysis_vdn_rand_ehp02.md
+?? reports/analysis_vdn_rand_nopen.md
+?? reports/analysis_vdn_rand_qmix.md
+?? reports/analysis_vdn_rand_qmix_ehp02.md
+?? reports/analysis_vdn_rand_qmix_nopen.md
+?? reports/analysis_vdn_rand_qmix_nopen_step01.md
+?? reports/analysis_vdn_rand_qplex_focus05.md
+?? reports/analysis_vdn_rand_qtran.md
+?? reports/analysis_vdn_rand_qtran_ehp02.md
+?? reports/analysis_vdn_scale81.md
+?? reports/analysis_vdn_scale81_eps.md
+?? reports/analysis_vdn_scale81_fast.md
+?? reports/analysis_vdn_scale81_step005.md
+?? reports/analysis_vdn_selfplay_default.md
+?? reports/analysis_vdn_vdn_rand_qplex_ehp02.md
+?? reports/insights_2026-11-28.md
+?? reports/proposals_mappo_appr0.json
+?? reports/proposals_mappo_b3025.json
+?? reports/proposals_mappo_coma_baseinit_mix70.json
+?? reports/proposals_mappo_coma_fix_bi_m100.json
+?? reports/proposals_mappo_dead05.json
+?? reports/proposals_mappo_dead05_bi.json
+?? reports/proposals_mappo_green005.json
+?? reports/proposals_mappo_ippo_selfplay_step01.json
+?? reports/proposals_mappo_kl01.json
+?? reports/proposals_mappo_kl01_bi.json
+?? reports/proposals_mappo_nopen.json
+?? reports/proposals_mappo_nopen_bi.json
+?? reports/proposals_mappo_rand_ehp02.json
+?? reports/proposals_mappo_rand_focus05.json
+?? reports/proposals_mappo_rand_ippo.json
+?? reports/proposals_mappo_rand_nopen.json
+?? reports/proposals_mappo_selfplay_steppen.json
+?? reports/proposals_vdn_league_default.json
+?? reports/proposals_vdn_qplex_fix_mix70.json
+?? reports/proposals_vdn_rand.json
+?? reports/proposals_vdn_rand_qmix.json
+?? reports/proposals_vdn_rand_qmix_nopen.json
+?? reports/proposals_vdn_rand_qtran.json
+?? scripts/analysis_queue.py
+?? scripts/claude_analyst.py
+?? scripts/experiment_analysis.py
+?? scripts/runner_watchdog.ps1
+lines=156

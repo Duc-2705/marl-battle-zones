@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "league_steppen",
+    "desc": "VDN league + step reward -0.005",
+    "overrides": {"VALUE_ALGO": "vdn", "OPPONENT_MODE": "league", "STEP_REWARD": -0.005}
+  }
+]

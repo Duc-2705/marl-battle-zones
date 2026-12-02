@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "vdn_rand_nopen",
+    "desc": "VDN, random opponent + no attack penalty",
+    "overrides": {"VALUE_ALGO": "vdn", "ATTACK_PENALTY": 0.0}
+  },
+  {
+    "tag": "vdn_rand_ehp02",
+    "desc": "VDN, random opponent + enemy-HP shaping 0.2",
+    "overrides": {"VALUE_ALGO": "vdn", "ENEMY_HP_SHAPING": 0.2}
+  }
+]

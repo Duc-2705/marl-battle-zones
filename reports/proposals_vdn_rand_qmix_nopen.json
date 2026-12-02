@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "rand_qmix_nopen_step01",
+    "desc": "QMIX + no attack penalty + step reward -0.01",
+    "overrides": {"VALUE_ALGO": "qmix", "ATTACK_PENALTY": 0.0, "STEP_REWARD": -0.01}
+  }
+]

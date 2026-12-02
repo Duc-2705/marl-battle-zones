@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "dead075",
+    "desc": "Death penalty -0.75 + 70% base",
+    "overrides": {"BASE_MIX_PROB": 0.7, "DEAD_PENALTY": -0.75}
+  },
+  {
+    "tag": "dead05_bi",
+    "desc": "Death penalty -0.5 + base-init + 70% base",
+    "overrides": {"BASE_MIX_PROB": 0.7, "DEAD_PENALTY": -0.5, "INIT_FROM_BASE": true}
+  }
+]
