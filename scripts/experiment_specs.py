@@ -240,6 +240,11 @@ EXPERIMENTS = [
     {"algo": "vdn", "tag": "qmix_heur2",
      "desc": "QMIX vs tactical heuristic bot v2",
      "overrides": {"VALUE_ALGO": "qmix", "OPPONENT_MODE": "heuristic2"}},
+    {"algo": "mappo", "tag": "heur2mix_combat",
+     "desc": "MAPPO combat preset vs tactical bot v2 mixed with 20% random",
+     "overrides": {"OPPONENT_MODE": "heuristic2_mix", "RANDOM_MIX": 0.2,
+                   "ACTION_MASK": True, "ATK_REWARD": 0.4, "DEAD_PENALTY": -0.2,
+                   "STEP_REWARD": -0.002, "APPROACH_COEF": 0.4, "ATTACK_PENALTY": 0.0}},
 ]
 
 # Reference runs from the previous batch are dropped: they trained against the staff
