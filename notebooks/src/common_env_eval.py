@@ -69,6 +69,81 @@ class HeuristicPolicy(Policy):
         return action.astype(np.int64)
 
 
+class TacticalHeuristicPolicy(HeuristicPolicy):
+    """Stronger scripted bot (v2): focus fire, retreat when wounded, heal in green
+    zones, and avoid moving next to several enemies. Local observation only."""
+
+    def __init__(self, seed=None, retreat_hp=0.4, heal_hp=0.7):
+        super().__init__(seed)
+        self.retreat_hp = float(retreat_hp)   # HP is normalised to [0, 1]
+        self.heal_hp = float(heal_hp)
+
+    def _danger(self, enemy):
+        """Number of enemies in the 8-neighbourhood of every cell."""
+        pad = np.pad(enemy.astype(np.float32), ((0, 0), (1, 1), (1, 1)))
+        out = np.zeros(pad[:, 1:-1, 1:-1].shape, np.float32)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                out += pad[:, 1 + dy:14 + dy, 1 + dx:14 + dx]
+        return out
+
+    def _aim(self, tx, ty):
+        norm = np.hypot(self.moves[:, 0], self.moves[:, 1]) + 1e-6
+        return ((self.moves[None, :, 0] * tx[:, None]
+                 + self.moves[None, :, 1] * ty[:, None]) / norm[None, :])
+
+    def act(self, obs):
+        n = len(obs)
+        if n == 0:
+            return np.zeros(0, dtype=np.int64)
+        enemy = obs[..., 3] > 0
+        ehp = obs[..., 4]
+        myhp = obs[:, 6, 6, 2]
+        atk_present = enemy[:, self.atk_row, self.atk_col]
+        atk_hp = np.where(atk_present, ehp[:, self.atk_row, self.atk_col], 9e9)
+        has_adjacent = atk_present.any(axis=1)
+        attack_action = 13 + atk_hp.argmin(axis=1)
+
+        dist2 = np.where(enemy, self.dy ** 2 + self.dx ** 2, 1e9).reshape(n, -1)
+        nearest = dist2.argmin(axis=1)
+        ty = (nearest // 13 - 6).astype(np.float32)
+        tx = (nearest % 13 - 6).astype(np.float32)
+        visible = dist2.min(axis=1) < 1e8
+
+        danger = self._danger(enemy)
+        blocked = ((obs[..., 0] > 0)[:, self.move_row, self.move_col]
+                   | (obs[..., 1] > 0)[:, self.move_row, self.move_col])
+        danger_move = danger[:, self.move_row, self.move_col]
+
+        aim = self._aim(tx, ty)
+        retreat = np.where(blocked, -1e9, -aim - 0.30 * danger_move)
+        advance = np.where(blocked, -1e9, aim - 0.15 * danger_move)
+
+        green = obs[..., 6] > 0
+        gdist2 = np.where(green, self.dy ** 2 + self.dx ** 2, 1e9).reshape(n, -1)
+        gnearest = gdist2.argmin(axis=1)
+        gty = (gnearest // 13 - 6).astype(np.float32)
+        gtx = (gnearest % 13 - 6).astype(np.float32)
+        green_visible = gdist2.min(axis=1) < 1e8
+        heal = np.where(blocked, -1e9, self._aim(gtx, gty) - 0.10 * danger_move)
+
+        stuck = (advance <= -1e8).all(axis=1)
+        wounded = myhp <= self.retreat_hp
+        hurt = myhp <= self.heal_hp
+        can_retreat = (retreat > -1e8).any(axis=1)
+        # No enemy in view: push forward (agents always perceive their army on the left).
+        forward = np.where(self.moves[None, :, 0] > 0, self.moves[None, :, 0], -1e9)
+        forward = np.where(blocked, -1e9, forward)
+        forward_ok = (forward > -1e8).any(axis=1)
+
+        action = np.where(visible & ~stuck, advance.argmax(axis=1),
+                          np.where(forward_ok, forward.argmax(axis=1), 6))
+        action = np.where(has_adjacent, attack_action, action)
+        action = np.where(wounded & has_adjacent & can_retreat, retreat.argmax(axis=1), action)
+        action = np.where(~visible & hurt & green_visible, heal.argmax(axis=1), action)
+        return action.astype(np.int64)
+
+
 class TorchPolicy(Policy):
     """Wraps any module obs (N,13,13,7) -> logits (N,21)."""
 
@@ -102,6 +177,7 @@ class OpponentSampler:
         self.rng = np.random.default_rng(seed + 900)
         self.random_policy = RandomPolicy(seed=seed + 901)
         self.heuristic_policy = HeuristicPolicy(seed=seed + 902)
+        self.heuristic2_policy = TacticalHeuristicPolicy(seed=seed + 903)
         self.pool = []
         self.pool_size = max(1, int(pool_size))
         self.random_mix = float(random_mix)
@@ -118,6 +194,11 @@ class OpponentSampler:
             return self.heuristic_policy
         if self.mode == "heuristic_mix":
             return (self.heuristic_policy if self.rng.random() >= self.random_mix
+                    else self.random_policy)
+        if self.mode == "heuristic2":
+            return self.heuristic2_policy
+        if self.mode == "heuristic2_mix":
+            return (self.heuristic2_policy if self.rng.random() >= self.random_mix
                     else self.random_policy)
         if self.mode == "selfplay":
             return self.pool[-1]

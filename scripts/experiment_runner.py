@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kaggle_accounts import (load_accounts, run as kaggle_run, token_owner,
                              kernel_version)  # noqa: E402
 from experiment_specs import DEFAULT_EXP, EXPERIMENTS, CONTROLS  # noqa: E402
-from experiment_report import summarize, build_report, algo_info  # noqa: E402
+from experiment_report import summarize, build_report, algo_info, baseline_free  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EXP_ROOT = ROOT / "experiments"
@@ -477,6 +477,9 @@ def add_missing():
             continue
         exp = dict(DEFAULT_EXP)
         exp.update(spec["overrides"])
+        if not baseline_free(exp):
+            log(f"skip {key}: baseline in training is evaluation-only")
+            continue
         d = EXP_ROOT / key
         code = build_notebook(spec["algo"], exp, d)
         added[key] = {

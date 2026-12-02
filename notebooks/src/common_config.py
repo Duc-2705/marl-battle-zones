@@ -47,8 +47,10 @@ if SMOKE_TEST:
 def make_opponent_sampler(seed):
     """Random / self-play / league. Snapshots come from this run only (no pretrained)."""
     mode = str(EXP.get("OPPONENT_MODE", "random")).lower()
-    if mode not in ("random", "selfplay", "league", "heuristic", "heuristic_mix"):
-        raise ValueError("OPPONENT_MODE must be random, selfplay, league, heuristic or heuristic_mix")
+    if mode not in ("random", "selfplay", "league", "heuristic", "heuristic_mix",
+                    "heuristic2", "heuristic2_mix"):
+        raise ValueError("OPPONENT_MODE must be random, selfplay, league, heuristic, "
+                         "heuristic_mix, heuristic2 or heuristic2_mix")
     return OpponentSampler(seed, mode=mode,
                            pool_size=int(EXP.get("POOL_SIZE", 5)),
                            random_mix=float(EXP.get("RANDOM_MIX", 0.2)))
