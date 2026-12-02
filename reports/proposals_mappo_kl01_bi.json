@@ -1,7 +1,0 @@
-[
-  {
-    "tag": "kl005_bi",
-    "desc": "KL-to-base 0.05 + base-init + 70% base",
-    "overrides": {"BASE_MIX_PROB": 0.7, "BASE_KL_COEF": 0.05, "INIT_FROM_BASE": true}
-  }
-]

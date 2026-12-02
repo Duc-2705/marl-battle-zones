@@ -1,7 +1,0 @@
-[
-  {
-    "tag": "coma_fix_bi_m100",
-    "desc": "COMA fixed + actor init + base-only opponent",
-    "overrides": {"CRITIC_MODE": "coma", "BASE_MIX_PROB": 1.0, "INIT_FROM_BASE": true}
-  }
-]

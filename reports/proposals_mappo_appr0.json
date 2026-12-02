@@ -1,7 +1,0 @@
-[
-  {
-    "tag": "appr10",
-    "desc": "Approach shaping 0.10 + 70% base",
-    "overrides": {"BASE_MIX_PROB": 0.7, "APPROACH_COEF": 0.1}
-  }
-]

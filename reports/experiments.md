@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-02T11:14  
+Generated 2026-12-02T11:18  
 Accounts: phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 
@@ -96,8 +96,6 @@ Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 | 86 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
 | 87 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
 
-_60 experiment dùng baseline trong training (opponent/init/KL) nên **protocol-invalid** theo rule mới; không xếp hạng và không dùng cho submission._
-
 ## Controls (previous run — protocol-invalid: mixed opponent)
 
 | tag | family | algo | opp | account | kernel | ver | pulled | config | best S_B | policy | W/D/L | kill/death | hard random | train min |
@@ -119,8 +117,6 @@ _60 experiment dùng baseline trong training (opponent/init/KL) nên **protocol-
 | vdn_heur | value-based | VDN | heuristic | - | `-` | - | pending | - |  |
 | qmix_heur | value-based | QMIX | heuristic | - | `-` | - | pending | - |  |
 | qplex_combat | value-based | QPLEX | random | - | `-` | - | pending | - |  |
-
-_18 experiment đã loại (skipped): mappo_ehp05, mappo_adv005, mappo_adv01, mappo_focus05, coma_bi_m85_nopen, qplex_fix_bi_nopen, qmix_bi_nopen, qtran_bi_lowaux, mappo_m85_hi, mappo_m85, mappo_m65_hi, vdn_m85_bi, mappo_m70_bi_b2035, qmix_m85_bi, vdn_bi_hi, ippo_m85_bi_local, ippo_m100_bi_hi_local, coma_bi_m85._
 
 ## Details
 

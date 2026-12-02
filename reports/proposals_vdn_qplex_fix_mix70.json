@@ -1,7 +1,0 @@
-[
-  {
-    "tag": "qplex_fix_bi_m100",
-    "desc": "QPLEX fixed + trunk init + base-only opponent",
-    "overrides": {"VALUE_ALGO": "qplex", "BASE_MIX_PROB": 1.0, "INIT_FROM_BASE": true}
-  }
-]

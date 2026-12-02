@@ -1,7 +1,0 @@
-[
-  {
-    "tag": "greenneg",
-    "desc": "Green-zone shaping -0.005 (penalise camping) + 70% base",
-    "overrides": {"BASE_MIX_PROB": 0.7, "GREEN_SHAPING": -0.005}
-  }
-]
