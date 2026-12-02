@@ -1,0 +1,90 @@
+{
+  "algorithm": "VDN",
+  "policy_for_subtask_b": "vdn_hard",
+  "config": {
+    "seed": 0,
+    "total_train_minutes": 54.0,
+    "max_cycles": 500,
+    "obs_shape": [
+      13,
+      13,
+      7
+    ],
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "max_grad_norm": 0.5,
+    "approach_coef": 0.05,
+    "eval_seed": 20261216,
+    "eval_easy_eps": 20,
+    "eval_hard_eps": 50,
+    "base_policy_path": "",
+    "minutes_per_setting": 27.0
+  },
+  "vdn_config": {
+    "train_minutes": 27.0,
+    "max_env_steps": 300000,
+    "lr": 0.0003,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_frac": 0.5,
+    "buffer_capacity": 1500,
+    "warmup_steps": 1000,
+    "update_every": 4,
+    "batch_steps": 8,
+    "target_sync": 500,
+    "reward_scale": 0.2,
+    "selfplay_prob": 0.7,
+    "snapshot_every_steps": 40000,
+    "snapshot_after_steps": 60000,
+    "pool_size": 4,
+    "log_every": 5000
+  },
+  "seeds": {
+    "training": 0,
+    "evaluation": 20261216
+  },
+  "rows": [
+    {
+      "train_on": "easy",
+      "eval_on": "easy",
+      "opponent": "random",
+      "setting": "easy",
+      "episodes": 20,
+      "win": 0.25,
+      "draw": 0.45,
+      "loss": 0.3,
+      "kill_pct": 1.728395061728395,
+      "death_pct": 2.1604938271604937,
+      "kd_ratio": 0.8,
+      "mean_len": 500.0
+    },
+    {
+      "train_on": "hard",
+      "eval_on": "hard",
+      "opponent": "random",
+      "setting": "hard",
+      "episodes": 50,
+      "win": 0.96,
+      "draw": 0.04,
+      "loss": 0.0,
+      "kill_pct": 4.91358024691358,
+      "death_pct": 0.14814814814814814,
+      "kd_ratio": 33.166666666666664,
+      "mean_len": 500.0
+    },
+    {
+      "train_on": "easy",
+      "eval_on": "hard",
+      "opponent": "random",
+      "setting": "hard",
+      "episodes": 50,
+      "win": 0.34,
+      "draw": 0.22,
+      "loss": 0.44,
+      "kill_pct": 1.9259259259259258,
+      "death_pct": 2.1728395061728394,
+      "kd_ratio": 0.8863636363636364,
+      "mean_len": 500.0
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "algorithm": "vdn",
+  "family": "value-based",
+  "experiment_config": {
+    "EASY_MINUTES": 25.0,
+    "HARD_MINUTES": 30.0,
+    "BASE_MIX_PROB": 0.0,
+    "STEP_REWARD": 0.0,
+    "REWARD_SCALE": 81.0,
+    "DOUBLE_Q": false,
+    "VDN_LR": 0.0005,
+    "VDN_BATCH": 32,
+    "VDN_TRAIN_EVERY": 1,
+    "VDN_WARMUP": 256,
+    "VDN_REPLAY": 2000,
+    "EPS_END": 0.05,
+    "EPS_DECAY_STEPS": 50000,
+    "DEAD_PENALTY": -1.0,
+    "HP_SHAPING": 0.0,
+    "GREEN_SHAPING": 0.0,
+    "ENEMY_HP_SHAPING": 0.0,
+    "ADV_SHAPING": 0.0,
+    "FOCUS_SHAPING": 0.0,
+    "ATTACK_PENALTY": -0.02,
+    "APPROACH_COEF": 0.05,
+    "BASE_KL_COEF": 0.0,
+    "QTRAN_OPT_WEIGHT": 1.0,
+    "QTRAN_NOPT_WEIGHT": 0.1,
+    "OPPONENT_MODE": "random",
+    "SNAPSHOT_EVERY": 5,
+    "SELFPLAY_START": 2,
+    "POOL_SIZE": 5,
+    "RANDOM_MIX": 0.2,
+    "INIT_HARD_FROM_EASY": false,
+    "INIT_FROM_BASE": false,
+    "CRITIC_MODE": "global",
+    "VALUE_ALGO": "vdn",
+    "DETERMINISTIC_EVAL": false
+  },
+  "training_seconds": 3303.639247497,
+  "training_seconds_easy": 1504.574220808,
+  "training_seconds_hard": 1799.065026689,
+  "train_seeds": {
+    "easy": 123,
+    "hard": 456
+  },
+  "eval_seed": 20261216,
+  "training_opponent_mode": "random",
+  "base_policy": "/kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt",
+  "settings": [
+    "easy",
+    "hard"
+  ],
+  "rows": [
+    {
+      "experiment": "easy_to_easy",
+      "setting": "easy",
+      "opponent": "random",
+      "episodes": 20,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 16.790123456790123,
+        "death_pct": 0.9259259259259259,
+        "kd_ratio": 18.133333333333333,
+        "mean_len": 500.0
+      }
+    },
+    {
+      "experiment": "easy_to_easy",
+      "setting": "easy",
+      "opponent": "base_policy",
+      "episodes": 20,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 0.05,
+        "draw": 0.1,
+        "loss": 0.85,
+        "kill_pct": 0.6790123456790124,
+        "death_pct": 24.19753086419753,
+        "kd_ratio": 0.02806122448979592,
+        "mean_len": 449.75
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "setting": "hard",
+      "opponent": "random",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.5,
+        "draw": 0.12,
+        "loss": 0.38,
+        "kill_pct": 3.1604938271604937,
+        "death_pct": 2.7160493827160495,
+        "kd_ratio": 1.1636363636363636,
+        "mean_len": 500.0
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "setting": "hard",
+      "opponent": "base_policy",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.02,
+        "draw": 0.36,
+        "loss": 0.62,
+        "kill_pct": 0.07407407407407407,
+        "death_pct": 28.02469135802469,
+        "kd_ratio": 0.0026431718061674008,
+        "mean_len": 438.1
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "setting": "hard",
+      "opponent": "random",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.98,
+        "draw": 0.02,
+        "loss": 0.0,
+        "kill_pct": 11.82716049382716,
+        "death_pct": 1.0617283950617284,
+        "kd_ratio": 11.13953488372093,
+        "mean_len": 500.0
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "setting": "hard",
+      "opponent": "base_policy",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.04,
+        "draw": 0.3,
+        "loss": 0.66,
+        "kill_pct": 1.0617283950617284,
+        "death_pct": 31.728395061728396,
+        "kd_ratio": 0.03346303501945525,
+        "mean_len": 432.12
+      }
+    }
+  ]
+}

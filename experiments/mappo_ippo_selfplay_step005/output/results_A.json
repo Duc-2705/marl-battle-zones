@@ -1,0 +1,161 @@
+{
+  "algorithm": "ippo",
+  "family": "policy-based",
+  "experiment_config": {
+    "EASY_MINUTES": 25.0,
+    "HARD_MINUTES": 30.0,
+    "BASE_MIX_PROB": 0.0,
+    "STEP_REWARD": -0.005,
+    "DEAD_PENALTY": -1.0,
+    "HP_SHAPING": 0.0,
+    "GREEN_SHAPING": 0.0,
+    "ENEMY_HP_SHAPING": 0.0,
+    "ADV_SHAPING": 0.0,
+    "FOCUS_SHAPING": 0.0,
+    "ATTACK_PENALTY": -0.02,
+    "APPROACH_COEF": 0.05,
+    "BASE_KL_COEF": 0.0,
+    "QTRAN_OPT_WEIGHT": 1.0,
+    "QTRAN_NOPT_WEIGHT": 0.1,
+    "OPPONENT_MODE": "selfplay",
+    "SNAPSHOT_EVERY": 5,
+    "SELFPLAY_START": 2,
+    "POOL_SIZE": 5,
+    "RANDOM_MIX": 0.2,
+    "INIT_HARD_FROM_EASY": false,
+    "INIT_FROM_BASE": false,
+    "CRITIC_MODE": "local",
+    "VALUE_ALGO": "vdn",
+    "DETERMINISTIC_EVAL": false
+  },
+  "training_seconds": 3302.5201347820002,
+  "training_seconds_easy": 1503.893079106,
+  "training_seconds_hard": 1798.627055676,
+  "train_seeds": {
+    "easy": 123,
+    "hard": 456
+  },
+  "eval_seed": 20261216,
+  "training_opponent_mode": "random",
+  "base_policy": "/kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt",
+  "settings": [
+    "easy",
+    "hard"
+  ],
+  "rows": [
+    {
+      "experiment": "easy_to_easy",
+      "setting": "easy",
+      "opponent": "random",
+      "episodes": 20,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 99.75308641975309,
+        "death_pct": 0.06172839506172839,
+        "kd_ratio": 1616.0,
+        "mean_len": 301.75
+      }
+    },
+    {
+      "experiment": "easy_to_easy",
+      "setting": "easy",
+      "opponent": "base_policy",
+      "episodes": 20,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 0.75,
+        "draw": 0.0,
+        "loss": 0.25,
+        "kill_pct": 98.08641975308642,
+        "death_pct": 88.45679012345678,
+        "kd_ratio": 1.1088625261688765,
+        "mean_len": 233.9
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "setting": "hard",
+      "opponent": "random",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 98.71604938271605,
+        "death_pct": 0.0,
+        "kd_ratio": 3998.0,
+        "mean_len": 368.82
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "setting": "hard",
+      "opponent": "base_policy",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.04,
+        "draw": 0.06,
+        "loss": 0.9,
+        "kill_pct": 77.4320987654321,
+        "death_pct": 89.1358024691358,
+        "kd_ratio": 0.8686980609418282,
+        "mean_len": 500.0
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "setting": "hard",
+      "opponent": "random",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 99.77777777777777,
+        "death_pct": 0.0,
+        "kd_ratio": 4041.0,
+        "mean_len": 284.28
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "setting": "hard",
+      "opponent": "base_policy",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.6,
+        "draw": 0.0,
+        "loss": 0.4,
+        "kill_pct": 86.76543209876543,
+        "death_pct": 80.79012345679013,
+        "kd_ratio": 1.073960880195599,
+        "mean_len": 330.66
+      }
+    }
+  ]
+}

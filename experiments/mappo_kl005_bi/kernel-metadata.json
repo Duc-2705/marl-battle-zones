@@ -1,0 +1,20 @@
+{
+  "id": "TrgDinKai/policy-mappo-kl005-bi",
+  "title": "policy-mappo-kl005-bi",
+  "code_file": "A_policy_based.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "",
+  "dataset_sources": [
+    "kimanh2002/battle-zones"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": [
+    "kimanh2002/base-policy/pytorch/state3/1"
+  ]
+}

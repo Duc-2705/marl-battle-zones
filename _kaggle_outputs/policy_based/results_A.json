@@ -1,0 +1,87 @@
+{
+  "algorithm": "MAPPO",
+  "policy_for_subtask_b": "mappo_hard",
+  "config": {
+    "seed": 0,
+    "total_train_minutes": 54.0,
+    "max_cycles": 500,
+    "obs_shape": [
+      13,
+      13,
+      7
+    ],
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "max_grad_norm": 0.5,
+    "approach_coef": 0.05,
+    "eval_seed": 20261216,
+    "eval_easy_eps": 20,
+    "eval_hard_eps": 50,
+    "base_policy_path": "",
+    "minutes_per_setting": 27.0
+  },
+  "mappo_config": {
+    "train_minutes": 27.0,
+    "rollout_len": 128,
+    "lr": 0.0003,
+    "epochs": 4,
+    "minibatch": 4096,
+    "clip": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_iters": 2000,
+    "selfplay_prob": 0.75,
+    "snapshot_every": 25,
+    "snapshot_after": 10,
+    "pool_size": 5,
+    "log_every": 10
+  },
+  "seeds": {
+    "training": 0,
+    "evaluation": 20261216
+  },
+  "rows": [
+    {
+      "train_on": "easy",
+      "eval_on": "easy",
+      "opponent": "random",
+      "setting": "easy",
+      "episodes": 20,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 0.0,
+      "kd_ratio": 1620.0,
+      "mean_len": 80.4
+    },
+    {
+      "train_on": "hard",
+      "eval_on": "hard",
+      "opponent": "random",
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 0.19753086419753085,
+      "kd_ratio": 506.25,
+      "mean_len": 77.44
+    },
+    {
+      "train_on": "easy",
+      "eval_on": "hard",
+      "opponent": "random",
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 99.9753086419753,
+      "death_pct": 0.024691358024691357,
+      "kd_ratio": 4049.0,
+      "mean_len": 80.92
+    }
+  ]
+}

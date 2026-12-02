@@ -1,0 +1,68 @@
+{
+  "easy_to_easy/random": {
+    "setting": "easy",
+    "episodes": 20,
+    "win": 1.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kill_pct": 100.0,
+    "death_pct": 0.12345679012345678,
+    "kd_ratio": 810.0,
+    "mean_len": 33.65
+  },
+  "hard_to_hard/random": {
+    "setting": "hard",
+    "episodes": 50,
+    "win": 1.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kill_pct": 100.0,
+    "death_pct": 0.07407407407407407,
+    "kd_ratio": 1350.0,
+    "mean_len": 33.94
+  },
+  "easy_to_hard/random": {
+    "setting": "hard",
+    "episodes": 50,
+    "win": 1.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kill_pct": 99.92592592592592,
+    "death_pct": 0.07407407407407407,
+    "kd_ratio": 1349.0,
+    "mean_len": 73.48
+  },
+  "easy_to_easy/base_policy": {
+    "setting": "easy",
+    "episodes": 20,
+    "win": 1.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kill_pct": 100.0,
+    "death_pct": 62.22222222222222,
+    "kd_ratio": 1.6071428571428572,
+    "mean_len": 40.45
+  },
+  "hard_to_hard/base_policy": {
+    "setting": "hard",
+    "episodes": 50,
+    "win": 1.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kill_pct": 99.90123456790124,
+    "death_pct": 66.79012345679013,
+    "kd_ratio": 1.4957486136783733,
+    "mean_len": 69.32
+  },
+  "easy_to_hard/base_policy": {
+    "setting": "hard",
+    "episodes": 50,
+    "win": 0.88,
+    "draw": 0.0,
+    "loss": 0.12,
+    "kill_pct": 96.81481481481481,
+    "death_pct": 73.25925925925925,
+    "kd_ratio": 1.321536905965622,
+    "mean_len": 161.34
+  }
+}
