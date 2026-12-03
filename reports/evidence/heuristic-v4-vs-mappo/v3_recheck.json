@@ -1,0 +1,52 @@
+{
+  "mappo_sha256": {
+    "mappo_hard.pt": "a08d56c033b0fc3070104130f4b8a804299e94e23b4abe2335638b0b1ecd6c11"
+  },
+  "heuristic_and_evaluation_source_sha256": "8c678cbd6b0054541ddef558196096fd5930a69d86d5f3a1073e59aa9a871eed",
+  "runner_sha256": "36c1b811cb7c5d32cb7bb73b736d8776f5c0e9fb5f43ebb3dbe3f982bfb5a23b",
+  "environment_sha256": "7da13ac9e15754672dfe2716ad0c48858b6fb169ab31f888602e1fc9002c5b76",
+  "engine_source_sha1_prefix": "953443e2dd31",
+  "battle_zones_version": "1.0.0",
+  "torch_version": "2.11.0+cpu",
+  "mappo_action_selection": "categorical from exported logits",
+  "seed_start": 20261216,
+  "max_cycles": 500,
+  "results": {
+    "hard": {
+      "v3": {
+        "total": {
+          "episodes": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "kill_pct": 75.30864197530865,
+          "death_pct": 81.48148148148148,
+          "mean_steps": 500.0
+        },
+        "matches": [
+          {
+            "seed": 20261216,
+            "heuristic_side": "red",
+            "outcome": "loss",
+            "kills": 58,
+            "deaths": 71,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261216,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 64,
+            "deaths": 61,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          }
+        ]
+      }
+    }
+  },
+  "complete": true
+}

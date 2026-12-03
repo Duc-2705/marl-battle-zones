@@ -374,7 +374,7 @@ def controls():
         p = ROOT / rel
         if p.is_file():
             res = json.loads(p.read_text(encoding="utf-8"))
-            out.append((tag, algo, desc, res.get("experiment_config", DEFAULT_EXP), summarize(res)))
+            out.append((tag, algo, desc, res.get("experiment_config"), summarize(res)))
     return out
 
 

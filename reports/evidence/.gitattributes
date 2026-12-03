@@ -1,0 +1,2 @@
+# Preserve the exact checkout bytes of recorded notebooks, sources, and logs.
+* -text

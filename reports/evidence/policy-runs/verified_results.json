@@ -1,0 +1,2028 @@
+{
+  "runs": {
+    "mappo_screening_seed0": {
+      "name": "mappo_screening_seed0",
+      "notebook": "jobs/screening/mappo-seed0/experiment.ipynb",
+      "results_path": "outputs/screening/mappo-seed0/mappo_seed0/results_A.json",
+      "kernel": "truonghoangeee/bz-mappo-screening-seed-0",
+      "kernel_version": null,
+      "notebook_sha256": "c90e0d5f3b42d7cde208c4cfcf182da3472cff05848c5f39095e731089ae14a0",
+      "source_sha256": "bcc876e4f6819b9dc30106b7638998995c741f59f461104f78c3ce91b82f108e",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": true,
+      "submission_hash_verified": true,
+      "checkpoint_sha256": {
+        "mappo_easy.pt": "7981e1f3b76fc8ff6760f298f8bef4a2c71707c65add9def1fea46c55e580ad0",
+        "mappo_hard.pt": "a7c9dd6cb5700dc0177451ac4cfbf85b03ccda221800f326cdb70824f9fd31f9"
+      },
+      "protocol": "evaluation_only_baseline_v1",
+      "gpu": "Tesla T4",
+      "training_seed": 0,
+      "training_seconds": 600.7433291159999,
+      "config": {
+        "train_minutes": 5.0,
+        "max_cycles": 500,
+        "rollout_len": 32,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 0.0003,
+        "epochs": 4,
+        "batch_steps": 4,
+        "clip": 0.2,
+        "ent_coef": 0.01,
+        "approach_coef": 0.05,
+        "tau": 0.01,
+        "replay_steps": 512,
+        "reward_args": {
+          "step_reward": 0.0,
+          "dead_penalty": -1.0,
+          "attack_penalty": -0.02
+        },
+        "training_opponent": "random"
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.55,
+          "loss": 0.45,
+          "kill_pct": 0.0,
+          "death_pct": 0.8641975308641975,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0,
+          "score": 0.31913580246913587
+        },
+        "easy_to_easy/staff": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 0.0,
+          "death_pct": 100.0,
+          "kd_ratio": 0.0,
+          "mean_len": 130.1,
+          "score": 0.0
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.12,
+          "loss": 0.88,
+          "kill_pct": 0.0,
+          "death_pct": 5.530864197530864,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0,
+          "score": 0.14246913580246914
+        },
+        "hard_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 0.0,
+          "death_pct": 99.4074074074074,
+          "kd_ratio": 0.0,
+          "mean_len": 274.7,
+          "score": 0.0005925925925925953
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.46,
+          "loss": 0.54,
+          "kill_pct": 0.0,
+          "death_pct": 1.4814814814814814,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0,
+          "score": 0.28251851851851856
+        },
+        "easy_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 0.0,
+          "death_pct": 99.95061728395062,
+          "kd_ratio": 0.0,
+          "mean_len": 152.84,
+          "score": 4.9382716049379386e-05
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.3033448029333329
+          },
+          "last": {
+            "minutes": 4.9993961808
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.00941915305000028
+          },
+          "last": {
+            "minutes": 4.997186672033335
+          }
+        }
+      }
+    },
+    "mappo_screening_seed1": {
+      "name": "mappo_screening_seed1",
+      "notebook": "jobs/screening/mappo-seed1/experiment.ipynb",
+      "results_path": "outputs/screening/mappo-seed1/mappo_seed1/results_A.json",
+      "kernel": "truonghoangeee/bz-mappo-screening-seed-1",
+      "kernel_version": null,
+      "notebook_sha256": "382564296d212059e7ff9730a19de335d0c9c02e47a782073d0aa83a33ba2105",
+      "source_sha256": "bcc876e4f6819b9dc30106b7638998995c741f59f461104f78c3ce91b82f108e",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": true,
+      "submission_hash_verified": true,
+      "checkpoint_sha256": {
+        "mappo_easy.pt": "8aa08acdf39b0f5c0c01ec60f8a18c6c3a4649e316e6263852df2f36e021fc80",
+        "mappo_hard.pt": "42c7abc17e1139e4d3f3451f6f674f0b213d83ad64e7482e48e1e1a894ea87e5"
+      },
+      "protocol": "evaluation_only_baseline_v1",
+      "gpu": "Tesla T4",
+      "training_seed": 1,
+      "training_seconds": 600.532193936,
+      "config": {
+        "train_minutes": 5.0,
+        "max_cycles": 500,
+        "rollout_len": 32,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 0.0003,
+        "epochs": 4,
+        "batch_steps": 4,
+        "clip": 0.2,
+        "ent_coef": 0.01,
+        "approach_coef": 0.05,
+        "tau": 0.01,
+        "replay_steps": 512,
+        "reward_args": {
+          "step_reward": 0.0,
+          "dead_penalty": -1.0,
+          "attack_penalty": -0.02
+        },
+        "training_opponent": "random"
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.75,
+          "loss": 0.25,
+          "kill_pct": 0.0,
+          "death_pct": 0.37037037037037035,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0,
+          "score": 0.39962962962962967
+        },
+        "easy_to_easy/staff": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.15,
+          "loss": 0.85,
+          "kill_pct": 0.0,
+          "death_pct": 59.75308641975309,
+          "kd_ratio": 0.0,
+          "mean_len": 396.1,
+          "score": 0.10024691358024691
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.92592592592592,
+          "death_pct": 2.493827160493827,
+          "kd_ratio": 40.06930693069307,
+          "mean_len": 114.18,
+          "score": 0.9974320987654322
+        },
+        "hard_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 7.62962962962963,
+          "death_pct": 99.9753086419753,
+          "kd_ratio": 0.07631513954062731,
+          "mean_len": 60.52,
+          "score": 0.007654320987654331
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.92,
+          "loss": 0.08,
+          "kill_pct": 0.0,
+          "death_pct": 0.12345679012345678,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0,
+          "score": 0.4678765432098766
+        },
+        "easy_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.12,
+          "loss": 0.88,
+          "kill_pct": 0.0,
+          "death_pct": 58.864197530864196,
+          "kd_ratio": 0.0,
+          "mean_len": 399.72,
+          "score": 0.08913580246913581
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.2112070036166661
+          },
+          "last": {
+            "minutes": 5.0000577425
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.008826065116666844
+          },
+          "last": {
+            "minutes": 5.000065315750001
+          }
+        }
+      }
+    },
+    "mappo_screening_seed2": {
+      "name": "mappo_screening_seed2",
+      "notebook": "jobs/screening/mappo-seed2/experiment.ipynb",
+      "results_path": "outputs/screening/mappo-seed2/mappo_seed2/results_A.json",
+      "kernel": "truonghoangeee/bz-mappo-screening-seed-2",
+      "kernel_version": null,
+      "notebook_sha256": "0746cefba4d426863a23567c2d725706893cae4483c1bc8aa745e6812b4b37fa",
+      "source_sha256": "bcc876e4f6819b9dc30106b7638998995c741f59f461104f78c3ce91b82f108e",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": true,
+      "submission_hash_verified": true,
+      "checkpoint_sha256": {
+        "mappo_easy.pt": "5fcbedbf05d9081a5fabc8579f58a3cb4ab5d51cd063796ea877aced7356bbd1",
+        "mappo_hard.pt": "d923daba46d756e48e71c5cae4b50602addf3cb9d6cd10c67354801ba9783312"
+      },
+      "protocol": "evaluation_only_baseline_v1",
+      "gpu": "Tesla T4",
+      "training_seed": 2,
+      "training_seconds": 600.4645986810001,
+      "config": {
+        "train_minutes": 5.0,
+        "max_cycles": 500,
+        "rollout_len": 32,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 0.0003,
+        "epochs": 4,
+        "batch_steps": 4,
+        "clip": 0.2,
+        "ent_coef": 0.01,
+        "approach_coef": 0.05,
+        "tau": 0.01,
+        "replay_steps": 512,
+        "reward_args": {
+          "step_reward": 0.0,
+          "dead_penalty": -1.0,
+          "attack_penalty": -0.02
+        },
+        "training_opponent": "random"
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.8,
+          "loss": 0.2,
+          "kill_pct": 0.0,
+          "death_pct": 0.30864197530864196,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0,
+          "score": 0.41969135802469143
+        },
+        "easy_to_easy/staff": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 0.0,
+          "death_pct": 99.38271604938272,
+          "kd_ratio": 0.0,
+          "mean_len": 300.1,
+          "score": 0.0006172839506172778
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.56,
+          "loss": 0.44,
+          "kill_pct": 0.0,
+          "death_pct": 0.9876543209876543,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0,
+          "score": 0.3230123456790124
+        },
+        "hard_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 0.0,
+          "death_pct": 99.30864197530865,
+          "kd_ratio": 0.0,
+          "mean_len": 309.68,
+          "score": 0.0006913580246913541
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.72,
+          "loss": 0.28,
+          "kill_pct": 0.0,
+          "death_pct": 0.5679012345679012,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0,
+          "score": 0.38743209876543205
+        },
+        "easy_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 0.0,
+          "death_pct": 99.23456790123457,
+          "kd_ratio": 0.0,
+          "mean_len": 264.9,
+          "score": 0.0007654320987654302
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.17374549240000003
+          },
+          "last": {
+            "minutes": 4.998571285516666
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.008941523116666872
+          },
+          "last": {
+            "minutes": 5.0000398425000006
+          }
+        }
+      }
+    },
+    "maddpg_discrete_screening_seed0": {
+      "name": "maddpg_discrete_screening_seed0",
+      "notebook": "jobs/screening/maddpg_discrete-seed0/experiment.ipynb",
+      "results_path": "outputs/screening/maddpg_discrete-seed0/maddpg_discrete_seed0/results_A.json",
+      "kernel": "truonghoangeee/bz-maddpg-discrete-screening-seed-0",
+      "kernel_version": null,
+      "notebook_sha256": "2b1e5cfb33f4e83b4d716f1c20034676e11474a2e7a07425d1fb8caaab96e68a",
+      "source_sha256": "bcc876e4f6819b9dc30106b7638998995c741f59f461104f78c3ce91b82f108e",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": true,
+      "submission_hash_verified": true,
+      "checkpoint_sha256": {
+        "maddpg_discrete_easy.pt": "d05c9223a5f992559cc55610e850d3bf775229b0d830cfeb46791c0007d1cb07",
+        "maddpg_discrete_hard.pt": "df7d8c6872461f03e10356ae93b8741a80bcd0d58afdd9874cb22ec264e063d2"
+      },
+      "protocol": "evaluation_only_baseline_v1",
+      "gpu": "Tesla T4",
+      "training_seed": 0,
+      "training_seconds": 600.5314809030001,
+      "config": {
+        "train_minutes": 5.0,
+        "max_cycles": 500,
+        "rollout_len": 32,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 0.0003,
+        "epochs": 4,
+        "batch_steps": 4,
+        "clip": 0.2,
+        "ent_coef": 0.01,
+        "approach_coef": 0.05,
+        "tau": 0.01,
+        "replay_steps": 512,
+        "reward_args": {
+          "step_reward": 0.0,
+          "dead_penalty": -1.0,
+          "attack_penalty": -0.02
+        },
+        "training_opponent": "random"
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 95.8641975308642,
+          "death_pct": 3.5185185185185186,
+          "kd_ratio": 27.24561403508772,
+          "mean_len": 500.0,
+          "score": 0.9923456790123457
+        },
+        "easy_to_easy/staff": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 13.148148148148149,
+          "death_pct": 100.0,
+          "kd_ratio": 0.13148148148148148,
+          "mean_len": 84.65,
+          "score": 0.013148148148148154
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 100.0,
+          "death_pct": 1.9506172839506173,
+          "kd_ratio": 51.265822784810126,
+          "mean_len": 99.76,
+          "score": 0.9980493827160495
+        },
+        "hard_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 14.271604938271604,
+          "death_pct": 99.67901234567901,
+          "kd_ratio": 0.1431756254644538,
+          "mean_len": 173.5,
+          "score": 0.014592592592592596
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 92.64197530864197,
+          "death_pct": 3.753086419753086,
+          "kd_ratio": 24.68421052631579,
+          "mean_len": 500.0,
+          "score": 0.9888888888888889
+        },
+        "easy_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 10.716049382716049,
+          "death_pct": 98.66666666666667,
+          "kd_ratio": 0.1086086086086086,
+          "mean_len": 136.5,
+          "score": 0.012049382716049379
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.19187511313333327
+          },
+          "last": {
+            "minutes": 4.997154043566667
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.011457692333334536
+          },
+          "last": {
+            "minutes": 5.000004627650001
+          }
+        }
+      }
+    },
+    "maddpg_discrete_screening_seed1": {
+      "name": "maddpg_discrete_screening_seed1",
+      "notebook": "jobs/screening/maddpg_discrete-seed1/experiment.ipynb",
+      "results_path": "outputs/screening/maddpg_discrete-seed1/maddpg_discrete_seed1/results_A.json",
+      "kernel": "truonghoangeee/bz-maddpg-discrete-screening-seed-1",
+      "kernel_version": null,
+      "notebook_sha256": "72c77a0e66596f2c68a1e4561c70ee73224c86fe441deda31639ae20f42bdf83",
+      "source_sha256": "bcc876e4f6819b9dc30106b7638998995c741f59f461104f78c3ce91b82f108e",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": true,
+      "submission_hash_verified": true,
+      "checkpoint_sha256": {
+        "maddpg_discrete_easy.pt": "e9d621a8b27e1de39f776eb5a6a34c58dee41a7b652485cf739852cdd88736a4",
+        "maddpg_discrete_hard.pt": "c30af30e66069ea7a41cca4e58625cb1a801bfee470c0c91b50a18f6d94433c4"
+      },
+      "protocol": "evaluation_only_baseline_v1",
+      "gpu": "Tesla T4",
+      "training_seed": 1,
+      "training_seconds": 600.584371762,
+      "config": {
+        "train_minutes": 5.0,
+        "max_cycles": 500,
+        "rollout_len": 32,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 0.0003,
+        "epochs": 4,
+        "batch_steps": 4,
+        "clip": 0.2,
+        "ent_coef": 0.01,
+        "approach_coef": 0.05,
+        "tau": 0.01,
+        "replay_steps": 512,
+        "reward_args": {
+          "step_reward": 0.0,
+          "dead_penalty": -1.0,
+          "attack_penalty": -0.02
+        },
+        "training_opponent": "random"
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 95.74074074074075,
+          "death_pct": 1.4197530864197532,
+          "kd_ratio": 67.43478260869566,
+          "mean_len": 500.0,
+          "score": 0.9943209876543211
+        },
+        "easy_to_easy/staff": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 6.91358024691358,
+          "death_pct": 100.0,
+          "kd_ratio": 0.0691358024691358,
+          "mean_len": 104.9,
+          "score": 0.006913580246913583
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.85185185185185,
+          "death_pct": 2.3950617283950617,
+          "kd_ratio": 41.69072164948454,
+          "mean_len": 170.96,
+          "score": 0.9974567901234568
+        },
+        "hard_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 8.444444444444445,
+          "death_pct": 99.72839506172839,
+          "kd_ratio": 0.08467442436246596,
+          "mean_len": 132.76,
+          "score": 0.008716049382716052
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 94.5679012345679,
+          "death_pct": 1.5308641975308641,
+          "kd_ratio": 61.774193548387096,
+          "mean_len": 498.3,
+          "score": 0.993037037037037
+        },
+        "easy_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 6.172839506172839,
+          "death_pct": 100.0,
+          "kd_ratio": 0.06172839506172839,
+          "mean_len": 104.96,
+          "score": 0.006172839506172836
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.2085780431499998
+          },
+          "last": {
+            "minutes": 5.000224604483333
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.011626152516666367
+          },
+          "last": {
+            "minutes": 5.000231650933333
+          }
+        }
+      }
+    },
+    "maddpg_discrete_screening_seed2": {
+      "name": "maddpg_discrete_screening_seed2",
+      "notebook": "jobs/screening/maddpg_discrete-seed2/experiment.ipynb",
+      "results_path": "outputs/screening/maddpg_discrete-seed2/maddpg_discrete_seed2/results_A.json",
+      "kernel": "truonghoangeee/bz-maddpg-discrete-screening-seed-2",
+      "kernel_version": null,
+      "notebook_sha256": "1b4f0b2268f91757784d840e611228ac357b397dacb3cb40419c0789c70bd967",
+      "source_sha256": "bcc876e4f6819b9dc30106b7638998995c741f59f461104f78c3ce91b82f108e",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": true,
+      "submission_hash_verified": true,
+      "checkpoint_sha256": {
+        "maddpg_discrete_easy.pt": "82252c9941c1378e4a22ca5a11965b829dfe976bdb0c6b2abebfd66497e0d9e1",
+        "maddpg_discrete_hard.pt": "cde064d8f66858b609fe03f87270921cf56d48f96e076a2840022b96346a70fb"
+      },
+      "protocol": "evaluation_only_baseline_v1",
+      "gpu": "Tesla T4",
+      "training_seed": 2,
+      "training_seconds": 600.5821888569999,
+      "config": {
+        "train_minutes": 5.0,
+        "max_cycles": 500,
+        "rollout_len": 32,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 0.0003,
+        "epochs": 4,
+        "batch_steps": 4,
+        "clip": 0.2,
+        "ent_coef": 0.01,
+        "approach_coef": 0.05,
+        "tau": 0.01,
+        "replay_steps": 512,
+        "reward_args": {
+          "step_reward": 0.0,
+          "dead_penalty": -1.0,
+          "attack_penalty": -0.02
+        },
+        "training_opponent": "random"
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 87.90123456790124,
+          "death_pct": 4.197530864197531,
+          "kd_ratio": 20.941176470588236,
+          "mean_len": 500.0,
+          "score": 0.9837037037037037
+        },
+        "easy_to_easy/staff": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 12.777777777777779,
+          "death_pct": 97.90123456790124,
+          "kd_ratio": 0.1305170239596469,
+          "mean_len": 169.35,
+          "score": 0.014876543209876532
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.82716049382717,
+          "death_pct": 4.592592592592593,
+          "kd_ratio": 21.736559139784948,
+          "mean_len": 225.68,
+          "score": 0.9952345679012347
+        },
+        "hard_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 3.9012345679012346,
+          "death_pct": 99.85185185185185,
+          "kd_ratio": 0.0390702274975272,
+          "mean_len": 115.34,
+          "score": 0.004049382716049394
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 79.85185185185185,
+          "death_pct": 5.283950617283951,
+          "kd_ratio": 15.11214953271028,
+          "mean_len": 500.0,
+          "score": 0.9745679012345679
+        },
+        "easy_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.0,
+          "draw": 0.0,
+          "loss": 1.0,
+          "kill_pct": 9.925925925925926,
+          "death_pct": 96.69135802469135,
+          "kd_ratio": 0.10265577119509704,
+          "mean_len": 201.58,
+          "score": 0.01323456790123457
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.2086670946166663
+          },
+          "last": {
+            "minutes": 5.0001522813833335
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.011121620600000407
+          },
+          "last": {
+            "minutes": 5.000040971950001
+          }
+        }
+      }
+    },
+    "mappo_no_approach": {
+      "name": "mappo_no_approach",
+      "notebook": "jobs/mappo_diagnostic/no-approach-seed0/experiment.ipynb",
+      "results_path": "outputs/mappo_diagnostic/no-approach-seed0/mappo_no_approach_seed0/diagnostic_results.json",
+      "kernel": "truonghoangeee/bz-mappo-no-approach-seed-0",
+      "kernel_version": 1,
+      "notebook_sha256": "788d1da1a89c24d6cb1cbabf5179fc089570c728cfbb988552b068e8691b4a52",
+      "source_sha256": "4c0bf7dda71987f7bef6929f93c3f6532cdcef495c09796f6bd81919ee7eae0d",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": false,
+      "submission_hash_verified": false,
+      "checkpoint_sha256": {
+        "mappo_easy.pt": "9aef536fb05c37110f8718ab72b116e25446551e70c11454c569738e56c11af4",
+        "mappo_hard.pt": "d3bdeffee22dba41c5e28a81e01a1e62062a4411c7d9eb1c5427a2b0a351c7f1"
+      },
+      "protocol": "random_only_v2",
+      "gpu": "Tesla T4",
+      "training_seed": 0,
+      "training_seconds": 600.4356526050001,
+      "config": {
+        "train_minutes": 5.0,
+        "max_cycles": 500,
+        "rollout_len": 32,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 0.0003,
+        "epochs": 4,
+        "batch_steps": 4,
+        "clip": 0.2,
+        "ent_coef": 0.01,
+        "approach_coef": 0.0,
+        "tau": 0.01,
+        "replay_steps": 512,
+        "training_opponent": "random",
+        "reward_args": {
+          "step_reward": 0.0,
+          "dead_penalty": -1.0,
+          "attack_penalty": -0.02
+        }
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 5,
+          "win": 0.0,
+          "draw": 1.0,
+          "loss": 0.0,
+          "kill_pct": 0.0,
+          "death_pct": 0.0,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 5,
+          "win": 0.0,
+          "draw": 1.0,
+          "loss": 0.0,
+          "kill_pct": 0.0,
+          "death_pct": 0.0,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 5,
+          "win": 0.0,
+          "draw": 0.8,
+          "loss": 0.2,
+          "kill_pct": 0.0,
+          "death_pct": 0.7407407407407407,
+          "kd_ratio": 0.0,
+          "mean_len": 500.0
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.17898207780000017,
+            "attack_fraction": 0.3827160596847534
+          },
+          "last": {
+            "minutes": 5.000125053966667,
+            "attack_fraction": 0.0,
+            "recent_train_kills": 0.0
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.008483395766666036,
+            "attack_fraction": 0.3827160596847534
+          },
+          "last": {
+            "minutes": 4.998724215566666,
+            "attack_fraction": 0.0,
+            "recent_train_kills": 0.0
+          }
+        }
+      }
+    },
+    "mappo_combat": {
+      "name": "mappo_combat",
+      "notebook": "jobs/mappo_final/combat-seed0/experiment.ipynb",
+      "results_path": "outputs/mappo_final/combat-seed0/mappo_combat_seed0/results_A.json",
+      "kernel": "truonghoangeee/bz-mappo-combat-seed-0",
+      "kernel_version": 1,
+      "notebook_sha256": "31b1d9253ca65dcccde04c239b085ad9a4b452ab1454e3c068196c80f0729967",
+      "source_sha256": "2d3974affa53331c6504f3aef705837215be90fa8438fc6894e7e155c3f96edb",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": true,
+      "submission_hash_verified": false,
+      "checkpoint_sha256": {
+        "mappo_easy.pt": "91884d5b8718fae24c0dd9bceca4b8ebb46cd7b83d7781e0b8c409ad16697f9f",
+        "mappo_hard.pt": "a08d56c033b0fc3070104130f4b8a804299e94e23b4abe2335638b0b1ecd6c11"
+      },
+      "protocol": "random_only_combat_v1",
+      "gpu": "Tesla T4",
+      "training_seed": 0,
+      "training_seconds": 3000.452576391,
+      "config": {
+        "train_minutes": 25.0,
+        "max_cycles": 500,
+        "rollout_len": 64,
+        "batch_steps": 16,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 0.00025,
+        "epochs": 4,
+        "clip": 0.2,
+        "target_kl": 0.025,
+        "ent_coef": 0.015,
+        "approach_coef": 0.4,
+        "replay_steps": 512,
+        "combat_mappo": true,
+        "training_opponent": "random",
+        "reward_args": {
+          "step_reward": -0.002,
+          "dead_penalty": -0.2,
+          "attack_penalty": 0.0,
+          "attack_opponent_reward": 0.4
+        }
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 100.0,
+          "death_pct": 0.0,
+          "kd_ratio": 1620.0,
+          "mean_len": 34.95
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 100.0,
+          "death_pct": 0.024691358024691357,
+          "kd_ratio": 4050.0,
+          "mean_len": 36.5
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.95061728395062,
+          "death_pct": 0.0,
+          "kd_ratio": 4048.0,
+          "mean_len": 80.44
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.17865641570000007,
+            "attack_fraction": 0.0019290123600512743,
+            "attack_when_in_range": 0.06451612903225806
+          },
+          "last": {
+            "minutes": 25.000169083449997,
+            "attack_fraction": 0.21161265671253204,
+            "attack_when_in_range": 0.9990892531876139,
+            "recent_train_kills": 81.0
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.012315643450002274,
+            "attack_fraction": 0.0017361111240461469,
+            "attack_when_in_range": 0.05555555555555555
+          },
+          "last": {
+            "minutes": 24.99778962866667,
+            "attack_fraction": 0.22453704476356506,
+            "attack_when_in_range": 0.9548810500410172,
+            "recent_train_kills": 81.0
+          }
+        }
+      }
+    },
+    "maddpg_discrete_combat": {
+      "name": "maddpg_discrete_combat",
+      "notebook": "jobs/maddpg_discrete_final/combat-seed0/experiment.ipynb",
+      "results_path": "outputs/maddpg_discrete_final/combat-seed0/maddpg_discrete_combat_seed0/results_A.json",
+      "kernel": "truonghoangeee/bz-maddpg-discrete-combat-seed-0",
+      "kernel_version": 1,
+      "notebook_sha256": "06f355af24c269bd90d3ca6f07defc3a37f8d1336f67ea632b631a8173712b25",
+      "source_sha256": "6524da678caf1b252e2445a7096f5fd9087aef5e94aa33bd8590ac0b9bc7c2b6",
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "eval_seed": 20261216,
+      "eval_hash_in_manifest": true,
+      "submission_hash_verified": false,
+      "checkpoint_sha256": {
+        "maddpg_discrete_easy.pt": "e5c397cc439bae982ac35487aa646f371fe65c39d9b76f3a9fd3cf54f91a4107",
+        "maddpg_discrete_hard.pt": "f53f134366c9640e10912c075ea26df175b37a913872d08512f285db4f66fd5f"
+      },
+      "protocol": "random_only_combat_v1",
+      "gpu": "Tesla T4",
+      "training_seed": 0,
+      "training_seconds": 3000.644303299,
+      "config": {
+        "train_minutes": 25.0,
+        "max_cycles": 500,
+        "rollout_len": 64,
+        "gamma": 0.99,
+        "lr": 0.00025,
+        "approach_coef": 0.4,
+        "replay_steps": 512,
+        "training_opponent": "random",
+        "reward_args": {
+          "step_reward": -0.002,
+          "dead_penalty": -0.2,
+          "attack_penalty": 0.0,
+          "attack_opponent_reward": 0.4
+        },
+        "batch_steps": 8,
+        "tau": 0.01,
+        "combat_maddpg": true
+      },
+      "results": {
+        "easy_to_easy/random": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 100.0,
+          "death_pct": 0.06172839506172839,
+          "kd_ratio": 1620.0,
+          "mean_len": 37.9
+        },
+        "hard_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 100.0,
+          "death_pct": 0.07407407407407407,
+          "kd_ratio": 1350.0,
+          "mean_len": 33.96
+        },
+        "easy_to_hard/random": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.70370370370371,
+          "death_pct": 0.1728395061728395,
+          "kd_ratio": 576.8571428571429,
+          "mean_len": 160.24
+        }
+      },
+      "diagnostics": {
+        "easy": {
+          "first": {
+            "minutes": 0.21846979489999968,
+            "attack_fraction": 0.0019290123600512743,
+            "attack_when_in_range": 0.06451612903225806
+          },
+          "last": {
+            "minutes": 25.000338590533335,
+            "attack_fraction": 0.23206019401550293,
+            "attack_when_in_range": 0.8144888287068381,
+            "recent_train_kills": 81.0
+          }
+        },
+        "hard": {
+          "first": {
+            "minutes": 0.029477506283330967,
+            "attack_fraction": 0.0017361111240461469,
+            "attack_when_in_range": 0.05555555555555555
+          },
+          "last": {
+            "minutes": 25.000139615,
+            "attack_fraction": 0.23726852238178253,
+            "attack_when_in_range": 0.7997399219765929,
+            "recent_train_kills": 81.0
+          }
+        }
+      }
+    }
+  },
+  "staff": {
+    "mappo": {
+      "path": "outputs/mappo_staff_eval/combat-seed0/mappo_staff_eval.json",
+      "training_kernel": "truonghoangeee/bz-mappo-combat-seed-0",
+      "training_version": 1,
+      "training_seed": 0,
+      "device": "cpu",
+      "eval_seed": 20261216,
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "input_sha256": {
+        "mappo_easy.pt": "91884d5b8718fae24c0dd9bceca4b8ebb46cd7b83d7781e0b8c409ad16697f9f",
+        "mappo_hard.pt": "a08d56c033b0fc3070104130f4b8a804299e94e23b4abe2335638b0b1ecd6c11",
+        "base_policy_hard.pt": "fcf3a1a02b07054f3dde45f1ff21887442bd78f248efb16cdea4a938a5d7c195"
+      },
+      "max_cycles": 500,
+      "results": {
+        "easy_to_easy/staff": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.93827160493827,
+          "death_pct": 72.03703703703704,
+          "kd_ratio": 1.3873179091688088,
+          "mean_len": 68.6
+        },
+        "hard_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.96,
+          "draw": 0.0,
+          "loss": 0.04,
+          "kill_pct": 99.55555555555556,
+          "death_pct": 72.44444444444444,
+          "kd_ratio": 1.3742331288343559,
+          "mean_len": 54.18
+        },
+        "easy_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.68,
+          "draw": 0.02,
+          "loss": 0.3,
+          "kill_pct": 93.9753086419753,
+          "death_pct": 83.48148148148148,
+          "kd_ratio": 1.1257024548950014,
+          "mean_len": 202.64
+        }
+      },
+      "complete": true
+    },
+    "maddpg_discrete": {
+      "path": "outputs/maddpg_discrete_staff_eval/combat-seed0/maddpg_discrete_staff_eval.json",
+      "training_kernel": "truonghoangeee/bz-maddpg-discrete-combat-seed-0",
+      "training_version": 1,
+      "training_seed": 0,
+      "device": "cpu",
+      "eval_seed": 20261216,
+      "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+      "input_sha256": {
+        "maddpg_discrete_easy.pt": "e5c397cc439bae982ac35487aa646f371fe65c39d9b76f3a9fd3cf54f91a4107",
+        "maddpg_discrete_hard.pt": "f53f134366c9640e10912c075ea26df175b37a913872d08512f285db4f66fd5f",
+        "base_policy_hard.pt": "fcf3a1a02b07054f3dde45f1ff21887442bd78f248efb16cdea4a938a5d7c195"
+      },
+      "max_cycles": 500,
+      "results": {
+        "easy_to_easy/staff": {
+          "setting": "easy",
+          "episodes": 20,
+          "win": 0.4,
+          "draw": 0.0,
+          "loss": 0.6,
+          "kill_pct": 85.55555555555556,
+          "death_pct": 91.66666666666667,
+          "kd_ratio": 0.9333333333333333,
+          "mean_len": 356.7
+        },
+        "hard_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.9753086419753,
+          "death_pct": 64.14814814814815,
+          "kd_ratio": 1.558506543494996,
+          "mean_len": 48.82
+        },
+        "easy_to_hard/staff": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.5,
+          "draw": 0.02,
+          "loss": 0.48,
+          "kill_pct": 83.77777777777777,
+          "death_pct": 85.03703703703704,
+          "kd_ratio": 0.985191637630662,
+          "mean_len": 377.86
+        }
+      },
+      "complete": true
+    }
+  },
+  "duel": {
+    "path": "outputs/maddpg_discrete_vdn_eval/combat-seed0/maddpg_vs_vdn.json",
+    "training_kernel": "truonghoangeee/bz-maddpg-discrete-combat-seed-0",
+    "opponent": "vdn_h8_s",
+    "evaluation_seed": 20261216,
+    "model_sha256": {
+      "maddpg_discrete_easy.pt": "e5c397cc439bae982ac35487aa646f371fe65c39d9b76f3a9fd3cf54f91a4107",
+      "vdn_h8_s_easy.pt": "6f1b4d3ceb7043ebebb9e0a66e30c9b7bc9bd0364e96197ea913238117196142",
+      "maddpg_discrete_hard.pt": "f53f134366c9640e10912c075ea26df175b37a913872d08512f285db4f66fd5f",
+      "vdn_h8_s_hard.pt": "fddb3e835f668d0e6c6c7afaf6038505e155164f50cc6a52d7ce6d61b097293e"
+    },
+    "max_cycles": 500,
+    "device": "cpu",
+    "torch_version": "2.11.0+cpu",
+    "environment_version": "1.0.0",
+    "results": {
+      "easy": {
+        "total": {
+          "episodes": 20,
+          "wins": 0,
+          "draws": 0,
+          "losses": 20,
+          "kill_pct": 44.074074074074076,
+          "death_pct": 98.76543209876543,
+          "mean_steps": 500.0
+        },
+        "by_side": {
+          "red": {
+            "episodes": 10,
+            "wins": 0,
+            "draws": 0,
+            "losses": 10,
+            "kill_pct": 43.95061728395062,
+            "death_pct": 98.76543209876543,
+            "mean_steps": 500.0
+          },
+          "blue": {
+            "episodes": 10,
+            "wins": 0,
+            "draws": 0,
+            "losses": 10,
+            "kill_pct": 44.19753086419753,
+            "death_pct": 98.76543209876543,
+            "mean_steps": 500.0
+          }
+        },
+        "matches": [
+          {
+            "seed": 20261216,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 37,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261216,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 34,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261217,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 36,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261217,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 40,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261218,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 37,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261218,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 38,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261219,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 34,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261219,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 33,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261220,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 41,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261220,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 32,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261221,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 37,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261221,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 34,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261222,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 33,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261222,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 37,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261223,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 33,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261223,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 38,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261224,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 33,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261224,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 36,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261225,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 35,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261225,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 36,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          }
+        ]
+      },
+      "hard": {
+        "total": {
+          "episodes": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 50,
+          "kill_pct": 63.82716049382716,
+          "death_pct": 99.70370370370371,
+          "mean_steps": 85.36
+        },
+        "by_side": {
+          "red": {
+            "episodes": 25,
+            "wins": 0,
+            "draws": 0,
+            "losses": 25,
+            "kill_pct": 61.08641975308642,
+            "death_pct": 99.80246913580247,
+            "mean_steps": 65.84
+          },
+          "blue": {
+            "episodes": 25,
+            "wins": 0,
+            "draws": 0,
+            "losses": 25,
+            "kill_pct": 66.5679012345679,
+            "death_pct": 99.60493827160494,
+            "mean_steps": 104.88
+          }
+        },
+        "matches": [
+          {
+            "seed": 20261216,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 52,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 31
+          },
+          {
+            "seed": 20261216,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 58,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 28
+          },
+          {
+            "seed": 20261217,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 48,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261217,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 61,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261218,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 51,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261218,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 55,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261219,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 49,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261219,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 63,
+            "deaths": 78,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261220,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 48,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261220,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 57,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261221,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 56,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 31
+          },
+          {
+            "seed": 20261221,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 57,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 35
+          },
+          {
+            "seed": 20261222,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 45,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261222,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 49,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 28
+          },
+          {
+            "seed": 20261223,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 53,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 30
+          },
+          {
+            "seed": 20261223,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 52,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 30
+          },
+          {
+            "seed": 20261224,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 50,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261224,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 57,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 31
+          },
+          {
+            "seed": 20261225,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 60,
+            "deaths": 78,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261225,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 53,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 30
+          },
+          {
+            "seed": 20261226,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 51,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261226,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 48,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 28
+          },
+          {
+            "seed": 20261227,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 50,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 28
+          },
+          {
+            "seed": 20261227,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 49,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261228,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 50,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 28
+          },
+          {
+            "seed": 20261228,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 51,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261229,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 42,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 25
+          },
+          {
+            "seed": 20261229,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 47,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 26
+          },
+          {
+            "seed": 20261230,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 54,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 31
+          },
+          {
+            "seed": 20261230,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 58,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 35
+          },
+          {
+            "seed": 20261231,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 43,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261231,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 53,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 32
+          },
+          {
+            "seed": 20261232,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 43,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 26
+          },
+          {
+            "seed": 20261232,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 53,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261233,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 46,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 26
+          },
+          {
+            "seed": 20261233,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 47,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261234,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 55,
+            "deaths": 80,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261234,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 54,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261235,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 50,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 28
+          },
+          {
+            "seed": 20261235,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 49,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261236,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 43,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 28
+          },
+          {
+            "seed": 20261236,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 60,
+            "deaths": 78,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261237,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 47,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261237,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 56,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 30
+          },
+          {
+            "seed": 20261238,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 54,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261238,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 51,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 30
+          },
+          {
+            "seed": 20261239,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 48,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 29
+          },
+          {
+            "seed": 20261239,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 53,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 32
+          },
+          {
+            "seed": 20261240,
+            "maddpg_side": "red",
+            "result": "loss",
+            "kills": 49,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 27
+          },
+          {
+            "seed": 20261240,
+            "maddpg_side": "blue",
+            "result": "loss",
+            "kills": 57,
+            "deaths": 81,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 28
+          }
+        ]
+      }
+    },
+    "complete": true
+  },
+  "team_submission": [
+    {
+      "algorithm": "vdn",
+      "training_opponent_mode": "mixed",
+      "train_seeds": {
+        "easy": 123,
+        "hard": 456
+      },
+      "training_seconds": 3303.2743677870003
+    },
+    {
+      "algorithm": "mappo",
+      "training_opponent_mode": "mixed",
+      "train_seeds": {
+        "easy": 123,
+        "hard": 456
+      },
+      "training_seconds": 3302.0318321229997
+    }
+  ]
+}

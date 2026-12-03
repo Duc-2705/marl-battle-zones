@@ -1,0 +1,393 @@
+{
+  "selected_mode": "heuristic5",
+  "selected_options": {
+    "retreat_hp": 0.2
+  },
+  "selection_criterion": "Hard red wins on development seeds; compare total wins and survivor difference.",
+  "development": {
+    "seed_start": 20261216,
+    "pairs": 8,
+    "hard": {
+      "v5-both": {
+        "artifact": "dev-both.json",
+        "options": {
+          "heal_distance": 3,
+          "coordinate_attacks": true
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 6,
+          "draws": 2,
+          "losses": 8,
+          "mean_survivor_difference": -0.625
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 2,
+          "draws": 1,
+          "losses": 5,
+          "mean_survivor_difference": -2.625
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 4,
+          "draws": 1,
+          "losses": 3,
+          "mean_survivor_difference": 1.375
+        }
+      },
+      "v5-cover": {
+        "artifact": "dev-cover.json",
+        "options": {
+          "cover_retreat": true
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 8,
+          "draws": 0,
+          "losses": 8,
+          "mean_survivor_difference": -1.5
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 1,
+          "draws": 0,
+          "losses": 7,
+          "mean_survivor_difference": -5.875
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 7,
+          "draws": 0,
+          "losses": 1,
+          "mean_survivor_difference": 2.875
+        }
+      },
+      "v5-focus": {
+        "artifact": "dev-focus.json",
+        "options": {
+          "coordinate_attacks": true
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 6,
+          "draws": 3,
+          "losses": 7,
+          "mean_survivor_difference": 0.0
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 1,
+          "draws": 1,
+          "losses": 6,
+          "mean_survivor_difference": -3.125
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 5,
+          "draws": 2,
+          "losses": 1,
+          "mean_survivor_difference": 3.125
+        }
+      },
+      "v5-formation": {
+        "artifact": "dev-formation.json",
+        "options": {
+          "formation_advance": true
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 4,
+          "draws": 2,
+          "losses": 10,
+          "mean_survivor_difference": -3.3125
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 3,
+          "draws": 2,
+          "losses": 3,
+          "mean_survivor_difference": -2.25
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 1,
+          "draws": 0,
+          "losses": 7,
+          "mean_survivor_difference": -4.375
+        }
+      },
+      "v5-recover": {
+        "artifact": "dev-recover.json",
+        "options": {
+          "heal_distance": 3
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 11,
+          "draws": 1,
+          "losses": 4,
+          "mean_survivor_difference": 0.125
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 3,
+          "draws": 1,
+          "losses": 4,
+          "mean_survivor_difference": -5.875
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 8,
+          "draws": 0,
+          "losses": 0,
+          "mean_survivor_difference": 6.125
+        }
+      },
+      "v5-rest": {
+        "artifact": "dev-rest.json",
+        "options": {
+          "heal_hp": 0.9
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 12,
+          "draws": 0,
+          "losses": 4,
+          "mean_survivor_difference": 0.8125
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 4,
+          "draws": 0,
+          "losses": 4,
+          "mean_survivor_difference": -3.875
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 8,
+          "draws": 0,
+          "losses": 0,
+          "mean_survivor_difference": 5.5
+        }
+      },
+      "v5-safe": {
+        "artifact": "dev-safe.json",
+        "options": {
+          "cover_retreat": true,
+          "formation_advance": true
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 4,
+          "draws": 3,
+          "losses": 9,
+          "mean_survivor_difference": -2.8125
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 1,
+          "draws": 2,
+          "losses": 5,
+          "mean_survivor_difference": -2.125
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 3,
+          "draws": 1,
+          "losses": 4,
+          "mean_survivor_difference": -3.5
+        }
+      },
+      "v5-stand": {
+        "artifact": "dev-stand.json",
+        "options": {
+          "retreat_hp": 0.2
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 14,
+          "draws": 1,
+          "losses": 1,
+          "mean_survivor_difference": 6.25
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 6,
+          "draws": 1,
+          "losses": 1,
+          "mean_survivor_difference": 2.5
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 8,
+          "draws": 0,
+          "losses": 0,
+          "mean_survivor_difference": 10.0
+        }
+      },
+      "v5-withdraw": {
+        "artifact": "dev-withdraw.json",
+        "options": {
+          "retreat_hp": 0.55
+        },
+        "total": {
+          "episodes": 16,
+          "wins": 2,
+          "draws": 0,
+          "losses": 14,
+          "mean_survivor_difference": -14.25
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 0,
+          "draws": 0,
+          "losses": 8,
+          "mean_survivor_difference": -19.875
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 2,
+          "draws": 0,
+          "losses": 6,
+          "mean_survivor_difference": -8.625
+        }
+      },
+      "v3": {
+        "artifact": "../heuristic-v3-vs-mappo/heuristic_vs_mappo.json",
+        "total": {
+          "episodes": 16,
+          "wins": 12,
+          "draws": 0,
+          "losses": 4,
+          "mean_survivor_difference": 0.75
+        },
+        "red": {
+          "episodes": 8,
+          "wins": 4,
+          "draws": 0,
+          "losses": 4,
+          "mean_survivor_difference": -3.875
+        },
+        "blue": {
+          "episodes": 8,
+          "wins": 8,
+          "draws": 0,
+          "losses": 0,
+          "mean_survivor_difference": 5.375
+        }
+      }
+    }
+  },
+  "validation": {
+    "seed_start": 20261316,
+    "max_cycles": 500,
+    "settings": {
+      "easy": {
+        "pairs": 8,
+        "mappo_sha256": "91884d5b8718fae24c0dd9bceca4b8ebb46cd7b83d7781e0b8c409ad16697f9f",
+        "v3": {
+          "artifact": "validation-v3.json",
+          "total": {
+            "episodes": 16,
+            "wins": 8,
+            "draws": 0,
+            "losses": 8,
+            "mean_survivor_difference": -1.5
+          },
+          "red": {
+            "episodes": 8,
+            "wins": 1,
+            "draws": 0,
+            "losses": 7,
+            "mean_survivor_difference": -5.75
+          },
+          "blue": {
+            "episodes": 8,
+            "wins": 7,
+            "draws": 0,
+            "losses": 1,
+            "mean_survivor_difference": 2.75
+          }
+        },
+        "v5": {
+          "artifact": "validation-v5-easy.json",
+          "total": {
+            "episodes": 16,
+            "wins": 11,
+            "draws": 2,
+            "losses": 3,
+            "mean_survivor_difference": 4.0
+          },
+          "red": {
+            "episodes": 8,
+            "wins": 3,
+            "draws": 2,
+            "losses": 3,
+            "mean_survivor_difference": 0.125
+          },
+          "blue": {
+            "episodes": 8,
+            "wins": 8,
+            "draws": 0,
+            "losses": 0,
+            "mean_survivor_difference": 7.875
+          }
+        }
+      },
+      "hard": {
+        "pairs": 12,
+        "mappo_sha256": "a08d56c033b0fc3070104130f4b8a804299e94e23b4abe2335638b0b1ecd6c11",
+        "v3": {
+          "artifact": "validation-v3.json",
+          "total": {
+            "episodes": 24,
+            "wins": 13,
+            "draws": 2,
+            "losses": 9,
+            "mean_survivor_difference": 1.25
+          },
+          "red": {
+            "episodes": 12,
+            "wins": 2,
+            "draws": 2,
+            "losses": 8,
+            "mean_survivor_difference": -2.25
+          },
+          "blue": {
+            "episodes": 12,
+            "wins": 11,
+            "draws": 0,
+            "losses": 1,
+            "mean_survivor_difference": 4.75
+          }
+        },
+        "v5": {
+          "artifact": "validation-v5-hard.json",
+          "total": {
+            "episodes": 24,
+            "wins": 23,
+            "draws": 0,
+            "losses": 1,
+            "mean_survivor_difference": 7.4583
+          },
+          "red": {
+            "episodes": 12,
+            "wins": 11,
+            "draws": 0,
+            "losses": 1,
+            "mean_survivor_difference": 4.0
+          },
+          "blue": {
+            "episodes": 12,
+            "wins": 12,
+            "draws": 0,
+            "losses": 0,
+            "mean_survivor_difference": 10.9167
+          }
+        }
+      }
+    }
+  },
+  "opponent": "Group MAPPO combat-seed0 checkpoints"
+}

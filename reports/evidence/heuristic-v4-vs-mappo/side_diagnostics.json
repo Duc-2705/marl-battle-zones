@@ -1,0 +1,190 @@
+{
+  "mirror": {
+    "initial_observations_equal": true,
+    "front_positions_after_moves": [
+      [
+        [
+          20,
+          13
+        ],
+        [
+          24,
+          13
+        ]
+      ],
+      [
+        [
+          22,
+          13
+        ],
+        [
+          24,
+          13
+        ]
+      ]
+    ]
+  },
+  "max_cycles": 120,
+  "games": [
+    {
+      "seed": 20261216,
+      "side": "red",
+      "in_range": 531,
+      "flee": 113,
+      "passed_finish": 29,
+      "kills": 58,
+      "deaths": 71
+    },
+    {
+      "seed": 20261216,
+      "side": "blue",
+      "in_range": 541,
+      "flee": 83,
+      "passed_finish": 19,
+      "kills": 64,
+      "deaths": 61
+    },
+    {
+      "seed": 20261217,
+      "side": "red",
+      "in_range": 554,
+      "flee": 98,
+      "passed_finish": 20,
+      "kills": 63,
+      "deaths": 60
+    },
+    {
+      "seed": 20261217,
+      "side": "blue",
+      "in_range": 520,
+      "flee": 82,
+      "passed_finish": 25,
+      "kills": 60,
+      "deaths": 59
+    },
+    {
+      "seed": 20261218,
+      "side": "red",
+      "in_range": 579,
+      "flee": 123,
+      "passed_finish": 27,
+      "kills": 63,
+      "deaths": 70
+    },
+    {
+      "seed": 20261218,
+      "side": "blue",
+      "in_range": 580,
+      "flee": 117,
+      "passed_finish": 19,
+      "kills": 62,
+      "deaths": 61
+    },
+    {
+      "seed": 20261219,
+      "side": "red",
+      "in_range": 484,
+      "flee": 73,
+      "passed_finish": 8,
+      "kills": 57,
+      "deaths": 56
+    },
+    {
+      "seed": 20261219,
+      "side": "blue",
+      "in_range": 532,
+      "flee": 76,
+      "passed_finish": 11,
+      "kills": 62,
+      "deaths": 53
+    },
+    {
+      "seed": 20261220,
+      "side": "red",
+      "in_range": 497,
+      "flee": 104,
+      "passed_finish": 34,
+      "kills": 55,
+      "deaths": 63
+    },
+    {
+      "seed": 20261220,
+      "side": "blue",
+      "in_range": 549,
+      "flee": 93,
+      "passed_finish": 25,
+      "kills": 63,
+      "deaths": 59
+    },
+    {
+      "seed": 20261221,
+      "side": "red",
+      "in_range": 531,
+      "flee": 106,
+      "passed_finish": 25,
+      "kills": 59,
+      "deaths": 69
+    },
+    {
+      "seed": 20261221,
+      "side": "blue",
+      "in_range": 562,
+      "flee": 103,
+      "passed_finish": 16,
+      "kills": 64,
+      "deaths": 64
+    },
+    {
+      "seed": 20261222,
+      "side": "red",
+      "in_range": 527,
+      "flee": 84,
+      "passed_finish": 25,
+      "kills": 61,
+      "deaths": 59
+    },
+    {
+      "seed": 20261222,
+      "side": "blue",
+      "in_range": 540,
+      "flee": 59,
+      "passed_finish": 15,
+      "kills": 65,
+      "deaths": 53
+    },
+    {
+      "seed": 20261223,
+      "side": "red",
+      "in_range": 532,
+      "flee": 86,
+      "passed_finish": 12,
+      "kills": 62,
+      "deaths": 61
+    },
+    {
+      "seed": 20261223,
+      "side": "blue",
+      "in_range": 550,
+      "flee": 83,
+      "passed_finish": 10,
+      "kills": 65,
+      "deaths": 53
+    }
+  ],
+  "totals": {
+    "red": {
+      "in_range": 4235,
+      "flee": 787,
+      "passed_finish": 180,
+      "kills": 478,
+      "deaths": 509
+    },
+    "blue": {
+      "in_range": 4374,
+      "flee": 696,
+      "passed_finish": 140,
+      "kills": 505,
+      "deaths": 463
+    }
+  }
+}

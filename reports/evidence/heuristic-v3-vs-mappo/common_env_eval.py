@@ -1,0 +1,337 @@
+# %% [markdown]
+# ## 3. Policy interface and official evaluation (DO NOT MODIFY)
+#
+# `run_episode()` / `evaluate()` are copied verbatim from the starting kit:
+# fixed seeds, win/draw/loss by survivors, kill/death percentages.
+
+# %%
+class Policy:
+    def act(self, obs: np.ndarray) -> np.ndarray:
+        raise NotImplementedError
+
+
+class RandomPolicy(Policy):
+    def __init__(self, n_actions=bz.N_ACTIONS, seed=None):
+        self.n, self.rng = n_actions, np.random.default_rng(seed)
+
+    def act(self, obs):
+        return self.rng.integers(0, self.n, size=len(obs))
+
+
+class HeuristicPolicy(Policy):
+    """Scripted combat bot: attack the weakest adjacent enemy, otherwise step toward
+    the nearest visible enemy. Uses the local observation only (no weights, no state)."""
+
+    # (dx, dy) in the same order as the environment's move/attack actions.
+    _MOVE = ((0, -2), (-1, -1), (0, -1), (1, -1), (-2, 0), (-1, 0), (0, 0),
+             (1, 0), (2, 0), (-1, 1), (0, 1), (1, 1), (0, 2))
+    _ATTACK = ((-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1))
+
+    def __init__(self, seed=None):
+        self.rng = np.random.default_rng(seed)
+        moves = np.array(self._MOVE, dtype=np.float32)
+        atk = np.array(self._ATTACK, dtype=np.int32)
+        self.moves = moves
+        self.move_row, self.move_col = 6 + moves[:, 1].astype(np.int32), 6 + moves[:, 0].astype(np.int32)
+        self.atk_row, self.atk_col = 6 + atk[:, 1], 6 + atk[:, 0]
+        ys, xs = np.mgrid[0:13, 0:13]
+        self.dy = (ys - 6).astype(np.float32)
+        self.dx = (xs - 6).astype(np.float32)
+
+    def act(self, obs):
+        n = len(obs)
+        if n == 0:
+            return np.zeros(0, dtype=np.int64)
+        enemy = obs[..., 3] > 0
+        ehp = obs[..., 4]
+        atk_present = enemy[:, self.atk_row, self.atk_col]
+        atk_hp = np.where(atk_present, ehp[:, self.atk_row, self.atk_col], 9e9)
+        has_adjacent = atk_present.any(axis=1)
+        attack_action = 13 + atk_hp.argmin(axis=1)
+
+        dist2 = np.where(enemy, self.dy ** 2 + self.dx ** 2, 1e9).reshape(n, -1)
+        nearest = dist2.argmin(axis=1)
+        ty = (nearest // 13 - 6).astype(np.float32)
+        tx = (nearest % 13 - 6).astype(np.float32)
+        visible = dist2.min(axis=1) < 1e8
+
+        norm = np.hypot(self.moves[:, 0], self.moves[:, 1]) + 1e-6
+        score = (self.moves[None, :, 0] * tx[:, None]
+                 + self.moves[None, :, 1] * ty[:, None]) / norm[None, :]
+        blocked = ((obs[..., 0] > 0)[:, self.move_row, self.move_col]
+                   | (obs[..., 1] > 0)[:, self.move_row, self.move_col])
+        score = np.where(blocked, -1e9, score)
+        move_action = score.argmax(axis=1)
+        stuck = (score <= -1e8).all(axis=1)
+
+        action = np.where(has_adjacent, attack_action,
+                          np.where(visible & ~stuck, move_action, 6))
+        return action.astype(np.int64)
+
+
+class TacticalHeuristicPolicy(HeuristicPolicy):
+    """Stronger scripted bot (v2): focus fire, retreat when wounded, heal in green
+    zones, and avoid moving next to several enemies. Local observation only."""
+
+    def __init__(self, seed=None, retreat_hp=0.4, heal_hp=0.7):
+        super().__init__(seed)
+        self.retreat_hp = float(retreat_hp)   # HP is normalised to [0, 1]
+        self.heal_hp = float(heal_hp)
+
+    def _danger(self, enemy):
+        """Number of enemies in the 8-neighbourhood of every cell."""
+        pad = np.pad(enemy.astype(np.float32), ((0, 0), (1, 1), (1, 1)))
+        out = np.zeros(pad[:, 1:-1, 1:-1].shape, np.float32)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                out += pad[:, 1 + dy:14 + dy, 1 + dx:14 + dx]
+        return out
+
+    def _aim(self, tx, ty):
+        norm = np.hypot(self.moves[:, 0], self.moves[:, 1]) + 1e-6
+        return ((self.moves[None, :, 0] * tx[:, None]
+                 + self.moves[None, :, 1] * ty[:, None]) / norm[None, :])
+
+    def _blocked_moves(self, obs):
+        return ((obs[..., 0] > 0)[:, self.move_row, self.move_col]
+                | (obs[..., 1] > 0)[:, self.move_row, self.move_col])
+
+    def _healing_scores(self, blocked, tx, ty, danger_move):
+        return np.where(blocked, -1e9, self._aim(tx, ty) - 0.10 * danger_move)
+
+    def act(self, obs):
+        n = len(obs)
+        if n == 0:
+            return np.zeros(0, dtype=np.int64)
+        enemy = obs[..., 3] > 0
+        ehp = obs[..., 4]
+        myhp = obs[:, 6, 6, 2]
+        atk_present = enemy[:, self.atk_row, self.atk_col]
+        atk_hp = np.where(atk_present, ehp[:, self.atk_row, self.atk_col], 9e9)
+        has_adjacent = atk_present.any(axis=1)
+        attack_action = 13 + atk_hp.argmin(axis=1)
+
+        dist2 = np.where(enemy, self.dy ** 2 + self.dx ** 2, 1e9).reshape(n, -1)
+        nearest = dist2.argmin(axis=1)
+        ty = (nearest // 13 - 6).astype(np.float32)
+        tx = (nearest % 13 - 6).astype(np.float32)
+        visible = dist2.min(axis=1) < 1e8
+
+        danger = self._danger(enemy)
+        blocked = self._blocked_moves(obs)
+        danger_move = danger[:, self.move_row, self.move_col]
+
+        aim = self._aim(tx, ty)
+        retreat = np.where(blocked, -1e9, -aim - 0.30 * danger_move)
+        advance = np.where(blocked, -1e9, aim - 0.15 * danger_move)
+
+        green = obs[..., 6] > 0
+        gdist2 = np.where(green, self.dy ** 2 + self.dx ** 2, 1e9).reshape(n, -1)
+        gnearest = gdist2.argmin(axis=1)
+        gty = (gnearest // 13 - 6).astype(np.float32)
+        gtx = (gnearest % 13 - 6).astype(np.float32)
+        green_visible = gdist2.min(axis=1) < 1e8
+        heal = self._healing_scores(blocked, gtx, gty, danger_move)
+
+        stuck = (advance <= -1e8).all(axis=1)
+        wounded = myhp <= self.retreat_hp
+        hurt = myhp <= self.heal_hp
+        can_retreat = (retreat > -1e8).any(axis=1)
+        # No enemy in view: push forward (agents always perceive their army on the left).
+        forward = np.where(self.moves[None, :, 0] > 0, self.moves[None, :, 0], -1e9)
+        forward = np.where(blocked, -1e9, forward)
+        forward_ok = (forward > -1e8).any(axis=1)
+
+        action = np.where(visible & ~stuck, advance.argmax(axis=1),
+                          np.where(forward_ok, forward.argmax(axis=1), 6))
+        action = np.where(has_adjacent, attack_action, action)
+        action = np.where(wounded & has_adjacent & can_retreat, retreat.argmax(axis=1), action)
+        action = np.where(~visible & hurt & green_visible, heal.argmax(axis=1), action)
+        return action.astype(np.int64)
+
+
+class TacticalHeuristicV3Policy(TacticalHeuristicPolicy):
+    """V2 with occupied enemy cells blocked and legal waiting during recovery."""
+
+    def _blocked_moves(self, obs):
+        enemy_at_destination = obs[:, self.move_row, self.move_col, 3] > 0
+        return super()._blocked_moves(obs) | enemy_at_destination
+
+    def _healing_scores(self, blocked, tx, ty, danger_move):
+        # The ally at the current cell is the agent itself, so it can stay to heal.
+        legal = ~blocked
+        legal[:, 6] = True
+        remaining_sq = ((tx[:, None] - self.moves[:, 0]) ** 2
+                        + (ty[:, None] - self.moves[:, 1]) ** 2)
+        return np.where(legal, -remaining_sq - 0.10 * danger_move, -1e9)
+
+
+class TorchPolicy(Policy):
+    """Wraps any module obs (N,13,13,7) -> logits (N,21)."""
+
+    def __init__(self, module, device=DEVICE, deterministic=False):
+        self.m, self.device, self.det = module.to(device).eval(), device, deterministic
+
+    @torch.no_grad()
+    def act(self, obs):
+        if len(obs) == 0:
+            return np.zeros(0, dtype=np.int64)
+        logits = self.m(torch.as_tensor(obs, dtype=torch.float32, device=self.device))
+        if isinstance(logits, (tuple, list)):
+            logits = logits[0]
+        a = logits.argmax(-1) if self.det else torch.distributions.Categorical(logits=logits).sample()
+        return a.cpu().numpy()
+
+
+def load_policy(path, **kw) -> TorchPolicy:
+    return TorchPolicy(torch.jit.load(path, map_location=DEVICE), **kw)
+
+
+class OpponentSampler:
+    """Training opponent: random, heuristic bot, newest self-play snapshot, or a league.
+
+    Snapshots are produced from the policy being trained in THIS run only; no
+    pretrained/baseline policy is ever used.
+    """
+
+    def __init__(self, seed, mode="random", pool_size=5, random_mix=0.2):
+        self.mode = mode
+        self.rng = np.random.default_rng(seed + 900)
+        self.random_policy = RandomPolicy(seed=seed + 901)
+        self.heuristic_policy = HeuristicPolicy(seed=seed + 902)
+        self.heuristic2_policy = TacticalHeuristicPolicy(seed=seed + 903)
+        if mode == "heuristic3":
+            self.heuristic3_policy = TacticalHeuristicV3Policy(seed=seed + 904)
+        self.pool = []
+        self.pool_size = max(1, int(pool_size))
+        self.random_mix = float(random_mix)
+
+    def add(self, policy):
+        self.pool.append(policy)
+        if len(self.pool) > self.pool_size:
+            self.pool.pop(0)
+
+    def __call__(self):
+        if self.mode == "random" or (not self.pool and self.mode in ("selfplay", "league")):
+            return self.random_policy
+        if self.mode == "heuristic":
+            return self.heuristic_policy
+        if self.mode == "heuristic_mix":
+            return (self.heuristic_policy if self.rng.random() >= self.random_mix
+                    else self.random_policy)
+        if self.mode == "heuristic2":
+            return self.heuristic2_policy
+        if self.mode == "heuristic2_mix":
+            return (self.heuristic2_policy if self.rng.random() >= self.random_mix
+                    else self.random_policy)
+        if self.mode == "heuristic3":
+            return self.heuristic3_policy
+        if self.mode == "selfplay":
+            return self.pool[-1]
+        if self.mode == "league":
+            if self.rng.random() < self.random_mix:
+                return self.random_policy
+            return self.pool[int(self.rng.integers(0, len(self.pool)))]
+        raise ValueError(f"unknown OPPONENT_MODE {self.mode!r}")
+
+
+def team_names(env, team):
+    return [a for a in env.possible_agents if a.startswith(team)]
+
+
+def stack_obs(obs_dict, names, live, shape=(13, 13, 7)):
+    # dict -> (N, 13, 13, 7) array + alive mask over a fixed list of agent slots
+    x = np.zeros((len(names),) + shape, dtype=np.float32)
+    m = np.zeros(len(names), dtype=np.float32)
+    for i, n in enumerate(names):
+        if n in live:
+            x[i] = obs_dict[n]; m[i] = 1.0
+    return x, m
+
+
+def downsample_state(state):
+    """(45,45,7) -> (9,9,7) by mean pooling non-overlapping 5x5 blocks."""
+    return np.asarray(state, dtype=np.float32).reshape(9, 5, 9, 5, 7).mean(axis=(1, 3))
+
+
+def shaping_phi_batch(x, kind):
+    """Potential for optional reward shaping over a batch of local observations.
+
+    Channels: 1 = ally presence, 3 = enemy presence, 5 = enemy HP (0..1).
+    """
+    ally, enemy, ehp = x[..., 1], x[..., 3], x[..., 5]
+    if kind == "enemy_hp":
+        return -ehp.sum(axis=(1, 2))
+    if kind == "adv":
+        return ally.sum(axis=(1, 2)) - enemy.sum(axis=(1, 2))
+    if kind == "focus":
+        masked = np.where(enemy > 0, ehp, np.inf)
+        low = masked.min(axis=(1, 2))
+        return -np.where(np.isfinite(low), low, 0.0)
+    raise ValueError(kind)
+
+
+def shaping_phi_one(obs, kind):
+    """Same potential for a single (13,13,7) observation."""
+    ally, enemy, ehp = obs[..., 1], obs[..., 3], obs[..., 5]
+    if kind == "enemy_hp":
+        return float(-ehp.sum())
+    if kind == "adv":
+        return float(ally.sum() - enemy.sum())
+    if kind == "focus":
+        masked = np.where(enemy > 0, ehp, np.inf)
+        low = masked.min() if masked.size else np.inf
+        return float(-low) if np.isfinite(low) else 0.0
+    raise ValueError(kind)
+
+
+EVAL_SEED = 2026_12_16
+
+
+def run_episode(env, red_policy, blue_policy, seed, record=False):
+    obs, _ = env.reset(seed=seed)
+    R, B = team_names(env, "red"), team_names(env, "blue")
+    frames = [bz.render_state(env.state(), cell=6)] if record else None
+    while env.agents:
+        live = set(env.agents)
+        xr, mr = stack_obs(obs, R, live); xb, mb = stack_obs(obs, B, live)
+        ar, ab = red_policy.act(xr), blue_policy.act(xb)
+        actions = {n: int(a) for n, a, m in zip(R, ar, mr) if m}
+        actions.update({n: int(a) for n, a, m in zip(B, ab, mb) if m})
+        obs, *_ = env.step(actions)
+        if record:
+            frames.append(bz.render_state(env.state(), cell=6))
+    return env.get_stats(), frames
+
+
+def evaluate(red_policy, blue_policy, setting, n_episodes=20, seed=EVAL_SEED, max_cycles=500):
+    env = bz.parallel_env(setting, max_cycles=max_cycles)
+    eps = [run_episode(env, red_policy, blue_policy, seed + k)[0] for k in range(n_episodes)]
+    n_red, n_blue = eps[0]["n_red"], eps[0]["n_blue"]
+    kills = sum(e["red_kills"] for e in eps); deaths = sum(e["red_deaths"] for e in eps)
+    return dict(
+        setting=setting, episodes=n_episodes,
+        win=np.mean([e["winner"] == "red" for e in eps]),
+        draw=np.mean([e["winner"] == "draw" for e in eps]),
+        loss=np.mean([e["winner"] == "blue" for e in eps]),
+        kill_pct=100 * kills / (n_blue * n_episodes),
+        death_pct=100 * deaths / (n_red * n_episodes),
+        kd_ratio=kills / max(1, deaths),
+        mean_len=np.mean([e["frames"] for e in eps]),
+    )
+
+
+def fmt(r):
+    return (f"[{r['setting']}] win {100*r['win']:5.1f}% | draw {100*r['draw']:5.1f}% | "
+            f"loss {100*r['loss']:5.1f}% | kill {r['kill_pct']:5.1f}% | death {r['death_pct']:5.1f}% | "
+            f"K/D {r['kd_ratio']:.2f} | len {r['mean_len']:.0f}")
+
+
+def to_jsonable(v):
+    if isinstance(v, dict):
+        return {k: to_jsonable(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [to_jsonable(x) for x in v]
+    if isinstance(v, np.generic):
+        return v.item()
+    return v

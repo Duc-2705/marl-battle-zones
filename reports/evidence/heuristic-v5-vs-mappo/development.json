@@ -1,0 +1,130 @@
+{
+  "mappo_sha256": {
+    "mappo_hard.pt": "a08d56c033b0fc3070104130f4b8a804299e94e23b4abe2335638b0b1ecd6c11"
+  },
+  "heuristic_and_evaluation_source_sha256": "ceeeae6a8c28272e39ac88c0b373044b00dd4076321cd66da8aa0e24c76781fb",
+  "runner_sha256": "aa9ab3d70e3881393b6d4bd1e91bf0960e43866fdc89bcdc5deeedc4160bb900",
+  "environment_sha256": "7da13ac9e15754672dfe2716ad0c48858b6fb169ab31f888602e1fc9002c5b76",
+  "engine_source_sha1_prefix": "953443e2dd31",
+  "battle_zones_version": "1.0.0",
+  "torch_version": "2.11.0+cpu",
+  "mappo_action_selection": "categorical from exported logits",
+  "seed_start": 20261216,
+  "max_cycles": 500,
+  "bot_options": {
+    "v5-recover": {
+      "heal_distance": 3
+    },
+    "v5-focus": {
+      "coordinate_attacks": true
+    },
+    "v5-both": {
+      "heal_distance": 3,
+      "coordinate_attacks": true
+    }
+  },
+  "results": {
+    "hard": {
+      "v5-recover": {
+        "total": {
+          "episodes": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "kill_pct": 75.30864197530865,
+          "death_pct": 82.71604938271605,
+          "mean_steps": 500.0
+        },
+        "matches": [
+          {
+            "seed": 20261216,
+            "heuristic_side": "red",
+            "outcome": "loss",
+            "kills": 58,
+            "deaths": 71,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261216,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 64,
+            "deaths": 63,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          }
+        ]
+      },
+      "v5-focus": {
+        "total": {
+          "episodes": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "kill_pct": 74.07407407407408,
+          "death_pct": 77.1604938271605,
+          "mean_steps": 500.0
+        },
+        "matches": [
+          {
+            "seed": 20261216,
+            "heuristic_side": "red",
+            "outcome": "loss",
+            "kills": 56,
+            "deaths": 57,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261216,
+            "heuristic_side": "blue",
+            "outcome": "loss",
+            "kills": 64,
+            "deaths": 68,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          }
+        ]
+      },
+      "v5-both": {
+        "total": {
+          "episodes": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "kill_pct": 76.54320987654322,
+          "death_pct": 76.54320987654322,
+          "mean_steps": 500.0
+        },
+        "matches": [
+          {
+            "seed": 20261216,
+            "heuristic_side": "red",
+            "outcome": "loss",
+            "kills": 56,
+            "deaths": 57,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          },
+          {
+            "seed": 20261216,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 68,
+            "deaths": 67,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 500
+          }
+        ]
+      }
+    }
+  },
+  "complete": false
+}
