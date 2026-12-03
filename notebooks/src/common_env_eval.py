@@ -92,6 +92,27 @@ class TacticalHeuristicPolicy(HeuristicPolicy):
         return ((self.moves[None, :, 0] * tx[:, None]
                  + self.moves[None, :, 1] * ty[:, None]) / norm[None, :])
 
+    def _blocked_moves(self, obs):
+        return ((obs[..., 0] > 0)[:, self.move_row, self.move_col]
+                | (obs[..., 1] > 0)[:, self.move_row, self.move_col])
+
+    def _healing_scores(self, blocked, tx, ty, danger_move):
+        return np.where(blocked, -1e9, self._aim(tx, ty) - 0.10 * danger_move)
+
+    def _should_retreat(self, myhp, has_adjacent, can_retreat, target_hp):
+        return (myhp <= self.retreat_hp) & has_adjacent & can_retreat
+
+    def _attack_action(self, obs, target_hp):
+        return 13 + target_hp.argmin(axis=1)
+
+    def _can_heal(self, hurt, green_visible, enemy_distance_sq):
+        return hurt & green_visible & (enemy_distance_sq >= 1e8)
+
+    def _movement_scores(self, obs, blocked, aim, danger_move, enemy_distance_sq):
+        retreat = np.where(blocked, -1e9, -aim - 0.30 * danger_move)
+        advance = np.where(blocked, -1e9, aim - 0.15 * danger_move)
+        return retreat, advance
+
     def act(self, obs):
         n = len(obs)
         if n == 0:
@@ -102,22 +123,21 @@ class TacticalHeuristicPolicy(HeuristicPolicy):
         atk_present = enemy[:, self.atk_row, self.atk_col]
         atk_hp = np.where(atk_present, ehp[:, self.atk_row, self.atk_col], 9e9)
         has_adjacent = atk_present.any(axis=1)
-        attack_action = 13 + atk_hp.argmin(axis=1)
+        attack_action = self._attack_action(obs, atk_hp)
 
         dist2 = np.where(enemy, self.dy ** 2 + self.dx ** 2, 1e9).reshape(n, -1)
         nearest = dist2.argmin(axis=1)
         ty = (nearest // 13 - 6).astype(np.float32)
         tx = (nearest % 13 - 6).astype(np.float32)
-        visible = dist2.min(axis=1) < 1e8
+        enemy_distance_sq = dist2.min(axis=1)
+        visible = enemy_distance_sq < 1e8
 
         danger = self._danger(enemy)
-        blocked = ((obs[..., 0] > 0)[:, self.move_row, self.move_col]
-                   | (obs[..., 1] > 0)[:, self.move_row, self.move_col])
+        blocked = self._blocked_moves(obs)
         danger_move = danger[:, self.move_row, self.move_col]
 
         aim = self._aim(tx, ty)
-        retreat = np.where(blocked, -1e9, -aim - 0.30 * danger_move)
-        advance = np.where(blocked, -1e9, aim - 0.15 * danger_move)
+        retreat, advance = self._movement_scores(obs, blocked, aim, danger_move, enemy_distance_sq)
 
         green = obs[..., 6] > 0
         gdist2 = np.where(green, self.dy ** 2 + self.dx ** 2, 1e9).reshape(n, -1)
@@ -125,10 +145,9 @@ class TacticalHeuristicPolicy(HeuristicPolicy):
         gty = (gnearest // 13 - 6).astype(np.float32)
         gtx = (gnearest % 13 - 6).astype(np.float32)
         green_visible = gdist2.min(axis=1) < 1e8
-        heal = np.where(blocked, -1e9, self._aim(gtx, gty) - 0.10 * danger_move)
+        heal = self._healing_scores(blocked, gtx, gty, danger_move)
 
         stuck = (advance <= -1e8).all(axis=1)
-        wounded = myhp <= self.retreat_hp
         hurt = myhp <= self.heal_hp
         can_retreat = (retreat > -1e8).any(axis=1)
         # No enemy in view: push forward (agents always perceive their army on the left).
@@ -139,9 +158,97 @@ class TacticalHeuristicPolicy(HeuristicPolicy):
         action = np.where(visible & ~stuck, advance.argmax(axis=1),
                           np.where(forward_ok, forward.argmax(axis=1), 6))
         action = np.where(has_adjacent, attack_action, action)
-        action = np.where(wounded & has_adjacent & can_retreat, retreat.argmax(axis=1), action)
-        action = np.where(~visible & hurt & green_visible, heal.argmax(axis=1), action)
+        withdraw = self._should_retreat(myhp, has_adjacent, can_retreat, atk_hp)
+        action = np.where(withdraw, retreat.argmax(axis=1), action)
+        can_heal = self._can_heal(hurt, green_visible, enemy_distance_sq)
+        action = np.where(can_heal, heal.argmax(axis=1), action)
         return action.astype(np.int64)
+
+
+class TacticalHeuristicV3Policy(TacticalHeuristicPolicy):
+    """V2 with occupied enemy cells blocked and legal waiting during recovery."""
+
+    def _blocked_moves(self, obs):
+        enemy_at_destination = obs[:, self.move_row, self.move_col, 3] > 0
+        return super()._blocked_moves(obs) | enemy_at_destination
+
+    def _healing_scores(self, blocked, tx, ty, danger_move):
+        # The ally at the current cell is the agent itself, so it can stay to heal.
+        legal = ~blocked
+        legal[:, 6] = True
+        remaining_sq = ((tx[:, None] - self.moves[:, 0]) ** 2
+                        + (ty[:, None] - self.moves[:, 1]) ** 2)
+        return np.where(legal, -remaining_sq - 0.10 * danger_move, -1e9)
+
+
+class TacticalHeuristicV4Policy(TacticalHeuristicV3Policy):
+    """V3 with an exception to retreat when one attack can finish a target."""
+
+    def _should_retreat(self, myhp, has_adjacent, can_retreat, target_hp):
+        withdraw = super()._should_retreat(myhp, has_adjacent, can_retreat, target_hp)
+        # Battle agents deal 2 damage against 10 maximum HP, normalized to [0, 1].
+        can_finish = (target_hp <= 0.2 + 1e-6).any(axis=1)
+        return withdraw & ~can_finish
+
+
+class TacticalHeuristicV5Policy(TacticalHeuristicV3Policy):
+    """V3 with configurable recovery, target selection, and positional safety."""
+
+    def __init__(self, seed=None, heal_distance=None, coordinate_attacks=False,
+                 cover_retreat=False, formation_advance=False, retreat_hp=.4, heal_hp=.7):
+        super().__init__(seed, retreat_hp=retreat_hp, heal_hp=heal_hp)
+        self.heal_distance = heal_distance
+        self.coordinate_attacks = coordinate_attacks
+        self.cover_retreat = cover_retreat
+        self.formation_advance = formation_advance
+
+    def _healthy_allies(self, obs):
+        allies = (obs[..., 1] > 0) & (obs[..., 2] > self.retreat_hp)
+        allies[:, 6, 6] = False
+        return allies
+
+    def _can_heal(self, hurt, green_visible, enemy_distance_sq):
+        if self.heal_distance is None:
+            return super()._can_heal(hurt, green_visible, enemy_distance_sq)
+        return hurt & green_visible & (enemy_distance_sq >= self.heal_distance ** 2)
+
+    def _healing_scores(self, blocked, tx, ty, danger_move):
+        scores = super()._healing_scores(blocked, tx, ty, danger_move)
+        if self.heal_distance is not None:
+            scores = np.where(danger_move > 0, -1e9, scores)
+        return scores
+
+    def _attack_action(self, obs, target_hp):
+        if not self.coordinate_attacks:
+            return super()._attack_action(obs, target_hp)
+        support = self._danger(self._healthy_allies(obs))[:, self.atk_row, self.atk_col]
+        hits_needed = np.maximum(1., np.ceil((target_hp - 1e-6) / .2))
+        expected_fill = np.minimum(1., (support + 1.) / hits_needed)
+        excess = np.maximum(0., support + 1. - hits_needed)
+        score = 2. / hits_needed + expected_fill - .6 * excess
+        return 13 + np.where(target_hp < 1e8, score, -1e9).argmax(axis=1)
+
+    def _movement_scores(self, obs, blocked, aim, danger_move, enemy_distance_sq):
+        retreat, advance = super()._movement_scores(obs, blocked, aim, danger_move, enemy_distance_sq)
+        if not (self.cover_retreat or self.formation_advance):
+            return retreat, advance
+        direction = aim / np.sqrt(np.maximum(enemy_distance_sq[:, None], 1.))
+        support = self._danger(self._healthy_allies(obs))[:, self.move_row, self.move_col]
+        if self.cover_retreat:
+            green = obs[:, self.move_row, self.move_col, 6] > 0
+            safest = -2. * danger_move - .45 * direction + .15 * support + .25 * green
+            retreat = np.where(blocked, -1e9, safest)
+        if self.formation_advance:
+            legal = ~blocked
+            legal[:, 6] = True
+            exposed = np.maximum(danger_move - support, 0.)
+            score = .9 * direction + .15 * support - .55 * danger_move - .35 * exposed
+            score[:, 6] += 1e-4  # Stay if a move offers no improvement.
+            advance = np.where(legal, score, -1e9)
+        return retreat, advance
+
+
+HEURISTIC5_OPTIONS = {"retreat_hp": .2}
 
 
 class TorchPolicy(Policy):
@@ -178,6 +285,12 @@ class OpponentSampler:
         self.random_policy = RandomPolicy(seed=seed + 901)
         self.heuristic_policy = HeuristicPolicy(seed=seed + 902)
         self.heuristic2_policy = TacticalHeuristicPolicy(seed=seed + 903)
+        if mode == "heuristic3":
+            self.heuristic3_policy = TacticalHeuristicV3Policy(seed=seed + 904)
+        elif mode == "heuristic4":
+            self.heuristic4_policy = TacticalHeuristicV4Policy(seed=seed + 905)
+        elif mode == "heuristic5":
+            self.heuristic5_policy = TacticalHeuristicV5Policy(seed=seed + 906, **HEURISTIC5_OPTIONS)
         self.pool = []
         self.pool_size = max(1, int(pool_size))
         self.random_mix = float(random_mix)
@@ -200,6 +313,12 @@ class OpponentSampler:
         if self.mode == "heuristic2_mix":
             return (self.heuristic2_policy if self.rng.random() >= self.random_mix
                     else self.random_policy)
+        if self.mode == "heuristic3":
+            return self.heuristic3_policy
+        if self.mode == "heuristic4":
+            return self.heuristic4_policy
+        if self.mode == "heuristic5":
+            return self.heuristic5_policy
         if self.mode == "selfplay":
             return self.pool[-1]
         if self.mode == "league":

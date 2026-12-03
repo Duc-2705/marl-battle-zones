@@ -1,0 +1,8 @@
+{
+  "run": "hoangeeee/heuristic-vs-baseline-private",
+  "opponent": "kimanh2002/base-policy/PyTorch/state3/1",
+  "heuristic_sha256": "f0a727980b3236db01d4edf1a2a513478caae4e33ebd7eccde5453d380ba0a7c",
+  "local_notebook_sha256": "005b53405d7e7b63d648a995fbb28a37c85417dc28f42891dd2ea53cc919716c",
+  "evaluation_source_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+  "heuristic_type": "pre-existing local TorchScript export"
+}

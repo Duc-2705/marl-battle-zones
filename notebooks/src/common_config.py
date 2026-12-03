@@ -4,9 +4,8 @@
 # * `SMOKE_TEST` — quick run with 15 s per setting (local debug).
 # * `EASY_MINUTES + HARD_MINUTES <= 55` — leaves a buffer under the official 60-minute
 #   training limit (evaluation time is not counted).
-# * `TRAIN_OPPONENT_MODE` — `'random'` (template default) or `'mixed'` (50 % staff base
-#   policy / 50 % random). The updated rules allow the staff base policy as a training
-#   opponent; mixed is selected automatically when the model is attached.
+# * `EXP["OPPONENT_MODE"]` selects the training opponent, including the team's
+#   rule-based heuristic and its Random mixture. The staff baseline is used for evaluation.
 
 # %%
 SMOKE_TEST = os.environ.get("BZ_SMOKE", "0") == "1"
@@ -24,7 +23,7 @@ N_EASY = int(os.environ.get("BZ_N_EASY", 20))
 N_HARD = int(os.environ.get("BZ_N_HARD", 50))
 MAX_CYCLES = int(os.environ.get("BZ_MAX_CYCLES", 500))
 
-# --- staff base policy (allowed as opponent or for initialisation) ----------
+# --- staff baseline for evaluation ------------------------------------------
 BASE_POLICY_PATH = os.environ.get("BASE_POLICY_PATH", "")
 if not BASE_POLICY_PATH:
     for pat in (f"{INPUT_ROOT}/models/kimanh2002/base-policy/*/*/*/**/base_policy_hard.pt",
@@ -38,19 +37,17 @@ base_policy = (load_policy(BASE_POLICY_PATH)
 print("Staff base policy:", BASE_POLICY_PATH if base_policy is not None
       else "not attached (base-policy rows will be marked pending)")
 
-# The staff baseline policy is EVALUATION-ONLY: never an opponent and never an init.
-TRAIN_OPPONENT_MODE = "random"
-if SMOKE_TEST:
-    TRAIN_OPPONENT_MODE = "random"
+# Use the same value for the sampler, training log, and exported results.
+TRAIN_OPPONENT_MODE = str(EXP.get("OPPONENT_MODE", "random")).lower()
 
 
 def make_opponent_sampler(seed):
-    """Random / self-play / league. Snapshots come from this run only (no pretrained)."""
-    mode = str(EXP.get("OPPONENT_MODE", "random")).lower()
+    """Select Random, a built-in heuristic, or this run's self-play snapshots."""
+    mode = TRAIN_OPPONENT_MODE
     if mode not in ("random", "selfplay", "league", "heuristic", "heuristic_mix",
-                    "heuristic2", "heuristic2_mix"):
+                    "heuristic2", "heuristic2_mix", "heuristic3", "heuristic4", "heuristic5"):
         raise ValueError("OPPONENT_MODE must be random, selfplay, league, heuristic, "
-                         "heuristic_mix, heuristic2 or heuristic2_mix")
+                         "heuristic_mix, heuristic2, heuristic2_mix, heuristic3, heuristic4 or heuristic5")
     return OpponentSampler(seed, mode=mode,
                            pool_size=int(EXP.get("POOL_SIZE", 5)),
                            random_mix=float(EXP.get("RANDOM_MIX", 0.2)))

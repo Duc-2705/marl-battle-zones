@@ -1,0 +1,44 @@
+[jupytext] Reading /tmp/workflow/notebooks/build/A_policy_based.py in format py
+[jupytext] Writing /tmp/workflow/notebooks/A_policy_based.ipynb (destination file replaced [use --update to preserve cell outputs and ids])
+built /tmp/workflow/notebooks/A_policy_based.ipynb
+[jupytext] Reading /tmp/workflow/notebooks/build/A_value_based.py in format py
+[jupytext] Writing /tmp/workflow/notebooks/A_value_based.ipynb (destination file replaced [use --update to preserve cell outputs and ids])
+built /tmp/workflow/notebooks/A_value_based.ipynb
+=== A_policy_based (MAPPO) ===
+Installing battle_zones from: /tmp/battle_zones_src
+battle_zones 1.0.0 | torch 2.11.0+cpu | device cpu 
+Staff base policy: not attached (base-policy rows will be marked pending)
+{'SMOKE_TEST': True, 'EASY_MINUTES': 25.0, 'HARD_MINUTES': 30.0, 'TRAIN_SEEDS': {'easy': 123, 'hard': 456}, 'TRAIN_OPPONENT_MODE': 'random', 'base_policy': False, 'eval_episodes': {'easy': 1, 'hard': 1}, 'EXP': {'EASY_MINUTES': 25.0, 'HARD_MINUTES': 30.0, 'BASE_MIX_PROB': 0.0, 'STEP_REWARD': 0.0, 'REWARD_SCALE': 1.0, 'DOUBLE_Q': False, 'VDN_LR': 0.0002, 'VDN_BATCH': 8, 'VDN_TRAIN_EVERY': 4, 'VDN_WARMUP': 64, 'VDN_REPLAY': 512, 'EPS_END': 0.05, 'EPS_DECAY_STEPS': 50000, 'DEAD_PENALTY': -1.0, 'HP_SHAPING': 0.0, 'GREEN_SHAPING': 0.0, 'ENEMY_HP_SHAPING': 0.0, 'ADV_SHAPING': 0.0, 'FOCUS_SHAPING': 0.0, 'ATTACK_PENALTY': -0.02, 'ACTION_MASK': False, 'ATK_REWARD': 0.2, 'APPROACH_COEF': 0.05, 'BASE_KL_COEF': 0.0, 'QTRAN_OPT_WEIGHT': 1.0, 'QTRAN_NOPT_WEIGHT': 0.1, 'OPPONENT_MODE': 'random', 'SNAPSHOT_EVERY': 5, 'SELFPLAY_START': 2, 'POOL_SIZE': 5, 'RANDOM_MIX': 0.2, 'INIT_HARD_FROM_EASY': False, 'INIT_FROM_BASE': False, 'CRITIC_MODE': 'global', 'VALUE_ALGO': 'vdn', 'DETERMINISTIC_EVAL': False}}
+mappo easy elapsed 23.3 sec / steps 256
+mappo hard elapsed 14.0 sec / steps 128
+Wall-clock training: easy 26.0s | hard 14.2s | total 40.2s (0.7 min)
+PASS TorchScript interface easy (81, 21)
+PASS TorchScript interface hard (81, 21)
+easy_to_easy random [easy] win   0.0% | draw   0.0% | loss 100.0% | kill   6.2% | death  14.8% | K/D 0.42 | len 500
+easy_to_easy base_policy : pending (attach staff base policy)
+hard_to_hard random [hard] win 100.0% | draw   0.0% | loss   0.0% | kill   4.9% | death   3.7% | K/D 1.33 | len 500
+hard_to_hard base_policy : pending (attach staff base policy)
+easy_to_hard random [hard] win   0.0% | draw   0.0% | loss 100.0% | kill  13.6% | death  16.0% | K/D 0.85 | len 500
+easy_to_hard base_policy : pending (attach staff base policy)
+Saved ./outputs/results_A.json
+outputs: ['environment.log', 'experiments.md', 'mappo_easy.pt', 'mappo_easy_state.pt', 'mappo_hard.pt', 'mappo_hard_state.pt', 'mappo_training_curves.png', 'notebooks.log', 'report.log', 'results_A.json']
+=== A_value_based (VDN) ===
+Installing battle_zones from: /tmp/battle_zones_src
+battle_zones 1.0.0 | torch 2.11.0+cpu | device cpu 
+Staff base policy: not attached (base-policy rows will be marked pending)
+{'SMOKE_TEST': True, 'EASY_MINUTES': 25.0, 'HARD_MINUTES': 30.0, 'TRAIN_SEEDS': {'easy': 123, 'hard': 456}, 'TRAIN_OPPONENT_MODE': 'random', 'base_policy': False, 'eval_episodes': {'easy': 1, 'hard': 1}, 'EXP': {'EASY_MINUTES': 25.0, 'HARD_MINUTES': 30.0, 'BASE_MIX_PROB': 0.0, 'STEP_REWARD': 0.0, 'REWARD_SCALE': 1.0, 'DOUBLE_Q': False, 'VDN_LR': 0.0002, 'VDN_BATCH': 8, 'VDN_TRAIN_EVERY': 4, 'VDN_WARMUP': 64, 'VDN_REPLAY': 512, 'EPS_END': 0.05, 'EPS_DECAY_STEPS': 50000, 'DEAD_PENALTY': -1.0, 'HP_SHAPING': 0.0, 'GREEN_SHAPING': 0.0, 'ENEMY_HP_SHAPING': 0.0, 'ADV_SHAPING': 0.0, 'FOCUS_SHAPING': 0.0, 'ATTACK_PENALTY': -0.02, 'ACTION_MASK': False, 'ATK_REWARD': 0.2, 'APPROACH_COEF': 0.05, 'BASE_KL_COEF': 0.0, 'QTRAN_OPT_WEIGHT': 1.0, 'QTRAN_NOPT_WEIGHT': 0.1, 'OPPONENT_MODE': 'random', 'SNAPSHOT_EVERY': 5, 'SELFPLAY_START': 2, 'POOL_SIZE': 5, 'RANDOM_MIX': 0.2, 'INIT_HARD_FROM_EASY': False, 'INIT_FROM_BASE': False, 'CRITIC_MODE': 'global', 'VALUE_ALGO': 'vdn', 'DETERMINISTIC_EVAL': False}}
+vdn easy elapsed 14.0 sec / steps 244
+vdn hard elapsed 14.0 sec / steps 304
+Wall-clock training: easy 15.7s | hard 14.1s | total 29.8s (0.5 min)
+PASS TorchScript interface easy (81, 21)
+PASS TorchScript interface hard (81, 21)
+easy_to_easy random [easy] win 100.0% | draw   0.0% | loss   0.0% | kill  29.6% | death   0.0% | K/D 24.00 | len 500
+easy_to_easy base_policy : pending (attach staff base policy)
+hard_to_hard random [hard] win   0.0% | draw   0.0% | loss 100.0% | kill   0.0% | death   8.6% | K/D 0.00 | len 500
+hard_to_hard base_policy : pending (attach staff base policy)
+easy_to_hard random [hard] win 100.0% | draw   0.0% | loss   0.0% | kill  34.6% | death   3.7% | K/D 9.33 | len 500
+easy_to_hard base_policy : pending (attach staff base policy)
+Saved ./outputs/results_A.json
+/tmp/workflow/notebooks/build/A_value_based.py:1123: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.set_xlabel('Environment steps'); ax.set_title(label); ax.legend(); ax.grid(alpha=.2)
+outputs: ['environment.log', 'experiments.md', 'mappo_easy.pt', 'mappo_easy_state.pt', 'mappo_hard.pt', 'mappo_hard_state.pt', 'mappo_training_curves.png', 'notebooks.log', 'report.log', 'results_A.json', 'vdn_easy.pt', 'vdn_easy_state.pt', 'vdn_hard.pt', 'vdn_hard_state.pt', 'vdn_training_curves.png']
