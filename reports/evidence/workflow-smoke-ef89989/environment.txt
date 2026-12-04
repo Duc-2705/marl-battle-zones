@@ -1,0 +1,9 @@
+battle_zones 1.0.0
+MIRROR_ACTION ok
+easy  zones: red=  49 green= 100
+hard  zones: red=  84 green=  90
+random rollout: 100 steps in 0.004s -> 256 steps/s
+{'red_alive': 81, 'blue_alive': 81, 'red_kills': 0, 'red_deaths': 0, 'blue_kills': 0, 'blue_deaths': 0, 'n_red': 81, 'n_blue': 81, 'frames': 100, 'winner': 'draw'}
+episode ok: {'red_alive': 79, 'blue_alive': 77, 'red_kills': 4, 'red_deaths': 2, 'blue_kills': 2, 'blue_deaths': 4, 'n_red': 81, 'n_blue': 81, 'frames': 500, 'winner': 'red'}
+gif ok: /tmp/smoke.gif
+SMOKE TEST PASSED

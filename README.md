@@ -118,6 +118,32 @@ python scripts/kaggle_sessions.py --hours 48      # recent kernels + session sta
 Results are ranked by `S_B` (against the staff base policy) in
 `reports/experiments.md`; raw outputs land in `experiments/<tag>/output/`.
 
+### Trace results to notebooks before writing the report
+
+Use [the policy evidence notebook](notebooks/verify_policy_runs.ipynb) to inspect the
+later Random-trained MAPPO and MADDPG runs. With the local `test_algorithm` workspace
+next to this repository, the notebook verifies the saved sources, configs, results,
+and checkpoint hashes where recorded. For another layout, set `TEST_ALGORITHM_DIR`
+before opening Jupyter. The same check is available from the command line.
+
+```bash
+python scripts/verify_policy_runs.py --source ../test_algorithm
+```
+
+The [archived policy evidence](reports/evidence/policy-runs/verified_results.json)
+records the verified run settings and results. The matching training notebooks
+and raw results are in the same evidence directory.
+
+Treat the existing `submission/results_A.json` as a record of its own run. Before
+merging a new submission, match the results to the chosen training notebook and
+exported Easy and Hard policies. Record the run ID, notebook version or commit,
+training opponent, initialization, seed, GPU, budget, and evaluation protocol for
+each figure or table. Describe what motivated a change and cite a controlled
+comparison when attributing an improvement to that change alone.
+
+See the [tactical heuristic experiment history](reports/heuristic_versions.md)
+for the version comparisons, per-side results, and staff evaluation target.
+
 ### Build from source
 
 The notebooks are assembled from `notebooks/src/` (jupytext percent format):

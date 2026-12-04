@@ -1,0 +1,24 @@
+[
+  {
+    "setting": "easy",
+    "episodes": 20,
+    "win": 1.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kill_pct": 99.93827160493827,
+    "death_pct": 56.79012345679013,
+    "kd_ratio": 1.7597826086956523,
+    "mean_len": 70.15
+  },
+  {
+    "setting": "hard",
+    "episodes": 50,
+    "win": 1.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kill_pct": 100.0,
+    "death_pct": 59.358024691358025,
+    "kd_ratio": 1.6846921797004992,
+    "mean_len": 48.1
+  }
+]

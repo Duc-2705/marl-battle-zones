@@ -47,7 +47,7 @@ def summarize(results):
 
 def cfg_str(exp):
     if not exp:
-        return ""
+        return "unrecorded"
 
     def val(key):
         return exp.get(key, DEFAULT_EXP[key])
@@ -167,12 +167,12 @@ def _pulled(entry):
 
 
 def _row_line(tag, algo, desc, exp, summary, account="-", kernel="-", version=None,
-              pulled="-"):
+              pulled="-", planned_exp=None, opponent=None):
     ver = f"v{version}" if version else "-"
     kref = f"`{kernel}`" if kernel and kernel != "-" else "-"
-    family, alg = algo_info(algo, exp)
-    opp = (exp or {}).get("OPPONENT_MODE", "random")
-    dtag = display_tag(tag, algo, exp)
+    family, alg = algo_info(algo, exp or planned_exp)
+    opp = opponent or (exp or {}).get("OPPONENT_MODE", "unrecorded")
+    dtag = display_tag(tag, algo, exp or planned_exp)
     if summary and summary.get("best_sb") is not None:
         pol = summary["best_policy"]
         m = summary["hard_base"] if pol == "hard" else summary["easy_base"]
@@ -192,12 +192,15 @@ def build_report(state, controls, classes, path):
     entries = []
     for tag, e in state.get("experiments", {}).items():
         entries.append((tag, e))
-    completed_all = [(t, e) for t, e in entries
-                     if e.get("status") == "complete" and e.get("summary")]
-    completed = [(t, e) for t, e in completed_all if baseline_free(e.get("exp"))]
-    invalid = [(t, e) for t, e in completed_all if not baseline_free(e.get("exp"))]
-    completed.sort(key=lambda x: x[1]["summary"]["best_sb"], reverse=True)
-    invalid.sort(key=lambda x: x[1]["summary"]["best_sb"], reverse=True)
+    completed = []
+    invalid = []
+    for tag, entry in entries:
+        if entry.get("status") == "complete" and entry.get("summary"):
+            exp = (entry.get("result") or {}).get("experiment_config")
+            group = completed if baseline_free(exp or entry.get("exp")) else invalid
+            group.append((tag, entry, exp))
+    completed.sort(key=lambda x: (x[1]["summary"]["best_sb"] is not None,
+                                  x[1]["summary"]["best_sb"] or 0), reverse=True)
 
     lines = [
         "# Kaggle experiments — batch 1",
@@ -205,19 +208,22 @@ def build_report(state, controls, classes, path):
         f"Generated {datetime.datetime.now().isoformat(timespec='minutes')}  ",
         f"Accounts: {', '.join(a[0] for a in state.get('accounts', [])) or 'pending'}  ",
         "Metric: `S_B` computed on the staff base policy (proxy for Subtask B).",
+        "Completed-run configuration comes from the downloaded results where recorded.",
         "",
         "## Ranking (completed)",
         "",
         "| # | tag | family | algo | opp | account | kernel | ver | pulled | config | best S_B | policy | W/D/L | kill/death | hard random | train min |",
         _sep(16, {0, 10}),
     ]
-    for i, (tag, e) in enumerate(completed, 1):
+    for i, (tag, e, exp) in enumerate(completed, 1):
         lines.append(f"| {i} " + _row_line(tag, e.get("algo"), e.get("desc"),
-                                             e.get("exp"), e.get("summary"),
+                                             exp, e.get("summary"),
                                              account=e.get("account") or "-",
                                              kernel=_kernel_ref(e),
                                              version=e.get("kernel_version"),
-                                             pulled=_pulled(e)))
+                                             pulled=_pulled(e),
+                                             planned_exp=e.get("exp"),
+                                             opponent=(e.get("result") or {}).get("training_opponent_mode")))
 
     if invalid:
         lines += ["", f"_{len(invalid)} experiment dùng baseline trong training "
@@ -251,25 +257,32 @@ def build_report(state, controls, classes, path):
                       f"{', '.join(display_tag(t, e.get('algo'), e.get('exp')) for t, e in skipped)}._"]
 
     lines += ["", "## Details", ""]
-    for tag, e in completed:
+    for tag, e, exp in completed:
         s = e["summary"]
-        exp = e.get("exp") or {}
-        family, alg = algo_info(e.get("algo"), e.get("exp"))
-        dtag = display_tag(tag, e.get("algo"), e.get("exp"))
+        result = e.get("result") or {}
+        family, alg = algo_info(e.get("algo"), exp or e.get("exp"))
+        dtag = display_tag(tag, e.get("algo"), exp or e.get("exp"))
+        config_text = f"`{json.dumps(exp)}`" if exp else "unrecorded"
+        protocol = "valid (baseline-free training)" if exp else "unverified (training config unrecorded)"
+        opponent = result.get("training_opponent_mode") or (exp or {}).get("OPPONENT_MODE", "unrecorded")
+        score_text = " · ".join(f"S_B({label}) = {s[key]:.4f}"
+                                for key, label in (("sb_hard", "hard policy"),
+                                                   ("sb_easy", "easy→hard policy"))
+                                if s[key] is not None)
         lines += [f"### {dtag} — {e.get('desc', '')}", "",
                   f"family: {family} · algorithm: {alg}  ",
-                  f"protocol: {'valid (baseline-free training)' if baseline_free(e.get('exp')) else 'INVALID (baseline used in training)'}  ",
-                  f"opponent: {(e.get('exp') or {}).get('OPPONENT_MODE', 'random')}  ",
+                  f"protocol: {protocol}  ",
+                  f"opponent: {opponent}  ",
                   f"account: {e.get('account') or '-'} · kernel: `{_kernel_ref(e)}` · version: {_version(e)}  ",
                   f"pulled: {_pulled(e)}  ",
-                  f"config: `{json.dumps(exp)}`  ",
+                  f"config: {config_text}  ",
                   f"training: {(s.get('training_seconds') or 0)/60:.1f} min  ",
-                  f"S_B(hard policy) = {s['sb_hard']:.4f} · S_B(easy→hard policy) = {s['sb_easy']:.4f}",
+                  score_text or "Staff evaluation unavailable.",
                   "",
                   "| experiment | opponent | ep | W | D | L | kill % | death % | K/D | len |",
                   "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
         rows = [(e2.get("experiment"), e2.get("opponent"), e2.get("episodes"), e2.get("metrics"))
-                for e2 in e.get("result", {}).get("rows", [])]
+                for e2 in result.get("rows", [])]
         for name, opp, eps, m in rows:
             if not m:
                 lines.append(f"| {name} | {opp} | {eps} | pending | | | | | | |")
