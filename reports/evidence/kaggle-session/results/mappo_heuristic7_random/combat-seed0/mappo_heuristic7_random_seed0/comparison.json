@@ -1,0 +1,209 @@
+{
+  "mixed_training_seconds": 3000.5891612530004,
+  "devices": {
+    "control": "Tesla T4",
+    "mixed": "Tesla T4"
+  },
+  "training": {
+    "easy": {
+      "train_seconds": 1500.017107026,
+      "env_steps": 140864,
+      "updates": 2201,
+      "episodes": 1427,
+      "opponents": {
+        "random": {
+          "episodes": 709,
+          "wins": 709,
+          "draws": 0,
+          "losses": 0,
+          "steps": 67196
+        },
+        "heuristic7": {
+          "episodes": 718,
+          "wins": 509,
+          "draws": 0,
+          "losses": 209,
+          "steps": 73668
+        }
+      },
+      "train_and_export_seconds": 1500.464111059
+    },
+    "hard": {
+      "train_seconds": 1500.0216220829998,
+      "env_steps": 143296,
+      "updates": 2239,
+      "episodes": 1300,
+      "opponents": {
+        "random": {
+          "episodes": 640,
+          "wins": 640,
+          "draws": 0,
+          "losses": 0,
+          "steps": 72135
+        },
+        "heuristic7": {
+          "episodes": 660,
+          "wins": 500,
+          "draws": 1,
+          "losses": 159,
+          "steps": 71161
+        }
+      },
+      "train_and_export_seconds": 1500.125050194
+    }
+  },
+  "compared_with_random_only": {
+    "easy_to_easy/random": {
+      "win": {
+        "random_only": 1.0,
+        "mixed": 1.0
+      },
+      "draw": {
+        "random_only": 0.0,
+        "mixed": 0.0
+      },
+      "kill_pct": {
+        "random_only": 100.0,
+        "mixed": 100.0
+      },
+      "death_pct": {
+        "random_only": 0.0,
+        "mixed": 0.0
+      },
+      "mean_len": {
+        "random_only": 34.95,
+        "mixed": 47.2
+      }
+    },
+    "hard_to_hard/random": {
+      "win": {
+        "random_only": 1.0,
+        "mixed": 1.0
+      },
+      "draw": {
+        "random_only": 0.0,
+        "mixed": 0.0
+      },
+      "kill_pct": {
+        "random_only": 100.0,
+        "mixed": 100.0
+      },
+      "death_pct": {
+        "random_only": 0.024691358024691357,
+        "mixed": 0.0
+      },
+      "mean_len": {
+        "random_only": 36.5,
+        "mixed": 50.32
+      }
+    },
+    "easy_to_hard/random": {
+      "win": {
+        "random_only": 1.0,
+        "mixed": 1.0
+      },
+      "draw": {
+        "random_only": 0.0,
+        "mixed": 0.0
+      },
+      "kill_pct": {
+        "random_only": 99.95061728395062,
+        "mixed": 99.67901234567901
+      },
+      "death_pct": {
+        "random_only": 0.0,
+        "mixed": 0.0
+      },
+      "mean_len": {
+        "random_only": 80.44,
+        "mixed": 161.3
+      }
+    },
+    "easy_to_easy/staff": {
+      "win": {
+        "random_only": 1.0,
+        "mixed": 1.0
+      },
+      "draw": {
+        "random_only": 0.0,
+        "mixed": 0.0
+      },
+      "kill_pct": {
+        "random_only": 99.93827160493827,
+        "mixed": 100.0
+      },
+      "death_pct": {
+        "random_only": 72.03703703703704,
+        "mixed": 15.925925925925926
+      },
+      "mean_len": {
+        "random_only": 68.6,
+        "mixed": 64.25
+      }
+    },
+    "hard_to_hard/staff": {
+      "win": {
+        "random_only": 0.96,
+        "mixed": 1.0
+      },
+      "draw": {
+        "random_only": 0.0,
+        "mixed": 0.0
+      },
+      "kill_pct": {
+        "random_only": 99.55555555555556,
+        "mixed": 99.9753086419753
+      },
+      "death_pct": {
+        "random_only": 72.44444444444444,
+        "mixed": 65.55555555555556
+      },
+      "mean_len": {
+        "random_only": 54.18,
+        "mixed": 122.42
+      }
+    },
+    "easy_to_hard/staff": {
+      "win": {
+        "random_only": 0.68,
+        "mixed": 0.98
+      },
+      "draw": {
+        "random_only": 0.02,
+        "mixed": 0.0
+      },
+      "kill_pct": {
+        "random_only": 93.9753086419753,
+        "mixed": 96.09876543209876
+      },
+      "death_pct": {
+        "random_only": 83.48148148148148,
+        "mixed": 28.666666666666668
+      },
+      "mean_len": {
+        "random_only": 202.64,
+        "mixed": 163.5
+      }
+    }
+  },
+  "against_heuristic7": {
+    "easy_to_easy/heuristic7": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 75.98765432098766
+    },
+    "hard_to_hard/heuristic7": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 75.1604938271605
+    }
+  }
+}

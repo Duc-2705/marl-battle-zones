@@ -1,0 +1,20 @@
+{
+  "id": "truonghoangeee/bz-maddpg-discrete-combat-staff-eval-seed-0",
+  "title": "BZ MADDPG Discrete combat staff eval seed 0",
+  "code_file": "experiment.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kimanh2002/battle-zones"
+  ],
+  "kernel_sources": [
+    "truonghoangeee/bz-maddpg-discrete-combat-seed-0"
+  ],
+  "model_sources": [
+    "kimanh2002/base-policy/PyTorch/state3/1"
+  ],
+  "competition_sources": []
+}

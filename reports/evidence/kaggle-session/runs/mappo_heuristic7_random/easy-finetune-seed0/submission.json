@@ -1,0 +1,6 @@
+{
+  "kernel": "truonghoangeee/bz-mappo-easy-balanced-finetune",
+  "version": 1,
+  "accelerator": "NvidiaTeslaT4",
+  "source_hash": "705b9b05ba11464d8deda7d9da54308d200e7a7798e0f8f0b12e718724c77c56"
+}

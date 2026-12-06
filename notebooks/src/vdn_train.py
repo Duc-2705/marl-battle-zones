@@ -6,8 +6,8 @@
 # `VALUE_ALGO='maddpg'` switches to discrete-action actor-critic: the shared `AgentQ`
 # is the deterministic actor and `JointActionCritic` scores `(global state, joint-action
 # histogram)`, trained with a Polyak-averaged target actor/critic.
-# Training opponents come from `make_opponent_sampler` (random, or 50 % staff base
-# policy / 50 % random when `TRAIN_OPPONENT_MODE = 'mixed'`).
+# `make_opponent_sampler` draws one opponent per episode. The default schedule
+# mixes Random with the team's heuristic v13.
 
 # %%
 from collections import deque
@@ -79,7 +79,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
     params = list(online.parameters()) + (list(mixer.parameters()) if mixer is not None else [])
     optim = torch.optim.Adam(params, lr=cfg['lr'])
     buffer = deque(maxlen=cfg['replay_size'])
-    sampler = make_opponent_sampler(seed)
+    sampler = make_opponent_sampler(seed, budget_seconds)
     opponent = sampler()
     obs, _ = env.reset(seed=seed)
     live = set(env.agents)

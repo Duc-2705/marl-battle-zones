@@ -251,6 +251,295 @@ class TacticalHeuristicV5Policy(TacticalHeuristicV3Policy):
 HEURISTIC5_OPTIONS = {"retreat_hp": .2}
 
 
+class TacticalHeuristicV6Policy(TacticalHeuristicV5Policy):
+    """Re-enter the field after initial contact when no enemy is in view."""
+
+    def __init__(self, seed=None):
+        super().__init__(seed, **HEURISTIC5_OPTIONS)
+        self.steps = 0
+
+    def act(self, obs):
+        actions = super().act(obs)
+        self.steps += 1
+        if self.steps < 45 or not len(obs):
+            return actions
+
+        visible = (obs[..., 3] > 0).any(axis=(1, 2))
+        wounded = obs[:, 6, 6, 2] <= self.heal_hp
+        green_visible = (obs[..., 6] > 0).any(axis=(1, 2))
+        search = (~visible & ~(wounded & green_visible) & (obs[:, 6, 6, 2] > 0))
+        if not search.any():
+            return actions
+
+        score = np.where(self._blocked_moves(obs[search]), -np.inf, self._search_scores())
+        actions[search] = np.where(np.isfinite(score).any(axis=1), score.argmax(axis=1), 6)
+        return actions
+
+    def _search_scores(self):
+        # Return toward our original half, then alternate horizontal passes.
+        elapsed = self.steps - 45
+        horizontal = (elapsed // 24) % 2 * 2 - 1
+        vertical = (elapsed // 48) % 2 * 2 - 1
+        dx, dy = self.moves.T
+        return horizontal * dx + .23 * vertical * dy
+
+
+class TacticalHeuristicV7Policy(TacticalHeuristicV6Policy):
+    """Search on both axes when opponents disperse after the opening fight."""
+
+    def _search_scores(self):
+        if self.steps < 75:
+            return super()._search_scores()
+        dx, dy = self.moves.T
+        directions = (-dx, -dy, dx, dy)
+        phase = ((self.steps - 75) // 20) % len(directions)
+        return directions[phase] + .2 * directions[(phase + 1) % len(directions)]
+
+
+class TacticalHeuristicV8Policy(TacticalHeuristicV7Policy):
+    """Prefer supported advances and favorable terrain near visible opponents."""
+
+    def __init__(self, seed=None, cover_retreat=False):
+        super().__init__(seed)
+        self.cover_retreat = cover_retreat
+
+    def _movement_scores(self, obs, blocked, aim, danger_move, enemy_distance_sq):
+        retreat, _ = super()._movement_scores(obs, blocked, aim, danger_move, enemy_distance_sq)
+        direction = aim / np.sqrt(np.maximum(enemy_distance_sq[:, None], 1.))
+        support = self._danger(self._healthy_allies(obs))[:, self.move_row, self.move_col]
+        zones = obs[:, self.move_row, self.move_col, 5:7]
+        terrain = .25 * zones[..., 1] - .15 * zones[..., 0]
+        exposure = np.maximum(danger_move - 1. - .5 * support, 0.)
+        score = direction + .12 * support + terrain - .15 * danger_move - .55 * exposure
+        advance = np.where(blocked, -1e9, score)
+        if self.cover_retreat:
+            safer = danger_move < danger_move[:, 6:7]
+            retreat = np.where(~blocked & safer,
+                               -2. * danger_move - .4 * direction + .15 * support + terrain,
+                               -1e9)
+        return retreat, advance
+
+
+class TacticalHeuristicV9Policy(TacticalHeuristicV7Policy):
+    """Send wounded agents to nearby green cells when there is space to heal."""
+
+    def __init__(self, seed=None):
+        super().__init__(seed)
+        self.move_dist_sq = ((self.dx[None] - self.moves[:, 0, None, None]) ** 2
+                             + (self.dy[None] - self.moves[:, 1, None, None]) ** 2)
+        self.near_green = self.move_dist_sq[6] <= 9.
+
+    def act(self, obs):
+        actions = super().act(obs)
+        hp = obs[:, 6, 6, 2]
+        on_green = obs[:, 6, 6, 6] > 0
+        enemy = obs[..., 3] > 0
+        target_nearby = ((obs[..., 6] > 0) & self.near_green).any(axis=(1, 2))
+        can_disengage = ~enemy[:, 4:9, 4:9].any(axis=(1, 2))
+        recovering = ((hp <= .60) | (on_green & (hp < .90))) & (hp > 0)
+        candidates = recovering & target_nearby & can_disengage
+        if not candidates.any():
+            return actions
+
+        local = obs[candidates]
+        on_green = on_green[candidates]
+        open_green = ((local[..., 6] > 0) & self.near_green
+                      & ~(local[..., [0, 1, 3]] > 0).any(axis=-1))
+        open_green[:, 6, 6] = on_green
+        goal_distance = np.where(open_green[:, None], self.move_dist_sq, np.inf).min(axis=(2, 3))
+        enemy_distance = np.where(enemy[candidates, None], self.move_dist_sq, np.inf).min(axis=(2, 3))
+        legal = ~self._blocked_moves(local)
+        legal[:, 6] = on_green
+        progress = goal_distance < goal_distance[:, 6:7]
+        progress[:, 6] = on_green
+        safe = legal & (enemy_distance >= 9.) & progress & np.isfinite(goal_distance)
+        move_cost = .01 * self.move_dist_sq[:, 6, 6]
+        score = np.where(safe, -goal_distance - move_cost, -np.inf)
+        actions[candidates] = np.where(safe.any(axis=1), score.argmax(axis=1), actions[candidates])
+        return actions
+
+
+class TacticalHeuristicV10Policy(TacticalHeuristicV9Policy):
+    """Use nearby green cover during the opening approach to visible opponents."""
+
+    def act(self, obs):
+        actions = super().act(obs)
+        if self.steps > 32:
+            return actions
+
+        enemy = obs[..., 3] > 0
+        enemy_distance_sq = np.where(enemy, self.move_dist_sq[6], np.inf).min(axis=(1, 2))
+        green = (obs[..., 6] > 0) & self.near_green
+        opening = ((obs[:, 6, 6, 2] >= .70) & (actions < 13)
+                   & (enemy_distance_sq >= 9.) & (enemy_distance_sq <= 36.)
+                   & green.any(axis=(1, 2)))
+        if not opening.any():
+            return actions
+
+        local = obs[opening]
+        green = green[opening]
+        allies = self._healthy_allies(local)
+        support = self._danger(allies)[:, self.move_row, self.move_col]
+        green_distance = np.sqrt(
+            np.where(green[:, None], self.move_dist_sq, np.inf).min(axis=(2, 3)))
+        enemy_distance = np.sqrt(
+            np.where(enemy[opening, None], self.move_dist_sq, np.inf).min(axis=(2, 3)))
+        legal = ~self._blocked_moves(local)
+        legal[:, 6] = green_distance[:, 6] <= 1.
+        gather = (legal & (support >= 2) & (green_distance <= 2.)
+                  & (enemy_distance >= 2.) & (enemy_distance <= np.sqrt(enemy_distance_sq[opening, None]) + 1.))
+        score = (-.55 * green_distance - .22 * enemy_distance + .15 * np.minimum(support, 4)
+                 - .04 * np.sqrt(self.move_dist_sq[:, 6, 6]))
+        preferred = np.where(gather, score, -np.inf)
+        actions[opening] = np.where(gather.any(axis=1), preferred.argmax(axis=1), actions[opening])
+        return actions
+
+
+class TacticalHeuristicV11Policy(TacticalHeuristicV9Policy):
+    """Withdraw from local focus fire when the current attack cannot finish."""
+
+    def _within_withdrawal_window(self, hp, adjacent):
+        return (hp > .20) & (hp <= np.minimum(.60, .20 * adjacent) + 1e-6)
+
+    def act(self, obs):
+        actions = super().act(obs)
+        enemy = obs[..., 3] > 0
+        target_hp = obs[:, self.atk_row, self.atk_col, 4]
+        adjacent = enemy[:, self.atk_row, self.atk_col].sum(axis=1)
+        chosen_target = np.clip(actions - 13, 0, 7)
+        chosen_hp = target_hp[np.arange(len(obs)), chosen_target]
+        hp = obs[:, 6, 6, 2]
+        at_risk = ((actions >= 13) & (adjacent >= 2) & self._within_withdrawal_window(hp, adjacent)
+                   & (chosen_hp > .20 + 1e-6))
+        if not at_risk.any():
+            return actions
+
+        local = obs[at_risk]
+        enemies = enemy[at_risk]
+        danger = self._danger(enemies)[:, self.move_row, self.move_col]
+        safe = (danger == 0) & ~self._blocked_moves(local)
+        allies = self._danger(self._healthy_allies(local))[:, self.move_row, self.move_col]
+        green = local[:, self.move_row, self.move_col, 6]
+        distance = np.sqrt(
+            np.where(enemies[:, None], self.move_dist_sq, np.inf).min(axis=(2, 3)))
+        score = .30 * np.minimum(allies, 4.) + .40 * green + .18 * np.minimum(distance, 4.)
+        preferred = np.where(safe, score, -np.inf)
+        actions[at_risk] = np.where(safe.any(axis=1), preferred.argmax(axis=1), actions[at_risk])
+        return actions
+
+
+class TacticalHeuristicV12Policy(TacticalHeuristicV11Policy):
+    """Start the withdrawal one hit earlier, while the unit can still move."""
+
+    def _within_withdrawal_window(self, hp, adjacent):
+        incoming = .20 * adjacent
+        return (hp > incoming + 1e-6) & (hp <= incoming + .20 + 1e-6)
+
+
+class TacticalHeuristicV13Policy(TacticalHeuristicV9Policy):
+    """Spread finishing blows over reachable enemies with deterministic local reservations."""
+
+    def __init__(self, seed=None, redirect=False):
+        super().__init__(seed)
+        self.redirect = redirect
+        ally_y, ally_x = np.mgrid[4:9, 4:9]
+        target_y, target_x = np.mgrid[3:10, 3:10]
+        distance = np.maximum(abs(ally_y.ravel()[:, None] - target_y.ravel()),
+                              abs(ally_x.ravel()[:, None] - target_x.ravel()))
+        self.adjacent_cells = distance == 1
+        self.focal_slot = 12
+        self.target_actions = np.full(49, -1, dtype=np.int64)
+        self.target_actions[(self.atk_row - 3)*7 + (self.atk_col - 3)] = np.arange(13, 21)
+
+    def act(self, obs):
+        actions = super().act(obs)
+        hp = obs[:, self.atk_row, self.atk_col, 4]
+        enemy = obs[:, self.atk_row, self.atk_col, 3] > 0
+        weak = enemy & (hp <= .20 + 1e-6)
+        chosen = np.clip(actions - 13, 0, 7)
+        num_options = (enemy if self.redirect else weak).sum(axis=1)
+        eligible = (actions >= 13) & weak[np.arange(len(obs)), chosen] & (num_options >= 2)
+        if not eligible.any():
+            return actions
+
+        local = obs[eligible]
+        nearby_allies = local[:, 4:9, 4:9]
+        nearby_targets = local[:, 3:10, 3:10]
+        allies = (nearby_allies[..., 1] > 0) & (nearby_allies[..., 2] > .20)
+        allies[:, 2, 2] = True
+        weak_targets = (nearby_targets[..., 3] > 0) & (nearby_targets[..., 4] <= .20 + 1e-6)
+        choices = (self.adjacent_cells & allies.reshape(-1, 25, 1)
+                   & weak_targets.reshape(-1, 1, 49))
+        counts = choices.sum(axis=2)
+        rarity = choices.sum(axis=1)
+        # Units with only one finishing target get first choice.
+        order = np.argsort(np.where(counts > 0, counts, 50), axis=1, kind="stable")
+        rows = np.arange(len(local))
+        claimed = np.zeros((len(local), 49), dtype=bool)
+        assignment = np.full(len(local), -1, dtype=np.int64)
+        for rank in range(int((counts > 0).sum(axis=1).max())):
+            attacker = order[:, rank]
+            options = choices[rows, attacker] & ~claimed
+            target = np.where(options, rarity, 50).argmin(axis=1)
+            matched = options[rows, target]
+            claimed[rows[matched], target[matched]] = True
+            focal = matched & (attacker == self.focal_slot)
+            assignment[focal] = self.target_actions[target[focal]]
+        if self.redirect:
+            alternatives = enemy[eligible] & ~weak[eligible]
+            alternative_action = 13 + np.where(alternatives, hp[eligible], np.inf).argmin(axis=1)
+            assignment = np.where((assignment < 0) & alternatives.any(axis=1), alternative_action, assignment)
+        actions[eligible] = np.where(assignment >= 13, assignment, actions[eligible])
+        return actions
+
+
+class HeuristicEnsemblePolicy(TacticalHeuristicV3Policy):
+    """Vote over legal actions from the team's heuristic versions v2–v10."""
+
+    member_names = ("v2", "v3", "v4", "v5", "v6", "v7",
+                    "v8-advance", "v8-cover", "v9-recovery", "v10-opening")
+
+    def __init__(self, seed=None, contextual=False):
+        super().__init__(seed)
+        self.contextual = contextual
+        self.search_member = self.member_names.index("v7")
+        self.recovery_member = self.member_names.index("v9-recovery")
+        self.members = (
+            TacticalHeuristicPolicy(seed), TacticalHeuristicV3Policy(seed),
+            TacticalHeuristicV4Policy(seed), TacticalHeuristicV5Policy(seed, **HEURISTIC5_OPTIONS),
+            TacticalHeuristicV6Policy(seed), TacticalHeuristicV7Policy(seed),
+            TacticalHeuristicV8Policy(seed), TacticalHeuristicV8Policy(seed, cover_retreat=True),
+            TacticalHeuristicV9Policy(seed), TacticalHeuristicV10Policy(seed),
+        )
+
+    def act(self, obs):
+        if not len(obs):
+            return np.zeros(0, dtype=np.int64)
+
+        proposals = np.stack([policy.act(obs) for policy in self.members])
+        v9 = proposals[self.recovery_member]
+        agents = np.arange(len(obs))
+        weights = np.ones(proposals.shape, dtype=np.float32)
+        if self.contextual:
+            # Retain all votes while giving the existing search and recovery rules more weight.
+            in_contact = (obs[:, self.atk_row, self.atk_col, 3] > 0).any(axis=1)
+            enemy_visible = (obs[..., 3] > 0).any(axis=(1, 2))
+            near_green = (obs[:, 3:10, 3:10, 6] > 0).any(axis=(1, 2))
+            recovery = (obs[:, 6, 6, 2] <= .75) & near_green & ~in_contact
+            weights[self.search_member] += 1 + 3 * ~enemy_visible
+            weights[self.recovery_member] += 2 + 5 * recovery
+
+        votes = np.zeros((len(obs), 21), dtype=np.float32)
+        np.add.at(votes, (agents[None], proposals), weights)
+        votes[agents, v9] += .001
+        blocked = self._blocked_moves(obs)
+        blocked[:, 6] = False
+        legal_targets = obs[:, self.atk_row, self.atk_col, 3] > 0
+        allowed = np.concatenate((~blocked, legal_targets), axis=1)
+        votes = np.where(allowed, votes, -np.inf)
+        return np.where(votes.max(axis=1) > 0, votes.argmax(axis=1), 6)
+
+
 class TorchPolicy(Policy):
     """Wraps any module obs (N,13,13,7) -> logits (N,21)."""
 
@@ -279,7 +568,7 @@ class OpponentSampler:
     pretrained/baseline policy is ever used.
     """
 
-    def __init__(self, seed, mode="random", pool_size=5, random_mix=0.2):
+    def __init__(self, seed, mode="random", pool_size=5, random_mix=0.2, budget_seconds=None):
         self.mode = mode
         self.rng = np.random.default_rng(seed + 900)
         self.random_policy = RandomPolicy(seed=seed + 901)
@@ -294,6 +583,11 @@ class OpponentSampler:
         self.pool = []
         self.pool_size = max(1, int(pool_size))
         self.random_mix = float(random_mix)
+        if mode == "heuristic13_curriculum":
+            if budget_seconds is None or budget_seconds <= 0:
+                raise ValueError("The heuristic13 curriculum requires a positive training budget.")
+            self.curriculum_start = time.monotonic()
+            self.curriculum_seconds = budget_seconds
 
     def add(self, policy):
         self.pool.append(policy)
@@ -319,6 +613,18 @@ class OpponentSampler:
             return self.heuristic4_policy
         if self.mode == "heuristic5":
             return self.heuristic5_policy
+        if self.mode == "heuristic6":
+            return TacticalHeuristicV6Policy()
+        if self.mode == "heuristic7":
+            return TacticalHeuristicV7Policy()
+        if self.mode == "heuristic13":
+            return TacticalHeuristicV13Policy(redirect=True)
+        if self.mode == "heuristic13_curriculum":
+            fraction = (time.monotonic() - self.curriculum_start) / self.curriculum_seconds
+            probability = .15 if fraction < .2 else .35 if fraction < .6 else .65
+            if self.rng.random() < probability:
+                return TacticalHeuristicV13Policy(redirect=True)
+            return self.random_policy
         if self.mode == "selfplay":
             return self.pool[-1]
         if self.mode == "league":
@@ -381,7 +687,7 @@ def shaping_phi_one(obs, kind):
 EVAL_SEED = 2026_12_16
 
 
-def run_episode(env, red_policy, blue_policy, seed, record=False):
+def run_episode(env, red_policy, blue_policy, seed, record=False, on_step=None):
     obs, _ = env.reset(seed=seed)
     R, B = team_names(env, "red"), team_names(env, "blue")
     frames = [bz.render_state(env.state(), cell=6)] if record else None
@@ -392,6 +698,8 @@ def run_episode(env, red_policy, blue_policy, seed, record=False):
         actions = {n: int(a) for n, a, m in zip(R, ar, mr) if m}
         actions.update({n: int(a) for n, a, m in zip(B, ab, mb) if m})
         obs, *_ = env.step(actions)
+        if on_step is not None:
+            on_step(env)
         if record:
             frames.append(bz.render_state(env.state(), cell=6))
     return env.get_stats(), frames

@@ -1,0 +1,183 @@
+{
+  "staff-finishing": {
+    "v13-finishing": {
+      "episodes": 50,
+      "wins": 50,
+      "draws": 0,
+      "losses": 0,
+      "kill_pct": 100.0,
+      "death_pct": 83.18518518518519,
+      "mean_steps": 81.34,
+      "mean_alive_at_25": 31.56,
+      "mean_alive_at_50": 15.04,
+      "kd": 1.2021371326803205,
+      "mean_alive_final": 13.62
+    },
+    "v9-recovery": {
+      "episodes": 50,
+      "wins": 49,
+      "draws": 0,
+      "losses": 1,
+      "kill_pct": 99.9753086419753,
+      "death_pct": 84.22222222222223,
+      "mean_steps": 86.98,
+      "mean_alive_at_25": 31.54,
+      "mean_alive_at_50": 14.26,
+      "kd": 1.1870419231896805,
+      "mean_alive_final": 12.78
+    }
+  },
+  "staff-redirect": {
+    "v13-redirect": {
+      "episodes": 50,
+      "wins": 50,
+      "draws": 0,
+      "losses": 0,
+      "kill_pct": 100.0,
+      "death_pct": 76.44444444444444,
+      "mean_steps": 63.26,
+      "mean_alive_at_25": 32.78,
+      "mean_alive_at_50": 19.28,
+      "kd": 1.308139534883721,
+      "mean_alive_final": 19.08
+    },
+    "v9-recovery": {
+      "episodes": 50,
+      "wins": 49,
+      "draws": 0,
+      "losses": 1,
+      "kill_pct": 99.9753086419753,
+      "death_pct": 84.22222222222223,
+      "mean_steps": 86.98,
+      "mean_alive_at_25": 31.54,
+      "mean_alive_at_50": 14.26,
+      "kd": 1.1870419231896805,
+      "mean_alive_final": 12.78
+    }
+  },
+  "mappo-both": {
+    "v13-finishing": {
+      "episodes": 20,
+      "wins": 2,
+      "draws": 0,
+      "losses": 18,
+      "kill_pct": 86.9753086419753,
+      "death_pct": 99.19753086419753,
+      "mean_steps": 140.55,
+      "mean_alive_at_25": 34.95,
+      "mean_alive_at_50": 10.65,
+      "kd": 0.8767890479153703,
+      "mean_alive_final": 0.65
+    },
+    "v13-redirect": {
+      "episodes": 20,
+      "wins": 5,
+      "draws": 0,
+      "losses": 15,
+      "kill_pct": 90.74074074074075,
+      "death_pct": 97.8395061728395,
+      "mean_steps": 131.6,
+      "mean_alive_at_25": 36.05,
+      "mean_alive_at_50": 11.1,
+      "kd": 0.9274447949526814,
+      "mean_alive_final": 1.75
+    },
+    "v9-recovery": {
+      "episodes": 20,
+      "wins": 2,
+      "draws": 1,
+      "losses": 17,
+      "kill_pct": 87.03703703703704,
+      "death_pct": 99.07407407407408,
+      "mean_steps": 144.65,
+      "mean_alive_at_25": 35.0,
+      "mean_alive_at_50": 10.25,
+      "kd": 0.8785046728971962,
+      "mean_alive_final": 0.75
+    }
+  },
+  "staff-hard-fresh": {
+    "v9-recovery": {
+      "episodes": 50,
+      "wins": 48,
+      "draws": 0,
+      "losses": 2,
+      "kill_pct": 99.60493827160494,
+      "death_pct": 85.18518518518519,
+      "mean_steps": 85.76,
+      "mean_alive_at_25": 31.2,
+      "mean_alive_at_50": 13.34,
+      "kd": 1.1692753623188405,
+      "mean_alive_final": 12.0
+    },
+    "v13-redirect": {
+      "episodes": 50,
+      "wins": 50,
+      "draws": 0,
+      "losses": 0,
+      "kill_pct": 100.0,
+      "death_pct": 78.91358024691358,
+      "mean_steps": 68.22,
+      "mean_alive_at_25": 32.32,
+      "mean_alive_at_50": 17.62,
+      "kd": 1.2672090112640801,
+      "mean_alive_final": 17.08
+    }
+  },
+  "mappo-hard-fresh": {
+    "v9-recovery": {
+      "episodes": 50,
+      "wins": 4,
+      "draws": 0,
+      "losses": 46,
+      "kill_pct": 84.91358024691358,
+      "death_pct": 99.30864197530865,
+      "mean_steps": 107.76,
+      "mean_alive_at_25": 34.72,
+      "mean_alive_at_50": 9.76,
+      "kd": 0.8550472401790155,
+      "mean_alive_final": 0.56
+    },
+    "v13-redirect": {
+      "episodes": 50,
+      "wins": 15,
+      "draws": 0,
+      "losses": 35,
+      "kill_pct": 90.5925925925926,
+      "death_pct": 97.4320987654321,
+      "mean_steps": 151.34,
+      "mean_alive_at_25": 35.2,
+      "mean_alive_at_50": 11.36,
+      "kd": 0.9298023314749113,
+      "mean_alive_final": 2.08
+    }
+  },
+  "staff-easy-fresh": {
+    "v9-recovery": {
+      "episodes": 20,
+      "wins": 20,
+      "draws": 0,
+      "losses": 0,
+      "kill_pct": 100.0,
+      "death_pct": 84.32098765432099,
+      "mean_steps": 87.3,
+      "mean_alive_at_25": 31.1,
+      "mean_alive_at_50": 14.2,
+      "kd": 1.1859443631039532,
+      "mean_alive_final": 12.7
+    },
+    "v13-redirect": {
+      "episodes": 20,
+      "wins": 20,
+      "draws": 0,
+      "losses": 0,
+      "kill_pct": 100.0,
+      "death_pct": 77.03703703703704,
+      "mean_steps": 66.7,
+      "mean_alive_at_25": 32.2,
+      "mean_alive_at_50": 19.2,
+      "kd": 1.2980769230769231,
+      "mean_alive_final": 18.6
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "truonghoangeee/bz-mappo-heuristic7-random-seed-0",
+  "title": "BZ MAPPO heuristic7 random seed 0",
+  "code_file": "experiment.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kimanh2002/battle-zones"
+  ],
+  "model_sources": [
+    "kimanh2002/base-policy/PyTorch/state3/1"
+  ],
+  "kernel_sources": [],
+  "competition_sources": []
+}

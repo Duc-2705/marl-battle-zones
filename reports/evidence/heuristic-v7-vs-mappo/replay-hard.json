@@ -1,0 +1,278 @@
+{
+  "mappo_sha256": {
+    "mappo_hard.pt": "a08d56c033b0fc3070104130f4b8a804299e94e23b4abe2335638b0b1ecd6c11"
+  },
+  "heuristic_and_evaluation_source_sha256": "be9fed569867df2bc08c51301e298e7872e5c6748bc694f11a7dae70809b14f1",
+  "runner_sha256": "b9b18342a2ceac8c667fccbeaf05999ef077db5a83d5b724500f2717a2a0339b",
+  "environment_sha256": "7da13ac9e15754672dfe2716ad0c48858b6fb169ab31f888602e1fc9002c5b76",
+  "engine_source_sha1_prefix": "953443e2dd31",
+  "battle_zones_version": "1.0.0",
+  "torch_version": "2.11.0+cpu",
+  "mappo_action_selection": "categorical from exported logits",
+  "seed_start": 20261316,
+  "max_cycles": 500,
+  "bot_options": {
+    "v7": {}
+  },
+  "pair_counts": {
+    "hard": 12
+  },
+  "results": {
+    "hard": {
+      "v7": {
+        "total": {
+          "episodes": 24,
+          "wins": 24,
+          "draws": 0,
+          "losses": 0,
+          "kill_pct": 100.0,
+          "death_pct": 76.64609053497942,
+          "mean_steps": 181.83333333333334
+        },
+        "matches": [
+          {
+            "seed": 20261316,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 61,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 184
+          },
+          {
+            "seed": 20261316,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 60,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 174
+          },
+          {
+            "seed": 20261317,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 64,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 184
+          },
+          {
+            "seed": 20261317,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 58,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 183
+          },
+          {
+            "seed": 20261318,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 68,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 199
+          },
+          {
+            "seed": 20261318,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 59,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 178
+          },
+          {
+            "seed": 20261319,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 62,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 185
+          },
+          {
+            "seed": 20261319,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 55,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 183
+          },
+          {
+            "seed": 20261320,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 61,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 185
+          },
+          {
+            "seed": 20261320,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 55,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 181
+          },
+          {
+            "seed": 20261321,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 61,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 183
+          },
+          {
+            "seed": 20261321,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 64,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 255
+          },
+          {
+            "seed": 20261322,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 74,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 187
+          },
+          {
+            "seed": 20261322,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 62,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 171
+          },
+          {
+            "seed": 20261323,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 71,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 189
+          },
+          {
+            "seed": 20261323,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 61,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 182
+          },
+          {
+            "seed": 20261324,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 57,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 170
+          },
+          {
+            "seed": 20261324,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 55,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 180
+          },
+          {
+            "seed": 20261325,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 60,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 180
+          },
+          {
+            "seed": 20261325,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 64,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 177
+          },
+          {
+            "seed": 20261326,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 71,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 176
+          },
+          {
+            "seed": 20261326,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 65,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 193
+          },
+          {
+            "seed": 20261327,
+            "heuristic_side": "red",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 64,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 190
+          },
+          {
+            "seed": 20261327,
+            "heuristic_side": "blue",
+            "outcome": "win",
+            "kills": 81,
+            "deaths": 58,
+            "team_size": 81,
+            "opponents": 81,
+            "steps": 95
+          }
+        ]
+      }
+    }
+  },
+  "complete": true
+}

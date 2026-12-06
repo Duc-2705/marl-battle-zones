@@ -3,8 +3,8 @@
 #
 # Centralised training / decentralised execution: the shared actor acts from local
 # observations only; the critic is conditioned on the downsampled global state during
-# training. Training opponents come from `make_opponent_sampler` (random, or 50 % staff
-# base policy / 50 % random when `TRAIN_OPPONENT_MODE = 'mixed'`).
+# training. `make_opponent_sampler` draws one opponent per episode. The default
+# schedule mixes Random with the team's heuristic v13.
 
 # %%
 MAPPO_CFG = dict(
@@ -46,7 +46,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
         ], eps=1e-5)
     else:
         optimizer = torch.optim.Adam(model.parameters(), lr=cfg['lr'], eps=1e-5)
-    sampler = make_opponent_sampler(seed); opponent = sampler()
+    sampler = make_opponent_sampler(seed, budget_seconds); opponent = sampler()
 
     obs, _ = env.reset(seed=seed)
     live = set(env.agents)

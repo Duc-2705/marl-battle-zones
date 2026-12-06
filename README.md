@@ -66,17 +66,18 @@ Both notebooks follow the **staff template** layout (`value-based-baseline` /
 
 | Notebook | Algorithm | Training opponents |
 |---|---|---|
-| `notebooks/A_value_based.ipynb` | **VDN** (shared Q, masked additive mix) | `random` or `mixed` (50 % staff base policy / 50 % random) |
-| `notebooks/A_policy_based.ipynb` | **MAPPO** (centralised critic `V(o_i, s)`, CTDE) | `random` or `mixed` |
+| `notebooks/A_value_based.ipynb` | **VDN** (shared Q, masked additive mix) | Random and the team's heuristic v13 |
+| `notebooks/A_policy_based.ipynb` | **MAPPO** (centralised critic `V(o_i, s)`, CTDE) | Random and the team's heuristic v13 |
 
 * Config cell: `SMOKE_TEST`, `EASY_MINUTES=25`, `HARD_MINUTES=30`, `TRAIN_SEEDS`,
   `TRAIN_OPPONENT_MODE`, base-policy auto-detection. Training time is accumulated and
   asserted `<= 60 min` (evaluation excluded).
-* Algorithm options: value-based `VALUE_ALGO` = `vdn` / `qmix`; policy-based
-  `CRITIC_MODE` = `global` (MAPPO) / `local` (IPPO). `INIT_FROM_BASE=True` initialises
-  the actor/trunk from the staff base policy (allowed; declare it in the report).
-* The updated assignment allows the staff base policy as an **opponent or for
-  initialisation** (declare it in the report). It is used automatically when attached.
+* The default `heuristic13_curriculum` samples v13 for 15%, 35%, and 65% of episodes
+  in the first 20%, next 40%, and last 40% of each setting's training budget.
+  Choose `heuristic13` for a v13-only run or `random` for a Random control.
+* Algorithm options include `VALUE_ALGO` set to `vdn` or `qmix` and `CRITIC_MODE` set
+  to `global` for MAPPO or `local` for IPPO. The default run starts from scratch and
+  uses the staff model for evaluation.
 * Evaluation: Easy→Easy (20), Hard→Hard (50), Easy→Hard transfer (50) × {random, base};
   missing base rows are written as `status: "pending_base_policy"`.
 * Exports: `<algo>_easy.pt`, `<algo>_hard.pt` (+ `*_state.pt`) and `results_A.json`.
@@ -87,8 +88,7 @@ Both notebooks follow the **staff template** layout (`value-based-baseline` /
 2. Add data:
    * dataset `kimanh2002/battle-zones` (environment; any layout with `setup.py` +
      `battle_zones/__init__.py`, or a package-only folder), and
-   * model `kimanh2002/base-policy` (variant `PyTorch/state3/1`) for the mixed opponent
-     and the base-policy evaluation rows.
+   * model `kimanh2002/base-policy` (variant `PyTorch/state3/1`) for the base-policy evaluation rows.
 3. Run all. Outputs land in `/kaggle/working`.
 
 ### Merge both results
@@ -133,6 +133,11 @@ python scripts/verify_policy_runs.py --source ../test_algorithm
 The [archived policy evidence](reports/evidence/policy-runs/verified_results.json)
 records the verified run settings and results. The matching training notebooks
 and raw results are in the same evidence directory.
+
+The [heuristic history](reports/heuristic_versions_vi.md) records the internal v13
+selection. The [Kaggle session archive](reports/evidence/kaggle-session/README.md)
+preserves the recorded notebooks, results, and logs from the follow-up MAPPO,
+MADDPG, and VDN experiments.
 
 Treat the existing `submission/results_A.json` as a record of its own run. Before
 merging a new submission, match the results to the chosen training notebook and

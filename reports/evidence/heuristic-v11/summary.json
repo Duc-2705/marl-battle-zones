@@ -1,0 +1,28 @@
+{
+  "staff": {
+    "episodes": 50,
+    "wins": 26,
+    "draws": 0,
+    "losses": 24,
+    "kill_pct": 94.54320987654322,
+    "death_pct": 94.0,
+    "mean_steps": 124.96,
+    "mean_alive_at_25": 30.68,
+    "mean_alive_at_50": 9.3,
+    "kd": 1.005778828473864,
+    "mean_alive_final": 4.86
+  },
+  "mappo": {
+    "episodes": 20,
+    "wins": 0,
+    "draws": 0,
+    "losses": 20,
+    "kill_pct": 77.71604938271605,
+    "death_pct": 100.0,
+    "mean_steps": 97.4,
+    "mean_alive_at_25": 35.35,
+    "mean_alive_at_50": 9.95,
+    "kd": 0.7771604938271605,
+    "mean_alive_final": 0.0
+  }
+}

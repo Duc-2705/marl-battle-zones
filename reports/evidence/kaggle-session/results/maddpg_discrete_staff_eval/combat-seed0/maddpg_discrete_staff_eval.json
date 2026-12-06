@@ -1,0 +1,50 @@
+{
+  "training_kernel": "truonghoangeee/bz-maddpg-discrete-combat-seed-0",
+  "training_version": 1,
+  "training_seed": 0,
+  "device": "cpu",
+  "eval_seed": 20261216,
+  "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+  "input_sha256": {
+    "maddpg_discrete_easy.pt": "e5c397cc439bae982ac35487aa646f371fe65c39d9b76f3a9fd3cf54f91a4107",
+    "maddpg_discrete_hard.pt": "f53f134366c9640e10912c075ea26df175b37a913872d08512f285db4f66fd5f",
+    "base_policy_hard.pt": "fcf3a1a02b07054f3dde45f1ff21887442bd78f248efb16cdea4a938a5d7c195"
+  },
+  "max_cycles": 500,
+  "results": {
+    "easy_to_easy/staff": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 0.4,
+      "draw": 0.0,
+      "loss": 0.6,
+      "kill_pct": 85.55555555555556,
+      "death_pct": 91.66666666666667,
+      "kd_ratio": 0.9333333333333333,
+      "mean_len": 356.7
+    },
+    "hard_to_hard/staff": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 99.9753086419753,
+      "death_pct": 64.14814814814815,
+      "kd_ratio": 1.558506543494996,
+      "mean_len": 48.82
+    },
+    "easy_to_hard/staff": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 0.5,
+      "draw": 0.02,
+      "loss": 0.48,
+      "kill_pct": 83.77777777777777,
+      "death_pct": 85.03703703703704,
+      "kd_ratio": 0.985191637630662,
+      "mean_len": 377.86
+    }
+  },
+  "complete": true
+}

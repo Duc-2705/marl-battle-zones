@@ -1,0 +1,12 @@
+{
+  "kernel": "truonghoangeee/bz-mappo-no-approach-seed-0",
+  "version": 1,
+  "last_checked_status": "COMPLETE",
+  "protocol": "random_only_v2",
+  "training_minutes_per_setting": 5,
+  "evaluation_episodes_per_row": 5,
+  "change": "approach_coef: 0.05 -> 0.0",
+  "output_directory": "test_algorithm/outputs/mappo_diagnostic/no-approach-seed0",
+  "controller": "manual; not part of the completed screening pipeline",
+  "outputs_downloaded": true
+}

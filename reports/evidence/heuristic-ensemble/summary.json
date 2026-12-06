@@ -1,0 +1,110 @@
+{
+  "staff": {
+    "original": {
+      "episodes": 50,
+      "wins": 50,
+      "draws": 0,
+      "losses": 0,
+      "kill_pct": 99.45679012345678,
+      "death_pct": 74.49382716049382,
+      "mean_steps": 171.7,
+      "mean_alive_at_25": 26.98,
+      "mean_alive_at_50": 20.68,
+      "kd": 1.3351010938017898,
+      "mean_alive_final": 20.66
+    },
+    "baseline_v9": {
+      "episodes": 50,
+      "wins": 49,
+      "draws": 0,
+      "losses": 1,
+      "kill_pct": 99.9753086419753,
+      "death_pct": 84.22222222222223,
+      "mean_steps": 86.98,
+      "mean_alive_at_25": 31.54,
+      "mean_alive_at_50": 14.26,
+      "kd": 1.1870419231896805,
+      "mean_alive_final": 12.78
+    },
+    "ensemble-vote": {
+      "episodes": 50,
+      "wins": 48,
+      "draws": 0,
+      "losses": 2,
+      "kill_pct": 99.23456790123457,
+      "death_pct": 83.87654320987654,
+      "mean_steps": 154.88,
+      "mean_alive_at_25": 31.54,
+      "mean_alive_at_50": 14.02,
+      "kd": 1.1831027377097438,
+      "mean_alive_final": 13.06
+    },
+    "ensemble-context": {
+      "episodes": 50,
+      "wins": 49,
+      "draws": 0,
+      "losses": 1,
+      "kill_pct": 99.80246913580247,
+      "death_pct": 83.87654320987654,
+      "mean_steps": 88.94,
+      "mean_alive_at_25": 31.54,
+      "mean_alive_at_50": 14.26,
+      "kd": 1.1898734177215189,
+      "mean_alive_final": 13.06
+    }
+  },
+  "mappo": {
+    "original": {
+      "episodes": 20,
+      "wins": 19,
+      "draws": 1,
+      "losses": 0,
+      "kill_pct": 95.37037037037037,
+      "death_pct": 80.80246913580247,
+      "mean_steps": 364.85,
+      "mean_alive_at_25": 30.4,
+      "mean_alive_at_50": 15.85,
+      "kd": 1.1802902979373568,
+      "mean_alive_final": 15.55
+    },
+    "ensemble-vote": {
+      "episodes": 20,
+      "wins": 1,
+      "draws": 0,
+      "losses": 19,
+      "kill_pct": 84.62962962962963,
+      "death_pct": 96.91358024691358,
+      "mean_steps": 323.0,
+      "mean_alive_at_25": 35.0,
+      "mean_alive_at_50": 9.05,
+      "kd": 0.8732484076433121,
+      "mean_alive_final": 2.5
+    },
+    "ensemble-context": {
+      "episodes": 20,
+      "wins": 2,
+      "draws": 0,
+      "losses": 18,
+      "kill_pct": 86.66666666666667,
+      "death_pct": 99.25925925925925,
+      "mean_steps": 101.1,
+      "mean_alive_at_25": 34.95,
+      "mean_alive_at_50": 9.65,
+      "kd": 0.8731343283582089,
+      "mean_alive_final": 0.6
+    },
+    "baseline_v9": {
+      "episodes": 20,
+      "wins": 2,
+      "draws": 1,
+      "losses": 17,
+      "kill_pct": 87.03703703703704,
+      "death_pct": 99.07407407407408,
+      "mean_steps": 144.65,
+      "mean_alive_at_25": 35.0,
+      "mean_alive_at_50": 10.25,
+      "kd": 0.8785046728971962,
+      "mean_alive_final": 0.75
+    }
+  }
+}

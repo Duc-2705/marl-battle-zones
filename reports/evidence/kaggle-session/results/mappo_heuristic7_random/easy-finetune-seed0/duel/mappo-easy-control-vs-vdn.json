@@ -1,0 +1,536 @@
+{
+  "setting": "hard",
+  "seed_start": 20262116,
+  "seed_pairs": 25,
+  "max_cycles": 500,
+  "checkpoints": {
+    "mappo": {
+      "file": "mappo.pt",
+      "sha256": "312632daa56bf07ed6881097f94ea027bda83a6dc16be86d6d99121cbc95440e"
+    },
+    "vdn": {
+      "file": "vdn_h8_s_hard.pt",
+      "sha256": "4fa17a4ebbd7d850b287efdbb3b3266accd99707be2795bfb8b7dec83688e82c"
+    }
+  },
+  "action_selection": {
+    "mappo": "categorical",
+    "vdn": "argmax"
+  },
+  "environment_sha256": "7da13ac9e15754672dfe2716ad0c48858b6fb169ab31f888602e1fc9002c5b76",
+  "battle_zones_version": "1.0.0",
+  "torch_version": "2.11.0+cpu",
+  "matches": [
+    {
+      "seed": 20262116,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 54,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 52
+    },
+    {
+      "seed": 20262116,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 58,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 51
+    },
+    {
+      "seed": 20262117,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 58,
+      "mappo_deaths": 75,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 500
+    },
+    {
+      "seed": 20262117,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 61,
+      "mappo_deaths": 77,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 500
+    },
+    {
+      "seed": 20262118,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 55,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 44
+    },
+    {
+      "seed": 20262118,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 63,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 44
+    },
+    {
+      "seed": 20262119,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 69,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 41
+    },
+    {
+      "seed": 20262119,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 72,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 63
+    },
+    {
+      "seed": 20262120,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 66,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 51
+    },
+    {
+      "seed": 20262120,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 62,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 57
+    },
+    {
+      "seed": 20262121,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 56,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 79
+    },
+    {
+      "seed": 20262121,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 56,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 66
+    },
+    {
+      "seed": 20262122,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 61,
+      "mappo_deaths": 77,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 500
+    },
+    {
+      "seed": 20262122,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 62,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 79
+    },
+    {
+      "seed": 20262123,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 47,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 66
+    },
+    {
+      "seed": 20262123,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 46,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 70
+    },
+    {
+      "seed": 20262124,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 63,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 41
+    },
+    {
+      "seed": 20262124,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 58,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 40
+    },
+    {
+      "seed": 20262125,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 58,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 36
+    },
+    {
+      "seed": 20262125,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 70,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 40
+    },
+    {
+      "seed": 20262126,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 57,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 46
+    },
+    {
+      "seed": 20262126,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 67,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 64
+    },
+    {
+      "seed": 20262127,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 50,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 66
+    },
+    {
+      "seed": 20262127,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 51,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 64
+    },
+    {
+      "seed": 20262128,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 68,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 40
+    },
+    {
+      "seed": 20262128,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 65,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 37
+    },
+    {
+      "seed": 20262129,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 44,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 99
+    },
+    {
+      "seed": 20262129,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 52,
+      "mappo_deaths": 77,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 500
+    },
+    {
+      "seed": 20262130,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 46,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 71
+    },
+    {
+      "seed": 20262130,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 47,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 116
+    },
+    {
+      "seed": 20262131,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 55,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 42
+    },
+    {
+      "seed": 20262131,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 71,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 50
+    },
+    {
+      "seed": 20262132,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 49,
+      "mappo_deaths": 75,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 500
+    },
+    {
+      "seed": 20262132,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 55,
+      "mappo_deaths": 77,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 500
+    },
+    {
+      "seed": 20262133,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 52,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 98
+    },
+    {
+      "seed": 20262133,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 48,
+      "mappo_deaths": 74,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 500
+    },
+    {
+      "seed": 20262134,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 65,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 45
+    },
+    {
+      "seed": 20262134,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 66,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 50
+    },
+    {
+      "seed": 20262135,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 56,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 40
+    },
+    {
+      "seed": 20262135,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 60,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 45
+    },
+    {
+      "seed": 20262136,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 60,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 48
+    },
+    {
+      "seed": 20262136,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 58,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 61
+    },
+    {
+      "seed": 20262137,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 60,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 39
+    },
+    {
+      "seed": 20262137,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 58,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 38
+    },
+    {
+      "seed": 20262138,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 46,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 61
+    },
+    {
+      "seed": 20262138,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 50,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 90
+    },
+    {
+      "seed": 20262139,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 53,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 73
+    },
+    {
+      "seed": 20262139,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 50,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 65
+    },
+    {
+      "seed": 20262140,
+      "mappo_side": "red",
+      "winner": "vdn",
+      "mappo_kills": 51,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 42
+    },
+    {
+      "seed": 20262140,
+      "mappo_side": "blue",
+      "winner": "vdn",
+      "mappo_kills": 52,
+      "mappo_deaths": 81,
+      "mappo_start": 81,
+      "vdn_start": 81,
+      "steps": 40
+    }
+  ],
+  "summary": {
+    "episodes": 50,
+    "mappo_wins": 0,
+    "vdn_wins": 50,
+    "draws": 0,
+    "mappo_kill_pct": 70.54320987654322,
+    "mappo_death_pct": 99.1358024691358,
+    "mappo_kd": 0.7115815691158157,
+    "vdn_kd": 1.4053202660133006,
+    "mean_steps": 119.0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "truonghoangeee/bz-mappo-combat-seed-0",
+  "title": "BZ MAPPO combat seed 0",
+  "code_file": "experiment.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kimanh2002/battle-zones"
+  ],
+  "model_sources": [],
+  "kernel_sources": [],
+  "competition_sources": []
+}

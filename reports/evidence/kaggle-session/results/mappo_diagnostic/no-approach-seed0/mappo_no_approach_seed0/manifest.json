@@ -1,0 +1,83 @@
+{
+  "algorithm": "mappo",
+  "seed": 0,
+  "mode": "diagnostic",
+  "protocol": "random_only_v2",
+  "initialization": "random_from_scratch",
+  "config": {
+    "train_minutes": 5.0,
+    "max_cycles": 500,
+    "rollout_len": 32,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "lr": 0.0003,
+    "epochs": 4,
+    "batch_steps": 4,
+    "clip": 0.2,
+    "ent_coef": 0.01,
+    "approach_coef": 0.0,
+    "tau": 0.01,
+    "replay_steps": 512,
+    "training_opponent": "random",
+    "reward_args": {
+      "step_reward": 0.0,
+      "dead_penalty": -1.0,
+      "attack_penalty": -0.02
+    }
+  },
+  "gpu": "Tesla T4",
+  "source_sha256": "4c0bf7dda71987f7bef6929f93c3f6532cdcef495c09796f6bd81919ee7eae0d",
+  "training": {
+    "easy": {
+      "train_seconds": 300.00872727800004,
+      "env_steps": 19552,
+      "updates": 611,
+      "episodes": 39,
+      "train_and_export_seconds": 300.33952814400004
+    },
+    "hard": {
+      "train_seconds": 300.02141145599995,
+      "env_steps": 20370,
+      "updates": 636,
+      "episodes": 40,
+      "train_and_export_seconds": 300.09612446100004
+    }
+  },
+  "results": {
+    "easy_to_easy/random": {
+      "setting": "easy",
+      "episodes": 5,
+      "win": 0.0,
+      "draw": 1.0,
+      "loss": 0.0,
+      "kill_pct": 0.0,
+      "death_pct": 0.0,
+      "kd_ratio": 0.0,
+      "mean_len": 500.0
+    },
+    "hard_to_hard/random": {
+      "setting": "hard",
+      "episodes": 5,
+      "win": 0.0,
+      "draw": 1.0,
+      "loss": 0.0,
+      "kill_pct": 0.0,
+      "death_pct": 0.0,
+      "kd_ratio": 0.0,
+      "mean_len": 500.0
+    },
+    "easy_to_hard/random": {
+      "setting": "hard",
+      "episodes": 5,
+      "win": 0.0,
+      "draw": 0.8,
+      "loss": 0.2,
+      "kill_pct": 0.0,
+      "death_pct": 0.7407407407407407,
+      "kd_ratio": 0.0,
+      "mean_len": 500.0
+    }
+  },
+  "complete": true,
+  "total_training_seconds": 600.4356526050001
+}

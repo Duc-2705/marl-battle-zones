@@ -1,0 +1,192 @@
+{
+  "algorithm": "mappo",
+  "seed": 0,
+  "mode": "final",
+  "protocol": "heuristic7_random_combat_v1",
+  "initialization": "random_from_scratch",
+  "config": {
+    "train_minutes": 25.0,
+    "max_cycles": 500,
+    "rollout_len": 64,
+    "batch_steps": 16,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "lr": 0.00025,
+    "epochs": 4,
+    "clip": 0.2,
+    "target_kl": 0.025,
+    "ent_coef": 0.015,
+    "approach_coef": 0.4,
+    "replay_steps": 512,
+    "combat_mappo": true,
+    "training_opponent": "heuristic7_random",
+    "heuristic_schedule": [
+      [
+        0.2,
+        0.15
+      ],
+      [
+        0.6,
+        0.35
+      ],
+      [
+        1.0,
+        0.65
+      ]
+    ],
+    "reward_args": {
+      "step_reward": -0.002,
+      "dead_penalty": -0.2,
+      "attack_penalty": 0.0,
+      "attack_opponent_reward": 0.4
+    }
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "source_sha256": "19a2569757d5c3fe60ed0af3d3aa3f69c0859d7777f1906414e8a720aabbf74a",
+  "control_source_sha256": "2d3974affa53331c6504f3aef705837215be90fa8438fc6894e7e155c3f96edb",
+  "heuristic_sha256": "7ec62e6dd68d65b98a817a7ae4fa72ddc73939f48038981adec0bc0045fc1ae2",
+  "evaluation_sha256": "9660cdc352bd3f11794750c4419ac03c6aa3fce10dd34f69a1032b195c543b6c",
+  "evaluation_seed": 20261216,
+  "training": {
+    "easy": {
+      "train_seconds": 1500.017107026,
+      "env_steps": 140864,
+      "updates": 2201,
+      "episodes": 1427,
+      "opponents": {
+        "random": {
+          "episodes": 709,
+          "wins": 709,
+          "draws": 0,
+          "losses": 0,
+          "steps": 67196
+        },
+        "heuristic7": {
+          "episodes": 718,
+          "wins": 509,
+          "draws": 0,
+          "losses": 209,
+          "steps": 73668
+        }
+      },
+      "train_and_export_seconds": 1500.464111059
+    },
+    "hard": {
+      "train_seconds": 1500.0216220829998,
+      "env_steps": 143296,
+      "updates": 2239,
+      "episodes": 1300,
+      "opponents": {
+        "random": {
+          "episodes": 640,
+          "wins": 640,
+          "draws": 0,
+          "losses": 0,
+          "steps": 72135
+        },
+        "heuristic7": {
+          "episodes": 660,
+          "wins": 500,
+          "draws": 1,
+          "losses": 159,
+          "steps": 71161
+        }
+      },
+      "train_and_export_seconds": 1500.125050194
+    }
+  },
+  "results": {
+    "easy_to_easy/random": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 0.0,
+      "kd_ratio": 1620.0,
+      "mean_len": 47.2
+    },
+    "easy_to_easy/staff": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 15.925925925925926,
+      "kd_ratio": 6.27906976744186,
+      "mean_len": 64.25
+    },
+    "easy_to_easy/heuristic7": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 75.98765432098766
+    },
+    "hard_to_hard/random": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 0.0,
+      "kd_ratio": 4050.0,
+      "mean_len": 50.32
+    },
+    "hard_to_hard/staff": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 99.9753086419753,
+      "death_pct": 65.55555555555556,
+      "kd_ratio": 1.5250470809792844,
+      "mean_len": 122.42
+    },
+    "hard_to_hard/heuristic7": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 75.1604938271605
+    },
+    "easy_to_hard/random": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 99.67901234567901,
+      "death_pct": 0.0,
+      "kd_ratio": 4037.0,
+      "mean_len": 161.3
+    },
+    "easy_to_hard/staff": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 0.98,
+      "draw": 0.0,
+      "loss": 0.02,
+      "kill_pct": 96.09876543209876,
+      "death_pct": 28.666666666666668,
+      "kd_ratio": 3.3522825150732127,
+      "mean_len": 163.5
+    }
+  },
+  "complete": true,
+  "total_training_seconds": 3000.5891612530004,
+  "checkpoint_sha256": {
+    "mappo_easy.pt": "312632daa56bf07ed6881097f94ea027bda83a6dc16be86d6d99121cbc95440e",
+    "mappo_hard.pt": "a41a1e51cf9eed9b000eff3aea7dc85cee8532f0233dbcd978faf9a427ae77b2"
+  },
+  "staff_sha256": "fcf3a1a02b07054f3dde45f1ff21887442bd78f248efb16cdea4a938a5d7c195"
+}

@@ -1,0 +1,10 @@
+{
+  "kernel": "truonghoangeee/bz-mappo-combat-seed-0",
+  "version": 1,
+  "last_checked_status": "COMPLETE",
+  "protocol": "random_only_combat_v1",
+  "training_minutes_per_setting": 25,
+  "evaluation_episodes": 120,
+  "output_directory": "test_algorithm/outputs/mappo_final/combat-seed0",
+  "outputs_downloaded": true
+}

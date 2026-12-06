@@ -1,0 +1,93 @@
+{
+  "version": "v7",
+  "wins": 180,
+  "groups": {
+    "replay": {
+      "seed_start": 20261316,
+      "easy": {
+        "file": "replay-easy.json",
+        "episodes": 16,
+        "wins": 16,
+        "draws": 0,
+        "losses": 0,
+        "kill_pct": 100.0,
+        "death_pct": 76.69753086419753,
+        "mean_steps": 163.4375,
+        "red_wins": 8,
+        "blue_wins": 8,
+        "minimum_survivor_margin": 12
+      },
+      "hard": {
+        "file": "replay-hard.json",
+        "episodes": 24,
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "kill_pct": 100.0,
+        "death_pct": 76.64609053497942,
+        "mean_steps": 181.83333333333334,
+        "red_wins": 12,
+        "blue_wins": 12,
+        "minimum_survivor_margin": 7
+      }
+    },
+    "prior": {
+      "seed_start": 20261516,
+      "easy": {
+        "file": "prior-easy.json",
+        "episodes": 20,
+        "wins": 20,
+        "draws": 0,
+        "losses": 0,
+        "kill_pct": 100.0,
+        "death_pct": 77.65432098765432,
+        "mean_steps": 178.05,
+        "red_wins": 10,
+        "blue_wins": 10,
+        "minimum_survivor_margin": 9
+      },
+      "hard": {
+        "file": "prior-hard.json",
+        "episodes": 50,
+        "wins": 50,
+        "draws": 0,
+        "losses": 0,
+        "kill_pct": 100.0,
+        "death_pct": 76.88888888888889,
+        "mean_steps": 178.96,
+        "red_wins": 25,
+        "blue_wins": 25,
+        "minimum_survivor_margin": 7
+      }
+    },
+    "validation": {
+      "seed_start": 20261616,
+      "easy": {
+        "file": "validation-easy.json",
+        "episodes": 20,
+        "wins": 20,
+        "draws": 0,
+        "losses": 0,
+        "kill_pct": 100.0,
+        "death_pct": 78.76543209876543,
+        "mean_steps": 180.0,
+        "red_wins": 10,
+        "blue_wins": 10,
+        "minimum_survivor_margin": 6
+      },
+      "hard": {
+        "file": "validation-hard.json",
+        "episodes": 50,
+        "wins": 50,
+        "draws": 0,
+        "losses": 0,
+        "kill_pct": 100.0,
+        "death_pct": 76.04938271604938,
+        "mean_steps": 181.04,
+        "red_wins": 25,
+        "blue_wins": 25,
+        "minimum_survivor_margin": 8
+      }
+    }
+  }
+}

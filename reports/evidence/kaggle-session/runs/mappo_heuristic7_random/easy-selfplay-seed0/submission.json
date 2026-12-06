@@ -1,0 +1,6 @@
+{
+  "kernel": "truonghoangeee/bz-mappo-easy-selfplay-seed-0",
+  "version": 1,
+  "accelerator": "NvidiaTeslaT4",
+  "source_hash": "16741d6d8b792b26f2dc7421f17ad090ef5286cdb0bee531a727746107ddbe41"
+}

@@ -1,0 +1,6 @@
+{
+  "kernel": "truonghoangeee/bz-mappo-easy-heuristic-only-seed-0",
+  "version": 1,
+  "accelerator": "NvidiaTeslaT4",
+  "source_hash": "72ef2b2505526146878e238e8785757b60490a23e602241d95db09569053f1e5"
+}

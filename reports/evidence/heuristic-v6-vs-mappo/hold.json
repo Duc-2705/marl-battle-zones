@@ -1,0 +1,86 @@
+[
+  {
+    "setting": "easy",
+    "seed": 20261317,
+    "side": "red",
+    "winner": "blue",
+    "margin": -2
+  },
+  {
+    "setting": "easy",
+    "seed": 20261318,
+    "side": "red",
+    "winner": "red",
+    "margin": 4
+  },
+  {
+    "setting": "easy",
+    "seed": 20261319,
+    "side": "red",
+    "winner": "red",
+    "margin": 7
+  },
+  {
+    "setting": "easy",
+    "seed": 20261320,
+    "side": "red",
+    "winner": "blue",
+    "margin": -1
+  },
+  {
+    "setting": "easy",
+    "seed": 20261322,
+    "side": "red",
+    "winner": "red",
+    "margin": 1
+  },
+  {
+    "setting": "easy",
+    "seed": 20261316,
+    "side": "red",
+    "winner": "blue",
+    "margin": -1
+  },
+  {
+    "setting": "easy",
+    "seed": 20261321,
+    "side": "red",
+    "winner": "blue",
+    "margin": -4
+  },
+  {
+    "setting": "easy",
+    "seed": 20261319,
+    "side": "blue",
+    "winner": "blue",
+    "margin": 9
+  },
+  {
+    "setting": "hard",
+    "seed": 20261326,
+    "side": "red",
+    "winner": "red",
+    "margin": 4
+  },
+  {
+    "setting": "hard",
+    "seed": 20261319,
+    "side": "red",
+    "winner": "red",
+    "margin": 11
+  },
+  {
+    "setting": "hard",
+    "seed": 20261321,
+    "side": "red",
+    "winner": "red",
+    "margin": 9
+  },
+  {
+    "setting": "hard",
+    "seed": 20261326,
+    "side": "blue",
+    "winner": "blue",
+    "margin": 13
+  }
+]

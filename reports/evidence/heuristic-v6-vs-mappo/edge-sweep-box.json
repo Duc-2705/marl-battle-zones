@@ -1,0 +1,164 @@
+[
+  {
+    "setting": "hard",
+    "seed": 20261537,
+    "side": "red",
+    "winner": "red",
+    "margin": 7,
+    "trajectory": [
+      {
+        "step": 25,
+        "alive": 30,
+        "enemies": 35,
+        "own_hp": 23.9,
+        "foe_hp": 28.94,
+        "own_near": 22,
+        "nearest": 1.0
+      },
+      {
+        "step": 50,
+        "alive": 16,
+        "enemies": 19,
+        "own_hp": 12.62,
+        "foe_hp": 17.47,
+        "own_near": 7,
+        "nearest": 2.23606797749979
+      },
+      {
+        "step": 75,
+        "alive": 11,
+        "enemies": 11,
+        "own_hp": 10.08,
+        "foe_hp": 11.0,
+        "own_near": 2,
+        "nearest": 1.0
+      },
+      {
+        "step": 100,
+        "alive": 9,
+        "enemies": 10,
+        "own_hp": 9.0,
+        "foe_hp": 9.99,
+        "own_near": 0,
+        "nearest": 27.073972741361768
+      },
+      {
+        "step": 125,
+        "alive": 9,
+        "enemies": 10,
+        "own_hp": 9.0,
+        "foe_hp": 10.0,
+        "own_near": 0,
+        "nearest": 23.021728866442675
+      },
+      {
+        "step": 150,
+        "alive": 9,
+        "enemies": 10,
+        "own_hp": 9.0,
+        "foe_hp": 10.0,
+        "own_near": 0,
+        "nearest": 8.602325267042627
+      },
+      {
+        "step": 175,
+        "alive": 9,
+        "enemies": 7,
+        "own_hp": 8.58,
+        "foe_hp": 7.0,
+        "own_near": 6,
+        "nearest": 1.0
+      },
+      {
+        "step": 196,
+        "alive": 7,
+        "enemies": 0,
+        "own_hp": 5.92,
+        "foe_hp": 0.0,
+        "own_near": 0,
+        "nearest": null
+      }
+    ]
+  },
+  {
+    "setting": "hard",
+    "seed": 20261537,
+    "side": "blue",
+    "winner": "blue",
+    "margin": 19,
+    "trajectory": [
+      {
+        "step": 25,
+        "alive": 35,
+        "enemies": 29,
+        "own_hp": 27.87,
+        "foe_hp": 26.16,
+        "own_near": 32,
+        "nearest": 1.0
+      },
+      {
+        "step": 50,
+        "alive": 28,
+        "enemies": 16,
+        "own_hp": 21.44,
+        "foe_hp": 15.84,
+        "own_near": 3,
+        "nearest": 4.123105625617661
+      },
+      {
+        "step": 75,
+        "alive": 22,
+        "enemies": 9,
+        "own_hp": 17.48,
+        "foe_hp": 8.66,
+        "own_near": 2,
+        "nearest": 1.4142135623730951
+      },
+      {
+        "step": 100,
+        "alive": 20,
+        "enemies": 9,
+        "own_hp": 18.9,
+        "foe_hp": 8.71,
+        "own_near": 0,
+        "nearest": 19.924858845171276
+      },
+      {
+        "step": 125,
+        "alive": 20,
+        "enemies": 9,
+        "own_hp": 19.78,
+        "foe_hp": 8.96,
+        "own_near": 0,
+        "nearest": 23.259406699226016
+      },
+      {
+        "step": 150,
+        "alive": 20,
+        "enemies": 9,
+        "own_hp": 20.0,
+        "foe_hp": 9.0,
+        "own_near": 1,
+        "nearest": 1.4142135623730951
+      },
+      {
+        "step": 175,
+        "alive": 19,
+        "enemies": 5,
+        "own_hp": 17.89,
+        "foe_hp": 4.02,
+        "own_near": 18,
+        "nearest": 1.0
+      },
+      {
+        "step": 189,
+        "alive": 19,
+        "enemies": 0,
+        "own_hp": 16.62,
+        "foe_hp": 0.0,
+        "own_near": 0,
+        "nearest": null
+      }
+    ]
+  }
+]

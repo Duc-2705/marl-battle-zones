@@ -1,0 +1,6 @@
+{
+  "kernel": "truonghoangeee/bz-mappo-survival-reward-seed-0",
+  "version": 1,
+  "accelerator": "NvidiaTeslaT4",
+  "source_hash": "76e9a784c61fdb1b800643ff55ce266690218a4995867db88846189aa8650a61"
+}

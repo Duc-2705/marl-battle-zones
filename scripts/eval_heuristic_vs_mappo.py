@@ -16,6 +16,18 @@ VERSIONS = {
     "v3": "TacticalHeuristicV3Policy",
     "v4": "TacticalHeuristicV4Policy",
     "v5": "TacticalHeuristicV5Policy",
+    "v6": "TacticalHeuristicV6Policy",
+    "v7": "TacticalHeuristicV7Policy",
+    "v8-advance": "TacticalHeuristicV8Policy",
+    "v8-cover": "TacticalHeuristicV8Policy",
+    "v9-recovery": "TacticalHeuristicV9Policy",
+    "v10-opening": "TacticalHeuristicV10Policy",
+    "v11-withdraw": "TacticalHeuristicV11Policy",
+    "v12-early-withdraw": "TacticalHeuristicV12Policy",
+    "v13-finishing": "TacticalHeuristicV13Policy",
+    "v13-redirect": "TacticalHeuristicV13Policy",
+    "ensemble-vote": "HeuristicEnsemblePolicy",
+    "ensemble-context": "HeuristicEnsemblePolicy",
     "v5-recover": "TacticalHeuristicV5Policy",
     "v5-focus": "TacticalHeuristicV5Policy",
     "v5-both": "TacticalHeuristicV5Policy",
@@ -27,6 +39,9 @@ VERSIONS = {
     "v5-rest": "TacticalHeuristicV5Policy",
 }
 OPTIONS = {
+    "v13-redirect": {"redirect": True},
+    "ensemble-context": {"contextual": True},
+    "v8-cover": {"cover_retreat": True},
     "v5-recover": {"heal_distance": 3},
     "v5-focus": {"coordinate_attacks": True},
     "v5-both": {"heal_distance": 3, "coordinate_attacks": True},
@@ -44,7 +59,7 @@ def file_hash(path):
 
 
 def summarize(matches):
-    return {
+    result = {
         "episodes": len(matches),
         "wins": sum(m["outcome"] == "win" for m in matches),
         "draws": sum(m["outcome"] == "draw" for m in matches),
@@ -53,6 +68,9 @@ def summarize(matches):
         "death_pct": 100 * sum(m["deaths"] for m in matches) / sum(m["team_size"] for m in matches),
         "mean_steps": sum(m["steps"] for m in matches) / len(matches),
     }
+    for step in matches[0].get("alive_at", {}):
+        result[f"mean_alive_at_{step}"] = sum(m["alive_at"][step] for m in matches) / len(matches)
+    return result
 
 
 def evaluate(args):
@@ -60,19 +78,22 @@ def evaluate(args):
     cells = runpy.run_path(str(SOURCE), init_globals={
         "np": np, "torch": torch, "bz": bz, "DEVICE": torch.device("cpu"),
     })
-    weights = {s: args.mappo_dir / f"mappo_{s}.pt" for s in args.settings}
+    weights = ({s: args.opponent for s in args.settings} if args.opponent else
+               {s: args.mappo_dir / f"mappo_{s}.pt" for s in args.settings})
     seed_start = cells["EVAL_SEED"] if args.seed is None else args.seed
     options = {v: cells["HEURISTIC5_OPTIONS"] if v == "v5" else OPTIONS.get(v, {})
                for v in args.versions}
     report = {
-        "mappo_sha256": {p.name: file_hash(p) for p in weights.values()},
+        ("opponent_sha256" if args.opponent else "mappo_sha256"):
+            {p.name: file_hash(p) for p in weights.values()},
         "heuristic_and_evaluation_source_sha256": file_hash(SOURCE),
         "runner_sha256": file_hash(Path(__file__)),
         "environment_sha256": file_hash(Path(bz.__file__).with_name("env.py")),
         "engine_source_sha1_prefix": bz.engine._source_hash(),
         "battle_zones_version": bz.__version__,
         "torch_version": str(torch.__version__),
-        "mappo_action_selection": "categorical from exported logits",
+        ("opponent_action_selection" if args.opponent else "mappo_action_selection"):
+            ("argmax from exported logits" if args.opponent_greedy else "categorical from exported logits"),
         "seed_start": seed_start,
         "max_cycles": 500,
         "bot_options": options,
@@ -80,6 +101,10 @@ def evaluate(args):
         "results": {},
         "complete": False,
     }
+    if args.opening_metrics:
+        report["alive_milestones"] = [25, 50]
+    if any(v.startswith("ensemble-") for v in args.versions):
+        report["ensemble_members"] = list(cells["HeuristicEnsemblePolicy"].member_names)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.resume and args.output.exists():
         previous = json.loads(args.output.read_text(encoding="utf-8"))
@@ -98,7 +123,7 @@ def evaluate(args):
     for setting, pair_count in (("easy", args.easy_pairs), ("hard", args.hard_pairs)):
         if setting not in args.settings:
             continue
-        mappo = cells["load_policy"](str(weights[setting]))
+        opponent = cells["load_policy"](str(weights[setting]), deterministic=args.opponent_greedy)
         previous = report["results"].get(setting, {})
         matches = {version: previous.get(version, {}).get("matches", []) for version in args.versions}
         completed_pairs = len(next(iter(matches.values()))) // 2
@@ -118,17 +143,30 @@ def evaluate(args):
                     for side in ("red", "blue"):
                         torch.manual_seed(seed)
                         bot = cells[cls](seed=seed, **options[version])
-                        red, blue = (bot, mappo) if side == "red" else (mappo, bot)
-                        stats, _ = cells["run_episode"](env, red, blue, seed)
+                        red, blue = (bot, opponent) if side == "red" else (opponent, bot)
+                        alive_at = {}
+
+                        def observe_step(episode_env):
+                            if episode_env.frames in report["alive_milestones"]:
+                                alive = episode_env.alive_counts()
+                                alive_at[str(episode_env.frames)] = alive[0 if side == "red" else 1]
+
+                        observer = observe_step if args.opening_metrics else None
+                        stats, _ = cells["run_episode"](env, red, blue, seed, on_step=observer)
                         other = "blue" if side == "red" else "red"
                         winner = stats["winner"]
                         outcome = "draw" if winner == "draw" else ("win" if winner == side else "loss")
-                        matches[version].append({
+                        match = {
                             "seed": seed, "heuristic_side": side, "outcome": outcome,
                             "kills": int(stats[f"{side}_kills"]), "deaths": int(stats[f"{side}_deaths"]),
                             "team_size": int(stats[f"n_{side}"]), "opponents": int(stats[f"n_{other}"]),
                             "steps": int(stats["frames"]),
-                        })
+                        }
+                        if args.opening_metrics:
+                            for step in report["alive_milestones"]:
+                                alive_at.setdefault(str(step), match["team_size"] - match["deaths"])
+                            match["alive_at"] = alive_at
+                        matches[version].append(match)
                 totals = {version: summarize(games) for version, games in matches.items()}
                 report["results"][setting] = {
                     version: {"total": totals[version], "matches": games}
@@ -145,7 +183,11 @@ def evaluate(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mappo-dir", type=Path, required=True)
+    model = parser.add_mutually_exclusive_group(required=True)
+    model.add_argument("--mappo-dir", type=Path)
+    model.add_argument("--opponent", type=Path, help="Use this TorchScript checkpoint for every setting.")
+    parser.add_argument("--opponent-greedy", action="store_true")
+    parser.add_argument("--opening-metrics", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--easy-pairs", type=int, default=10)
     parser.add_argument("--hard-pairs", type=int, default=25)
