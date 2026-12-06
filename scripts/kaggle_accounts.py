@@ -11,7 +11,11 @@ import tempfile
 
 ACCOUNTS_FILE = os.path.expanduser("~/.kaggle/accounts.txt")
 _ROOT = os.path.join(tempfile.gettempdir(), "kaggle_accts")
-EXCLUDED = {"ducnehehe"}  # no GPU/internet in kernels
+EXCLUDED = {"ducnehehe"} | {  # no GPU/internet in kernels
+    name.strip().lower()
+    for name in os.environ.get("KAGGLE_EXCLUDE_ACCOUNTS", "").split(",")
+    if name.strip()
+}
 
 
 def load_accounts():
@@ -121,7 +125,7 @@ def verified_accounts(accounts=None, log=print):
     """
     out = []
     for acc in accounts or load_accounts():
-        if acc[0] in EXCLUDED:
+        if acc[0].lower() in EXCLUDED:
             log(f"account {acc[0]}: excluded")
             continue
         owner = token_owner(acc)

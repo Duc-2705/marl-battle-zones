@@ -27,7 +27,11 @@ DATASET = "kimanh2002/battle-zones"
 MODEL = "kimanh2002/base-policy/pytorch/state3/1"
 MAX_ACTIVE = 2
 POLL_SECONDS = 60
-EXCLUDED_ACCOUNTS = {"ducnehehe"}  # no GPU / no internet in kernels
+EXCLUDED_ACCOUNTS = {"ducnehehe"} | {  # no GPU / no internet in kernels
+    name.strip().lower()
+    for name in os.environ.get("KAGGLE_EXCLUDE_ACCOUNTS", "").split(",")
+    if name.strip()
+}
 
 
 def log(msg):
@@ -162,7 +166,7 @@ def plan(force=False):
 def working_accounts(allow_zero_quota=False):
     out = []
     for acc in load_accounts():
-        if acc[0] in EXCLUDED_ACCOUNTS:
+        if acc[0].lower() in EXCLUDED_ACCOUNTS:
             log(f"account {acc[0]}: excluded")
             continue
         owner = token_owner(acc)

@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--one")
     args = ap.parse_args()
 
-    accounts = [a for a in load_accounts() if a[0] not in EXCLUDED]
+    accounts = [a for a in load_accounts() if a[0].lower() not in EXCLUDED]
     if args.one:
         acc = next(a for a in accounts if a[0] == args.one)
         print(json.dumps(fetch_one(acc, args.hours, args.all)))

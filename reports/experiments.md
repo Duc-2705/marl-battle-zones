@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-06T21:35  
+Generated 2026-12-06T21:49  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301, truongdinhduc06  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -113,6 +113,15 @@ Completed-run configuration comes from the downloaded results where recorded.
 
 | tag | family | algo | opp | account | kernel | ver | status | source | error |
 |---|---|---|---|---|---|---|---|---|---|
+| mappo_heur13 | policy-based | MAPPO | heuristic13 | - | `-` | - | pending | - |  |
+| mappo_heur13_combat | policy-based | MAPPO | heuristic13 | - | `-` | - | pending | - |  |
+| ippo_heur13 | policy-based | IPPO | heuristic13 | - | `-` | - | pending | - |  |
+| coma_heur13 | policy-based | COMA | heuristic13 | - | `-` | - | pending | - |  |
+| vdn_heur13 | value-based | VDN | heuristic13 | - | `-` | - | pending | - |  |
+| qmix_heur13 | value-based | QMIX | heuristic13 | - | `-` | - | pending | - |  |
+| qplex_heur13 | value-based | QPLEX | heuristic13 | - | `-` | - | pending | - |  |
+| qtran_heur13 | value-based | QTRAN | heuristic13 | - | `-` | - | pending | - |  |
+| maddpg_heur13 | policy-based | MADDPG | heuristic13 | - | `-` | - | pending | - |  |
 | vdn_heur | value-based | VDN | heuristic | Viettran12 | `viettran12/value-vdn-heur` | - | running | - |  |
 | qmix_heur | value-based | QMIX | heuristic | TrgDinKai | `trgdinkai/value-qmix-heur` | - | running | - |  |
 | qplex_combat | value-based | QPLEX | random | linhkhanhtruong | `linhkhanhtruong/value-qplex-combat` | - | running | - |  |
