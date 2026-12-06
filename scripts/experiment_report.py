@@ -67,7 +67,7 @@ def cfg_str(exp):
     if val("DOUBLE_Q") != DEFAULT_EXP["DOUBLE_Q"]:
         parts.append("dq")
     if val("VDN_LR") != DEFAULT_EXP["VDN_LR"]:
-        parts.append(f"lr={val('VDN_LR'):.0e}")
+        parts.append(f"lr={val('VDN_LR'):.1e}")
     if (val("VDN_BATCH"), val("VDN_TRAIN_EVERY")) != (
             DEFAULT_EXP["VDN_BATCH"], DEFAULT_EXP["VDN_TRAIN_EVERY"]):
         parts.append(f"bs={val('VDN_BATCH')}/{val('VDN_TRAIN_EVERY')}")
@@ -171,7 +171,7 @@ def _row_line(tag, algo, desc, exp, summary, account="-", kernel="-", version=No
     ver = f"v{version}" if version else "-"
     kref = f"`{kernel}`" if kernel and kernel != "-" else "-"
     family, alg = algo_info(algo, exp or planned_exp)
-    opp = opponent or (exp or {}).get("OPPONENT_MODE", "unrecorded")
+    opp = (exp or {}).get("OPPONENT_MODE") or opponent or "unrecorded"
     dtag = display_tag(tag, algo, exp or planned_exp)
     if summary and summary.get("best_sb") is not None:
         pol = summary["best_policy"]
@@ -196,8 +196,9 @@ def build_report(state, controls, classes, path):
     invalid = []
     for tag, entry in entries:
         if entry.get("status") == "complete" and entry.get("summary"):
-            exp = (entry.get("result") or {}).get("experiment_config")
-            group = completed if baseline_free(exp or entry.get("exp")) else invalid
+            exp = ((entry.get("result") or {}).get("experiment_config")
+                   or entry.get("exp"))
+            group = completed if baseline_free(exp) else invalid
             group.append((tag, entry, exp))
     completed.sort(key=lambda x: (x[1]["summary"]["best_sb"] is not None,
                                   x[1]["summary"]["best_sb"] or 0), reverse=True)
@@ -264,7 +265,7 @@ def build_report(state, controls, classes, path):
         dtag = display_tag(tag, e.get("algo"), exp or e.get("exp"))
         config_text = f"`{json.dumps(exp)}`" if exp else "unrecorded"
         protocol = "valid (baseline-free training)" if exp else "unverified (training config unrecorded)"
-        opponent = result.get("training_opponent_mode") or (exp or {}).get("OPPONENT_MODE", "unrecorded")
+        opponent = (exp or {}).get("OPPONENT_MODE") or result.get("training_opponent_mode") or "unrecorded"
         score_text = " · ".join(f"S_B({label}) = {s[key]:.4f}"
                                 for key, label in (("sb_hard", "hard policy"),
                                                    ("sb_easy", "easy→hard policy"))
