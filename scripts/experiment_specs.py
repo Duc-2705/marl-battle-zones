@@ -275,6 +275,24 @@ EXPERIMENTS = [
     {"algo": "vdn", "tag": "maddpg_heur13",
      "desc": "MADDPG (discrete) vs team heuristic bot v13",
      "overrides": {"VALUE_ALGO": "maddpg", "OPPONENT_MODE": "heuristic13"}},
+    # --- round 27: v13 curriculum (15/35/65% v13 + Random over training budget) --
+    {"algo": "mappo", "tag": "heur13c",
+     "desc": "MAPPO vs v13 curriculum (15/35/65% v13 + Random)",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum"}},
+    {"algo": "mappo", "tag": "heur13c_combat",
+     "desc": "MAPPO + combat preset vs v13 curriculum",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "ACTION_MASK": True,
+                   "ATK_REWARD": 0.4, "DEAD_PENALTY": -0.2, "STEP_REWARD": -0.002,
+                   "APPROACH_COEF": 0.4, "ATTACK_PENALTY": 0.0}},
+    {"algo": "mappo", "tag": "ippo_heur13c",
+     "desc": "IPPO vs v13 curriculum",
+     "overrides": {"CRITIC_MODE": "local", "OPPONENT_MODE": "heuristic13_curriculum"}},
+    {"algo": "vdn", "tag": "heur13c",
+     "desc": "VDN vs v13 curriculum",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum"}},
+    {"algo": "vdn", "tag": "qmix_heur13c",
+     "desc": "QMIX vs v13 curriculum",
+     "overrides": {"VALUE_ALGO": "qmix", "OPPONENT_MODE": "heuristic13_curriculum"}},
 ]
 
 # Reference runs from the previous batch are dropped: they trained against the staff
