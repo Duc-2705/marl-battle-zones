@@ -1,0 +1,26 @@
+[{"stream_name":"stderr","time":8.389536973,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.389654434,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.621274434,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.621308826,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.621314358,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.621318572,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.398136019,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.398187354,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.398193308,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.398197793,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.190826002,"data":"Installing battle_zones from: /tmp/battle_zones_src\n"}
+,{"stream_name":"stdout","time":65.143565425,"data":"hard 5 / 25 {'episodes': 10, 'wins': 0, 'draws': 0, 'losses': 10, 'kill_pct': 33.95061728395062, 'death_pct': 99.38271604938272, 'mean_steps': 230.9}\n"}
+,{"stream_name":"stdout","time":85.301588227,"data":"hard 10 / 25 {'episodes': 20, 'wins': 0, 'draws': 0, 'losses': 20, 'kill_pct': 34.81481481481482, 'death_pct': 98.95061728395062, 'mean_steps': 255.1}\n"}
+,{"stream_name":"stdout","time":105.238781107,"data":"hard 15 / 25 {'episodes': 30, 'wins': 0, 'draws': 0, 'losses': 30, 'kill_pct': 33.251028806584365, 'death_pct': 98.80658436213992, 'mean_steps': 261.6666666666667}\n"}
+,{"stream_name":"stdout","time":118.762022299,"data":"hard 20 / 25 {'episodes': 40, 'wins': 0, 'draws': 0, 'losses': 40, 'kill_pct': 32.839506172839506, 'death_pct': 99.01234567901234, 'mean_steps': 242.275}\n"}
+,{"stream_name":"stdout","time":141.835011087,"data":"hard 25 / 25 {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 32.864197530864196, 'death_pct': 98.93827160493827, 'mean_steps': 257.8}\n"}
+,{"stream_name":"stdout","time":141.836556406,"data":"{\"episodes\": 50, \"wins\": 0, \"draws\": 0, \"losses\": 50, \"kill_pct\": 32.864197530864196, \"death_pct\": 98.93827160493827, \"mean_steps\": 257.8}\n"}
+,{"stream_name":"stderr","time":145.624429779,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":145.624462683,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":145.806433263,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":145.806461148,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":146.687051258,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":146.774185794,"data":"[NbConvertApp] Writing 12522 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":149.871823572,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":150.528926624,"data":"[NbConvertApp] Writing 317292 bytes to __results__.html\n"}
+]
