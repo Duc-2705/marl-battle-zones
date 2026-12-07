@@ -191,6 +191,16 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
                 ent_coef = (cfg.get('coma_entropy_coef', cfg['entropy_coef'])
                             if use_coma else cfg['entropy_coef'])
                 loss = pgloss + cfg['vf_coef'] * vloss - ent_coef * entropy
+                _geo_w = float(EXP.get("GEO_IMIT_WEIGHT", 0.0) or 0.0)
+                if _geo_w:
+                    _w = geo_guidance_weight(_geo_w, start, budget_seconds)
+                    if _w:
+                        _scores, _legal = geo_teacher_actions(oall[k])
+                        _target = _scores.argmax(-1)
+                        _logp = torch.log_softmax(new_logits, dim=-1)
+                        _ce = -_logp.gather(1, _target.unsqueeze(1)).squeeze(1)
+                        _active = _legal.any(-1).float()
+                        loss = loss + _w * (_ce * _active).sum() / _active.sum().clamp_min(1.0)
                 if cfg.get('base_kl_coef', 0.0) > 0 and base_policy is not None:
                     with torch.no_grad():
                         base_logits = base_policy.m(oall[k])

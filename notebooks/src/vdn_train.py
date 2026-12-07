@@ -79,6 +79,11 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
     params = list(online.parameters()) + (list(mixer.parameters()) if mixer is not None else [])
     optim = torch.optim.Adam(params, lr=cfg['lr'])
     buffer = deque(maxlen=cfg['replay_size'])
+    geo_imit = float(EXP.get("GEO_IMIT_WEIGHT", 0.0) or 0.0)
+    geo_rank = float(EXP.get("GEO_RANK_WEIGHT", 0.0) or 0.0)
+    use_geo = bool(geo_imit or geo_rank)
+    engagement = deque(maxlen=2000) if EXP.get("ENGAGEMENT_REPLAY") else None
+    recent = deque(maxlen=4)
     sampler = make_opponent_sampler(seed, budget_seconds)
     opponent = sampler()
     obs, _ = env.reset(seed=seed)
@@ -144,13 +149,29 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
 
         # Fixed-size agent slots; half-precision observations keep the replay buffer small.
         team_r = float((r * m).sum() / N) * float(EXP.get("REWARD_SCALE", 1.0))
-        buffer.append((x.astype(np.float16), act.astype(np.uint8), m.astype(np.float32),
-                       team_r, xn.astype(np.float16), mn.astype(np.float32), float(finished),
-                       s9.astype(np.float16), s9_next.astype(np.float16)))
+        if EXP.get("SURVIVOR_TRADE_WEIGHT") or EXP.get("OUTCOME_BONUS"):
+            prev_red, prev_blue = float(m.sum()), float(mb.sum())
+            _, mbn = stack_obs(nxt, B, set(env.agents))
+            next_red, next_blue = float(mn.sum()), float(mbn.sum())
+            trade = (prev_blue - next_blue) / N - (prev_red - next_red) / N
+            outcome = (1.0 if next_red > next_blue else -1.0 if next_red < next_blue else 0.0)
+            team_r += (float(EXP.get("SURVIVOR_TRADE_WEIGHT", 0.0) or 0.0) * trade
+                       + float(EXP.get("OUTCOME_BONUS", 0.0) or 0.0) * outcome * float(finished))
+        transition = (x.astype(np.float16), act.astype(np.uint8), m.astype(np.float32),
+                      team_r, xn.astype(np.float16), mn.astype(np.float32), float(finished),
+                      s9.astype(np.float16), s9_next.astype(np.float16))
+        buffer.append(transition)
+        if engagement is not None:
+            recent.append(transition)
+            if float(m.sum() - mn.sum()) > 0:
+                engagement.extend(recent)
 
         if (env_steps % cfg['train_every'] == 0 and len(buffer) >= cfg['warmup']
                 and time.monotonic() + 1.0 < deadline):
             batch = random.sample(buffer, min(cfg['batch_size'], len(buffer)))
+            if engagement and len(engagement) >= 2 and random.random() < 0.5:
+                n_extra = min(2, len(engagement), len(batch))
+                batch = batch[:-n_extra] + random.sample(engagement, n_extra)
             ob = torch.as_tensor(np.stack([z[0] for z in batch]), device=DEVICE, dtype=torch.float32)
             ac = torch.as_tensor(np.stack([z[1] for z in batch]), device=DEVICE, dtype=torch.long)
             mask = torch.as_tensor(np.stack([z[2] for z in batch]), device=DEVICE, dtype=torch.float32)
@@ -181,7 +202,8 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                 # --- Actor: maximise Q(s, soft histogram) + entropy bonus.
                 # The soft histogram uses softmax(actor(o)) over alive agents only,
                 # normalised by 81 to match the critic's training histogram scale.
-                probs = torch.softmax(online(ob_flat).reshape(bsize, N, -1), dim=-1)
+                logits_all = online(ob_flat).reshape(bsize, N, -1)
+                probs = torch.softmax(logits_all, dim=-1)
                 soft_hist = (probs * mask.unsqueeze(-1)).sum(dim=1) / 81.0
                 entropy = -(probs * probs.clamp_min(1e-8).log()).sum(dim=-1)
                 entropy = (entropy * mask).sum(dim=-1) / mask.sum(dim=-1).clamp_min(1.0)
@@ -189,6 +211,12 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                 actor_loss = -(critic(ss, soft_hist).mean()
                                + mc['entropy_coef'] * entropy.mean())
                 actor_loss = actor_loss * mc['actor_loss_scale']
+                if use_geo:
+                    w_i = geo_guidance_weight(geo_imit, start, budget_seconds)
+                    w_r = geo_guidance_weight(geo_rank, start, budget_seconds)
+                    if w_i or w_r:
+                        sc, lg = geo_teacher_actions(ob.reshape(-1, 13, 13, 7))
+                        actor_loss = actor_loss + geo_aux_losses(logits_all, sc, lg, mask, w_i, w_r)
                 optim.zero_grad(); actor_loss.backward()
                 nn.utils.clip_grad_norm_(online.parameters(), cfg['max_grad_norm'])
                 optim.step()
@@ -238,6 +266,12 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                             + float(EXP.get("QTRAN_NOPT_WEIGHT", 0.1)) * l_nopt)
                 else:
                     loss = F.smooth_l1_loss(q_total, td_target)
+                if use_geo:
+                    w_i = geo_guidance_weight(geo_imit, start, budget_seconds)
+                    w_r = geo_guidance_weight(geo_rank, start, budget_seconds)
+                    if w_i or w_r:
+                        sc, lg = geo_teacher_actions(ob.reshape(-1, 13, 13, 7))
+                        loss = loss + geo_aux_losses(q_all, sc, lg, mask, w_i, w_r)
                 optim.zero_grad(); loss.backward()
                 nn.utils.clip_grad_norm_(params, cfg['max_grad_norm'])
                 optim.step(); updates += 1; last_loss = float(loss.item())
