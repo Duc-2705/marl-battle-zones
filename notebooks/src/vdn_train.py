@@ -83,7 +83,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
     geo_rank = float(EXP.get("GEO_RANK_WEIGHT", 0.0) or 0.0)
     use_geo = bool(geo_imit or geo_rank)
     engagement = deque(maxlen=2000) if EXP.get("ENGAGEMENT_REPLAY") else None
-    recent = deque(maxlen=4)
+    recent_steps = deque(maxlen=4)
     sampler = make_opponent_sampler(seed, budget_seconds)
     opponent = sampler()
     obs, _ = env.reset(seed=seed)
@@ -162,9 +162,9 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                       s9.astype(np.float16), s9_next.astype(np.float16))
         buffer.append(transition)
         if engagement is not None:
-            recent.append(transition)
+            recent_steps.append(transition)
             if float(m.sum() - mn.sum()) > 0:
-                engagement.extend(recent)
+                engagement.extend(recent_steps)
 
         if (env_steps % cfg['train_every'] == 0 and len(buffer) >= cfg['warmup']
                 and time.monotonic() + 1.0 < deadline):
@@ -212,8 +212,8 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                                + mc['entropy_coef'] * entropy.mean())
                 actor_loss = actor_loss * mc['actor_loss_scale']
                 if use_geo:
-                    w_i = geo_guidance_weight(geo_imit, start, budget_seconds)
-                    w_r = geo_guidance_weight(geo_rank, start, budget_seconds)
+                    w_i = geo_guidance_weight(geo_imit, start, budget_seconds, float(EXP.get("GEO_IMIT_MIN", 0.0) or 0.0))
+                    w_r = geo_guidance_weight(geo_rank, start, budget_seconds, float(EXP.get("GEO_RANK_MIN", 0.0) or 0.0))
                     if w_i or w_r:
                         sc, lg = geo_teacher_actions(ob.reshape(-1, 13, 13, 7))
                         actor_loss = actor_loss + geo_aux_losses(logits_all, sc, lg, mask, w_i, w_r)
@@ -267,8 +267,8 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                 else:
                     loss = F.smooth_l1_loss(q_total, td_target)
                 if use_geo:
-                    w_i = geo_guidance_weight(geo_imit, start, budget_seconds)
-                    w_r = geo_guidance_weight(geo_rank, start, budget_seconds)
+                    w_i = geo_guidance_weight(geo_imit, start, budget_seconds, float(EXP.get("GEO_IMIT_MIN", 0.0) or 0.0))
+                    w_r = geo_guidance_weight(geo_rank, start, budget_seconds, float(EXP.get("GEO_RANK_MIN", 0.0) or 0.0))
                     if w_i or w_r:
                         sc, lg = geo_teacher_actions(ob.reshape(-1, 13, 13, 7))
                         loss = loss + geo_aux_losses(q_all, sc, lg, mask, w_i, w_r)

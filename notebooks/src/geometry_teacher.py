@@ -125,14 +125,15 @@ class GeometryTeacher:
         return scores.argmax(-1).cpu().numpy()
 
 
-def geo_guidance_weight(base_weight, start, budget_seconds):
-    """Linear decay of an auxiliary weight over the first GEO_DECAY_FRAC of the run."""
+def geo_guidance_weight(base_weight, start, budget_seconds, floor=0.0):
+    """Linear decay of an auxiliary weight to a floor over GEO_DECAY_FRAC of the run."""
     frac = float(EXP.get("GEO_DECAY_FRAC", 1.0) or 0.0)
     if base_weight <= 0 or budget_seconds <= 0:
         return 0.0
+    floor = min(max(float(floor or 0.0), 0.0), base_weight)
     elapsed = max(0.0, time.monotonic() - start)
     progress = elapsed / (budget_seconds * max(frac, 1e-6))
-    return base_weight * max(0.0, 1.0 - progress)
+    return floor + max(0.0, base_weight - floor) * max(0.0, 1.0 - progress)
 
 
 def geo_aux_losses(q_or_logits, scores, legal, alive, imit_weight, rank_weight):

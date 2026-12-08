@@ -193,7 +193,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
                 loss = pgloss + cfg['vf_coef'] * vloss - ent_coef * entropy
                 _geo_w = float(EXP.get("GEO_IMIT_WEIGHT", 0.0) or 0.0)
                 if _geo_w:
-                    _w = geo_guidance_weight(_geo_w, start, budget_seconds)
+                    _w = geo_guidance_weight(_geo_w, start, budget_seconds, float(EXP.get("GEO_IMIT_MIN", 0.0) or 0.0))
                     if _w:
                         _scores, _legal = geo_teacher_actions(oall[k])
                         _target = _scores.argmax(-1)
