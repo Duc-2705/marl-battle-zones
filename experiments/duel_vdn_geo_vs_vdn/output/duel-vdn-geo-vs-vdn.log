@@ -1,0 +1,34 @@
+[{"stream_name":"stderr","time":8.201434933,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.201488639,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.413625428,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.413663598,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.413670152,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.413675773,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.192139855,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.192181829999999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.19218905,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.192202934,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.847697498,"data":"Installing battle_zones from: /tmp/battle_zones_src\n"}
+,{"stream_name":"stdout","time":48.101353511,"data":"CKPT files: ['vdn_geo_hard.pt', 'vdn_geo_shaping_hard.pt', 'vdn_h8_s_hard.pt']\n"}
+,{"stream_name":"stdout","time":94.768014522,"data":"vdn_geo_shaping (S_B 0.966) 5 {'episodes': 10, 'wins': 0, 'draws': 0, 'losses': 10, 'kill_pct': 22.34567901234568, 'death_pct': 40.74074074074074, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":140.122407108,"data":"vdn_geo_shaping (S_B 0.966) 10 {'episodes': 20, 'wins': 0, 'draws': 0, 'losses': 20, 'kill_pct': 25.555555555555557, 'death_pct': 43.39506172839506, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":185.93489808,"data":"vdn_geo_shaping (S_B 0.966) 15 {'episodes': 30, 'wins': 0, 'draws': 0, 'losses': 30, 'kill_pct': 25.80246913580247, 'death_pct': 43.86831275720164, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":231.142779293,"data":"vdn_geo_shaping (S_B 0.966) 20 {'episodes': 40, 'wins': 0, 'draws': 0, 'losses': 40, 'kill_pct': 27.12962962962963, 'death_pct': 45.77160493827161, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":277.155274618,"data":"vdn_geo_shaping (S_B 0.966) 25 {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 27.037037037037038, 'death_pct': 45.55555555555556, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":277.156559266,"data":"vdn_geo_shaping (S_B 0.966) done {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 27.037037037037038, 'death_pct': 45.55555555555556, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":324.143348399,"data":"vdn_geo (S_B 0.939) 5 {'episodes': 10, 'wins': 0, 'draws': 0, 'losses': 10, 'kill_pct': 24.19753086419753, 'death_pct': 39.75308641975309, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":370.672088327,"data":"vdn_geo (S_B 0.939) 10 {'episodes': 20, 'wins': 0, 'draws': 0, 'losses': 20, 'kill_pct': 25.617283950617285, 'death_pct': 38.45679012345679, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":416.884407241,"data":"vdn_geo (S_B 0.939) 15 {'episodes': 30, 'wins': 0, 'draws': 0, 'losses': 30, 'kill_pct': 25.596707818930042, 'death_pct': 38.641975308641975, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":463.457074727,"data":"vdn_geo (S_B 0.939) 20 {'episodes': 40, 'wins': 0, 'draws': 0, 'losses': 40, 'kill_pct': 25.925925925925927, 'death_pct': 38.27160493827161, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":510.344841209,"data":"vdn_geo (S_B 0.939) 25 {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 25.85185185185185, 'death_pct': 38.666666666666664, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":510.345835319,"data":"vdn_geo (S_B 0.939) done {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 25.85185185185185, 'death_pct': 38.666666666666664, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":510.346799181,"data":"{\"vdn_geo_shaping (S_B 0.966)\": {\"episodes\": 50, \"wins\": 0, \"draws\": 0, \"losses\": 50, \"kill_pct\": 27.037037037037038, \"death_pct\": 45.55555555555556, \"mean_steps\": 500.0}, \"vdn_geo (S_B 0.939)\": {\"episodes\": 50, \"wins\": 0, \"draws\": 0, \"losses\": 50, \"kill_pct\": 25.85185185185185, \"death_pct\": 38.666666666666664, \"mean_steps\": 500.0}}\n"}
+,{"stream_name":"stderr","time":514.314341664,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":514.314377476,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":514.502151256,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":514.502182531,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":515.411677008,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":515.502712296,"data":"[NbConvertApp] Writing 14395 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":518.721109536,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":519.386782002,"data":"[NbConvertApp] Writing 321022 bytes to __results__.html\n"}
+]
