@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-08T09:15  
+Generated 2026-12-08T09:37  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -133,6 +133,20 @@ Completed-run configuration comes from the downloaded results where recorded.
 | 122 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
 | 123 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
 | 124 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
+
+## Pending / running / failed
+
+| tag | family | algo | opp | account | kernel | ver | status | source | error |
+|---|---|---|---|---|---|---|---|---|---|
+| qmix_geo | value-based | QMIX | heuristic13_curriculum | Viettran12 | `viettran12/value-qmix-geo` | - | running | - |  |
+| qplex_geo | value-based | QPLEX | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qplex-geo` | - | running | - |  |
+| qtran_geo | value-based | QTRAN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qtran-geo` | - | running | - |  |
+| maddpg_geo | policy-based | MADDPG | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/policy-maddpg-geo` | - | running | - |  |
+| vdn_geo_replay | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-geo-replay` | - | running | - |  |
+| vdn_geo_shaping | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-geo-shaping` | - | running | - |  |
+| mappo_geo_combat | policy-based | MAPPO | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/policy-mappo-geo-combat` | - | running | - |  |
+| ippo_geo_combat | policy-based | IPPO | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/policy-ippo-geo-combat` | - | running | - |  |
+| mappo_geo_imit03 | policy-based | MAPPO | heuristic13_curriculum | - | `-` | - | pending | - |  |
 
 ## Details
 
