@@ -1,0 +1,19 @@
+{
+  "id": "phongnguyen0301/duel-qtran-geo-vs-vdn",
+  "title": "duel-qtran-geo-vs-vdn",
+  "code_file": "duel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "",
+  "dataset_sources": [
+    "kimanh2002/battle-zones",
+    "phongnguyen0301/policy-duel-ckpts-v3"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
