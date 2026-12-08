@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-09T06:28  
+Generated 2026-12-09T06:30  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -156,6 +156,17 @@ Completed-run configuration comes from the downloaded results where recorded.
 | 145 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
 | 146 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
 | 147 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
+
+## Pending / running / failed
+
+| tag | family | algo | opp | account | kernel | ver | status | source | error |
+|---|---|---|---|---|---|---|---|---|---|
+| vdn_geo_combo | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-combo` | - | running | - |  |
+| qtran_geo_combo | value-based | QTRAN | heuristic13 | TrgDinKai | `trgdinkai/value-qtran-geo-combo` | - | running | - |  |
+| vdn_geo_combo_shaping | value-based | VDN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-combo-shaping` | - | running | - |  |
+| vdn_geo_combo_b16 | value-based | VDN | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-vdn-geo-combo-b16` | - | running | - |  |
+| vdn_geo_imit01 | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-imit01` | - | running | - |  |
+| vdn_nstep3_te1 | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-nstep3-te1` | - | running | - |  |
 
 ## Details
 
