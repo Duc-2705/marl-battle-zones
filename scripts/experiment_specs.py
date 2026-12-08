@@ -45,6 +45,8 @@ DEFAULT_EXP = {
     "OUTCOME_BONUS": 0.0,
     "GEO_IMIT_MIN": 0.0,
     "GEO_RANK_MIN": 0.0,
+    "FEATURE_Q": False,
+    "NSTEP": 1,
 }
 
 SHAPING = {"DEAD_PENALTY": -2.0, "HP_SHAPING": 0.02, "GREEN_SHAPING": 0.01}
@@ -413,6 +415,33 @@ EXPERIMENTS = [
      "desc": "VDN + guidance + engagement replay retested with batch 32",
      "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "GEO_IMIT_WEIGHT": 0.2,
                    "GEO_RANK_WEIGHT": 0.8, "ENGAGEMENT_REPLAY": True, "VDN_BATCH": 32}},
+    # --- round 31: structural changes (per-action feature Q, n-step returns) ------
+    {"algo": "vdn", "tag": "featq",
+     "desc": "VDN with dueling FeatureQ (per-action geometric features) + guidance",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "FEATURE_Q": True,
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8}},
+    {"algo": "vdn", "tag": "qtran_featq",
+     "desc": "QTRAN with dueling FeatureQ + guidance",
+     "overrides": {"VALUE_ALGO": "qtran", "OPPONENT_MODE": "heuristic13_curriculum",
+                   "FEATURE_Q": True, "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8}},
+    {"algo": "vdn", "tag": "featq_shaping",
+     "desc": "FeatureQ + guidance + survivor/outcome rewards",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "FEATURE_Q": True,
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8,
+                   "SURVIVOR_TRADE_WEIGHT": 2.0, "OUTCOME_BONUS": 0.6}},
+    {"algo": "vdn", "tag": "featq_nstep3",
+     "desc": "FeatureQ + guidance with 3-step returns",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "FEATURE_Q": True,
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "NSTEP": 3}},
+    {"algo": "vdn", "tag": "nstep3",
+     "desc": "CNN AgentQ + guidance with 3-step returns",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum",
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "NSTEP": 3}},
+    {"algo": "vdn", "tag": "featq_floor",
+     "desc": "FeatureQ + guidance decaying to floors",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "FEATURE_Q": True,
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8,
+                   "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08}},
 ]
 
 # Reference runs from the previous batch are dropped: they trained against the staff

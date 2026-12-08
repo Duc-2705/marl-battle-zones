@@ -51,14 +51,15 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
     env = bz.parallel_env(setting, max_cycles=cfg['max_cycles'], seed=seed, **cfg['reward_args'])
     R, B = team_names(env, 'red'), team_names(env, 'blue')
     N = len(R); assert N == 81
-    online = AgentQ().to(DEVICE)
+    QCLS = FeatureQ if EXP.get("FEATURE_Q") else AgentQ
+    online = QCLS().to(DEVICE)
     if init_model is not None:
         online.load_state_dict(init_model.state_dict())
     elif init_base is not None and EXP.get("INIT_FROM_BASE"):
         stats = init_trunk_from_base(online, init_base)
         print(f"[{setting}] base-policy trunk init: matched={stats[0]} "
               f"missing={len(stats[1])} unexpected={len(stats[2])}")
-    target = AgentQ().to(DEVICE); target.load_state_dict(online.state_dict()); target.eval()
+    target = QCLS().to(DEVICE); target.load_state_dict(online.state_dict()); target.eval()
     value_algo = EXP.get("VALUE_ALGO", "vdn")
     use_maddpg = value_algo == "maddpg"
     use_mixer = value_algo in ("qmix", "qplex", "qtran")
@@ -84,6 +85,8 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
     use_geo = bool(geo_imit or geo_rank)
     engagement = deque(maxlen=2000) if EXP.get("ENGAGEMENT_REPLAY") else None
     recent_steps = deque(maxlen=4)
+    nstep = max(1, int(EXP.get("NSTEP", 1) or 1))
+    pending = deque()
     sampler = make_opponent_sampler(seed, budget_seconds)
     opponent = sampler()
     obs, _ = env.reset(seed=seed)
@@ -160,11 +163,36 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
         transition = (x.astype(np.float16), act.astype(np.uint8), m.astype(np.float32),
                       team_r, xn.astype(np.float16), mn.astype(np.float32), float(finished),
                       s9.astype(np.float16), s9_next.astype(np.float16))
-        buffer.append(transition)
-        if engagement is not None:
-            recent_steps.append(transition)
-            if float(m.sum() - mn.sum()) > 0:
-                engagement.extend(recent_steps)
+        if nstep > 1:
+            # n-step returns: merge the last `nstep` transitions before storing.
+            pending.append(transition)
+            if len(pending) >= nstep:
+                first, last = pending[0], pending[-1]
+                total = sum((cfg['gamma'] ** i) * pending[i][3] for i in range(nstep))
+                merged = (first[0], first[1], first[2], float(total),
+                          last[4], last[5], last[6], first[7], last[8])
+                buffer.append(merged)
+                if engagement is not None:
+                    recent_steps.append(merged)
+                    if float(first[2].sum() - last[5].sum()) > 0:
+                        engagement.extend(recent_steps)
+                pending.popleft()
+            if finished:
+                while pending:
+                    first, last = pending[0], pending[-1]
+                    total = sum((cfg['gamma'] ** i) * pending[i][3] for i in range(len(pending)))
+                    merged = (first[0], first[1], first[2], float(total),
+                              last[4], last[5], 1.0, first[7], last[8])
+                    buffer.append(merged)
+                    if engagement is not None:
+                        recent_steps.append(merged)
+                    pending.popleft()
+        else:
+            buffer.append(transition)
+            if engagement is not None:
+                recent_steps.append(transition)
+                if float(m.sum() - mn.sum()) > 0:
+                    engagement.extend(recent_steps)
 
         if (env_steps % cfg['train_every'] == 0 and len(buffer) >= cfg['warmup']
                 and time.monotonic() + 1.0 < deadline):
@@ -285,7 +313,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
         # for VDN/QMIX/QPLEX/QTRAN and the shared deterministic actor for MADDPG
         # (the critic/mixer is never part of the TorchPolicy snapshot).
         if EXP.get("OPPONENT_MODE") in ("selfplay", "league") and time.monotonic() >= next_snapshot:
-            snap = AgentQ()
+            snap = QCLS()
             snap.load_state_dict({k: v.detach().cpu() for k, v in online.state_dict().items()})
             sampler.add(TorchPolicy(snap, DEVICE, deterministic=True))
             next_snapshot += max(30.0, float(EXP.get("SNAPSHOT_EVERY", 5)) * 60)

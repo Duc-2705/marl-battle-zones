@@ -47,6 +47,34 @@ class AgentQ(nn.Module):
         return q
 
 
+class FeatureQ(nn.Module):
+    """Dueling Q over the geometry teacher's 28 per-action features.
+
+    Q(o,a) = V(o) + A(o,a) - mean_legal A, with illegal actions masked out.
+    This is a different inductive bias from the CNN AgentQ: every action is
+    scored from hand-computed geometry, so the network never has to learn
+    "which cell does action 13 hit" from scratch.
+    """
+
+    def __init__(self, hidden=64):
+        super().__init__()
+        self.features = ActionFeatures()
+        self.adv = nn.Sequential(nn.Linear(28, hidden), nn.ReLU(),
+                                 nn.Linear(hidden, hidden), nn.ReLU(), nn.Linear(hidden, 1))
+        self.value = nn.Sequential(nn.Linear(28, hidden), nn.ReLU(), nn.Linear(hidden, 1))
+        self.register_buffer("attack_cells", torch.tensor(ATTACK_CELLS, dtype=torch.long))
+
+    def forward(self, obs):
+        feats, legal = self.features(obs)
+        context = feats[:, GEO_STAY:GEO_STAY + 1, :].expand_as(feats)
+        x = torch.cat((feats, context), dim=-1)
+        adv = self.adv(x).squeeze(-1)
+        legal_f = legal.to(adv.dtype)
+        mean_adv = (adv * legal_f).sum(-1, keepdim=True) / legal_f.sum(-1, keepdim=True).clamp_min(1.0)
+        v = self.value(x[:, GEO_STAY, :])
+        return (v + adv - mean_adv).masked_fill(~legal, -1e4)
+
+
 class QToLogits(nn.Module):
     """Greedy Q action -> peaked logits for the official Categorical policy wrapper."""
 
