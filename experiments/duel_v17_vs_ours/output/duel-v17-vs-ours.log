@@ -1,0 +1,40 @@
+[{"stream_name":"stderr","time":7.7659116,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.765998205,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.940000829,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.940041854,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.940047486,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.940050038,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.670896804,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.670934064,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.670939831,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.670944023,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.876472138,"data":"Installing battle_zones from: /tmp/battle_zones_src\n"}
+,{"stream_name":"stdout","time":46.971110407,"data":"CKPT files: ['mappo_hard.pt', 'qtran_hard.pt', 'v17_hard.pt']\n"}
+,{"stream_name":"stdout","time":105.452708903,"data":"MAPPO mappo_geo (S_B 0.981) argmax 5 {'episodes': 10, 'wins': 8, 'draws': 0, 'losses': 2, 'kill_pct': 79.87654320987654, 'death_pct': 78.76543209876543, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":164.747405935,"data":"MAPPO mappo_geo (S_B 0.981) argmax 10 {'episodes': 20, 'wins': 11, 'draws': 1, 'losses': 8, 'kill_pct': 77.28395061728395, 'death_pct': 78.0246913580247, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":224.563760499,"data":"MAPPO mappo_geo (S_B 0.981) argmax 15 {'episodes': 30, 'wins': 17, 'draws': 1, 'losses': 12, 'kill_pct': 76.70781893004116, 'death_pct': 77.1604938271605, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":283.300356972,"data":"MAPPO mappo_geo (S_B 0.981) argmax 20 {'episodes': 40, 'wins': 20, 'draws': 4, 'losses': 16, 'kill_pct': 76.75925925925925, 'death_pct': 77.28395061728395, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":342.839233891,"data":"MAPPO mappo_geo (S_B 0.981) argmax 25 {'episodes': 50, 'wins': 22, 'draws': 5, 'losses': 23, 'kill_pct': 76.0246913580247, 'death_pct': 77.06172839506173, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":342.840320009,"data":"MAPPO mappo_geo (S_B 0.981) argmax done {'episodes': 50, 'wins': 22, 'draws': 5, 'losses': 23, 'kill_pct': 76.0246913580247, 'death_pct': 77.06172839506173, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":387.666153561,"data":"MAPPO mappo_geo (S_B 0.981) sample 5 {'episodes': 10, 'wins': 0, 'draws': 0, 'losses': 10, 'kill_pct': 70.37037037037037, 'death_pct': 96.29629629629629, 'mean_steps': 367.2}\n"}
+,{"stream_name":"stdout","time":449.051661909,"data":"MAPPO mappo_geo (S_B 0.981) sample 10 {'episodes': 20, 'wins': 0, 'draws': 0, 'losses': 20, 'kill_pct': 71.48148148148148, 'death_pct': 93.88888888888889, 'mean_steps': 433.6}\n"}
+,{"stream_name":"stdout","time":507.606065391,"data":"MAPPO mappo_geo (S_B 0.981) sample 15 {'episodes': 30, 'wins': 0, 'draws': 0, 'losses': 30, 'kill_pct': 71.76954732510288, 'death_pct': 93.78600823045268, 'mean_steps': 440.8}\n"}
+,{"stream_name":"stdout","time":558.961225449,"data":"MAPPO mappo_geo (S_B 0.981) sample 20 {'episodes': 40, 'wins': 0, 'draws': 0, 'losses': 40, 'kill_pct': 71.79012345679013, 'death_pct': 93.39506172839506, 'mean_steps': 433.275}\n"}
+,{"stream_name":"stdout","time":617.501990204,"data":"MAPPO mappo_geo (S_B 0.981) sample 25 {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 72.24691358024691, 'death_pct': 92.98765432098766, 'mean_steps': 437.92}\n"}
+,{"stream_name":"stdout","time":617.50311351,"data":"MAPPO mappo_geo (S_B 0.981) sample done {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 72.24691358024691, 'death_pct': 92.98765432098766, 'mean_steps': 437.92}\n"}
+,{"stream_name":"stdout","time":678.636200741,"data":"QTRAN qtran_floor_b16 (S_B 0.976) argmax 5 {'episodes': 10, 'wins': 0, 'draws': 0, 'losses': 10, 'kill_pct': 57.65432098765432, 'death_pct': 77.65432098765432, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":739.98264235,"data":"QTRAN qtran_floor_b16 (S_B 0.976) argmax 10 {'episodes': 20, 'wins': 0, 'draws': 0, 'losses': 20, 'kill_pct': 57.901234567901234, 'death_pct': 77.77777777777777, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":799.659691792,"data":"QTRAN qtran_floor_b16 (S_B 0.976) argmax 15 {'episodes': 30, 'wins': 0, 'draws': 0, 'losses': 30, 'kill_pct': 59.34156378600823, 'death_pct': 77.81893004115226, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":859.008146139,"data":"QTRAN qtran_floor_b16 (S_B 0.976) argmax 20 {'episodes': 40, 'wins': 0, 'draws': 0, 'losses': 40, 'kill_pct': 59.135802469135804, 'death_pct': 77.56172839506173, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":919.427005595,"data":"QTRAN qtran_floor_b16 (S_B 0.976) argmax 25 {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 58.51851851851852, 'death_pct': 77.30864197530865, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":919.427905402,"data":"QTRAN qtran_floor_b16 (S_B 0.976) argmax done {'episodes': 50, 'wins': 0, 'draws': 0, 'losses': 50, 'kill_pct': 58.51851851851852, 'death_pct': 77.30864197530865, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":919.428887695,"data":"{\"MAPPO mappo_geo (S_B 0.981)\": {\"argmax\": {\"episodes\": 50, \"wins\": 22, \"draws\": 5, \"losses\": 23, \"kill_pct\": 76.0246913580247, \"death_pct\": 77.06172839506173, \"mean_steps\": 500.0}, \"sample\": {\"episodes\": 50, \"wins\": 0, \"draws\": 0, \"losses\": 50, \"kill_pct\": 72.24691358024691, \"death_pct\": 92.98765432098766, \"mean_steps\": 437.92}}, \"QTRAN qtran_floor_b16 (S_B 0.976)\": {\"argmax\": {\"episodes\": 50, \"wins\": 0, \"draws\": 0, \"losses\": 50, \"kill_pct\": 58.51851851851852, \"death_pct\": 77.30864197530865, \"mean_steps\": 500.0}}}\n"}
+,{"stream_name":"stderr","time":923.589069493,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":923.589108625,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":923.805182804,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":923.805217103,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":924.670912343,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":924.761635951,"data":"[NbConvertApp] Writing 16182 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":927.958149205,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":928.6240997,"data":"[NbConvertApp] Writing 324072 bytes to __results__.html\n"}
+]
