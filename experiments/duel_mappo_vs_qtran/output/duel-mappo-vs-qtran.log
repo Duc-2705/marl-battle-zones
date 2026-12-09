@@ -1,0 +1,34 @@
+[{"stream_name":"stderr","time":8.59045701,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.590531859,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.908217458,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.908252801,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.908263724,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.908267895,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.784978377,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.785018411,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.785024495,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.785029335,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.301102058,"data":"Installing battle_zones from: /tmp/battle_zones_src\n"}
+,{"stream_name":"stdout","time":52.049149472,"data":"CKPT files: ['mappo_hard.pt', 'qtran_hard.pt']\n"}
+,{"stream_name":"stdout","time":89.844827913,"data":"argmax 5 {'episodes': 10, 'wins': 6, 'draws': 0, 'losses': 4, 'kill_pct': 89.01234567901234, 'death_pct': 90.24691358024691, 'mean_steps': 369.2}\n"}
+,{"stream_name":"stdout","time":105.062483881,"data":"argmax 10 {'episodes': 20, 'wins': 6, 'draws': 0, 'losses': 14, 'kill_pct': 85.12345679012346, 'death_pct': 94.93827160493827, 'mean_steps': 261.0}\n"}
+,{"stream_name":"stdout","time":141.087934575,"data":"argmax 15 {'episodes': 30, 'wins': 10, 'draws': 1, 'losses': 19, 'kill_pct': 86.09053497942386, 'death_pct': 93.7448559670782, 'mean_steps': 297.73333333333335}\n"}
+,{"stream_name":"stdout","time":177.514625571,"data":"argmax 20 {'episodes': 40, 'wins': 14, 'draws': 1, 'losses': 25, 'kill_pct': 86.29629629629629, 'death_pct': 93.67283950617283, 'mean_steps': 315.875}\n"}
+,{"stream_name":"stdout","time":201.083488153,"data":"argmax 25 {'episodes': 50, 'wins': 16, 'draws': 1, 'losses': 33, 'kill_pct': 85.70370370370371, 'death_pct': 93.92592592592592, 'mean_steps': 300.26}\n"}
+,{"stream_name":"stdout","time":201.084250833,"data":"argmax done {'episodes': 50, 'wins': 16, 'draws': 1, 'losses': 33, 'kill_pct': 85.70370370370371, 'death_pct': 93.92592592592592, 'mean_steps': 300.26}\n"}
+,{"stream_name":"stdout","time":254.23481897,"data":"sample 5 {'episodes': 10, 'wins': 1, 'draws': 0, 'losses': 9, 'kill_pct': 67.53086419753086, 'death_pct': 91.60493827160494, 'mean_steps': 500.0}\n"}
+,{"stream_name":"stdout","time":297.360313036,"data":"sample 10 {'episodes': 20, 'wins': 1, 'draws': 0, 'losses': 19, 'kill_pct': 70.06172839506173, 'death_pct': 90.24691358024691, 'mean_steps': 455.7}\n"}
+,{"stream_name":"stdout","time":340.922959781,"data":"sample 15 {'episodes': 30, 'wins': 2, 'draws': 1, 'losses': 27, 'kill_pct': 70.94650205761317, 'death_pct': 90.12345679012346, 'mean_steps': 440.3666666666667}\n"}
+,{"stream_name":"stdout","time":393.530277222,"data":"sample 20 {'episodes': 40, 'wins': 2, 'draws': 1, 'losses': 37, 'kill_pct': 71.14197530864197, 'death_pct': 90.4320987654321, 'mean_steps': 455.275}\n"}
+,{"stream_name":"stdout","time":444.614086566,"data":"sample 25 {'episodes': 50, 'wins': 2, 'draws': 1, 'losses': 47, 'kill_pct': 71.72839506172839, 'death_pct': 91.38271604938272, 'mean_steps': 464.22}\n"}
+,{"stream_name":"stdout","time":444.61544368,"data":"sample done {'episodes': 50, 'wins': 2, 'draws': 1, 'losses': 47, 'kill_pct': 71.72839506172839, 'death_pct': 91.38271604938272, 'mean_steps': 464.22}\n"}
+,{"stream_name":"stdout","time":444.616871377,"data":"{\"argmax\": {\"episodes\": 50, \"wins\": 16, \"draws\": 1, \"losses\": 33, \"kill_pct\": 85.70370370370371, \"death_pct\": 93.92592592592592, \"mean_steps\": 300.26}, \"sample\": {\"episodes\": 50, \"wins\": 2, \"draws\": 1, \"losses\": 47, \"kill_pct\": 71.72839506172839, \"death_pct\": 91.38271604938272, \"mean_steps\": 464.22}}\n"}
+,{"stream_name":"stderr","time":448.751183475,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":448.751220838,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":448.950377776,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":448.950408363,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":449.897016067,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":449.994230713,"data":"[NbConvertApp] Writing 14019 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":453.504571952,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":454.22221594,"data":"[NbConvertApp] Writing 320074 bytes to __results__.html\n"}
+]
