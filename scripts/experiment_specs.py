@@ -499,6 +499,22 @@ EXPERIMENTS = [
      "overrides": {"OPPONENT_MODE": "heuristic13", "GEO_IMIT_WEIGHT": 0.1,
                    "GEO_RANK_WEIGHT": 0.8, "GEO_IMIT_MIN": 0.01, "GEO_RANK_MIN": 0.08,
                    "SURVIVOR_TRADE_WEIGHT": 2.0, "OUTCOME_BONUS": 0.6}},
+    # --- round 34: final combinations around the balanced recipe -----------------
+    {"algo": "vdn", "tag": "geo_imit01_b16_shaping",
+     "desc": "VDN balanced recipe + batch 16 + survivor/outcome",
+     "overrides": {"OPPONENT_MODE": "heuristic13", "GEO_IMIT_WEIGHT": 0.1,
+                   "GEO_RANK_WEIGHT": 0.8, "GEO_IMIT_MIN": 0.01, "GEO_RANK_MIN": 0.08,
+                   "VDN_BATCH": 16, "SURVIVOR_TRADE_WEIGHT": 2.0, "OUTCOME_BONUS": 0.6}},
+    {"algo": "vdn", "tag": "qtran_geo_floor_b16",
+     "desc": "QTRAN floors + curriculum + batch 16",
+     "overrides": {"VALUE_ALGO": "qtran", "OPPONENT_MODE": "heuristic13_curriculum",
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8,
+                   "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08, "VDN_BATCH": 16}},
+    {"algo": "vdn", "tag": "geo_imit012_b16",
+     "desc": "VDN imitation 0.12 + floors + v13-only + batch 16",
+     "overrides": {"OPPONENT_MODE": "heuristic13", "GEO_IMIT_WEIGHT": 0.12,
+                   "GEO_RANK_WEIGHT": 0.8, "GEO_IMIT_MIN": 0.012, "GEO_RANK_MIN": 0.08,
+                   "VDN_BATCH": 16}},
 ]
 
 # Reference runs from the previous batch are dropped: they trained against the staff

@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-09T08:47  
+Generated 2026-12-09T08:48  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -168,6 +168,14 @@ Completed-run configuration comes from the downloaded results where recorded.
 | 157 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
 | 158 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
 | 159 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
+
+## Pending / running / failed
+
+| tag | family | algo | opp | account | kernel | ver | status | source | error |
+|---|---|---|---|---|---|---|---|---|---|
+| vdn_geo_imit01_b16_shaping | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-imit01-b16-shaping` | - | running | - |  |
+| qtran_geo_floor_b16 | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-geo-floor-b16` | - | running | - |  |
+| vdn_geo_imit012_b16 | value-based | VDN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-imit012-b16` | - | running | - |  |
 
 ## Details
 
