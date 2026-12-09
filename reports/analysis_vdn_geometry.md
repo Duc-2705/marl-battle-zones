@@ -1,6 +1,6 @@
 # Geometry VDN experiments
 
-These are the Geometry development runs from Subtask A. Each completed run used separate Easy and Hard policies, up to 25 and 30 minutes of training, and evaluation seed 20261216. The course baseline was used for evaluation only.
+These are the Geometry development runs from Subtask A. Each completed run used separate Easy and Hard policies and evaluation seed 20261216. The Easy and Hard training budgets were 25 and 30 minutes through v14, then 18 and 37 minutes from v15 to v17. The course baseline was used for evaluation only.
 
 ## Results against the course baseline
 
@@ -13,8 +13,21 @@ Each matchup column gives wins/episodes. The Hard score applies the Subtask B fo
 | v2 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-safe-retreat) | 6/20 | 21/50 | 26/50 | 0.4346 |
 | v3 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-outcome-training) | 18/20 | 44/50 | 46/50 | 0.8274 |
 | v4 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-engagement-replay) | 20/20 | 50/50 | 49/50 | 0.9428 |
-| v5 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-adaptive-self-play) | Pending | Pending | Pending | — |
+| v5 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-adaptive-self-play) | Cancelled | — | — | — |
 | v5.5 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-movement-feasibility) | 19/20 | 48/50 | 36/50 | 0.8935 |
+| v6 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-opponent-curriculum) | 16/20 | 28/50 | 33/50 | 0.5589 |
+| v7 rerun | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-local-trade-rerun) | 14/20 | 41/50 | 35/50 | 0.7701 |
+| v8 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-exploration-decay) | 20/20 | 50/50 | 41/50 | 0.9610 |
+| v9 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-q-guided-exploration) | 19/20 | 30/50 | 45/50 | 0.5906 |
+| v9 rerun | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-q-guided-exploration-rerun) | 19/20 | 29/50 | 42/50 | 0.5686 |
+| v10 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-spatial-q) | 20/20 | 37/50 | 29/50 | 0.7065 |
+| v11 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-tactical-dueling) | 20/20 | 50/50 | 49/50 | 0.9300 |
+| v12 rerun | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-flank-flow-rerun) | 20/20 | 50/50 | 50/50 | 0.9371 |
+| v13 rerun | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-cannae-dueling-rerun) | 19/20 | 50/50 | 47/50 | 0.9578 |
+| v14 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-vanguard-dueling) | 20/20 | 50/50 | 50/50 | 0.9412 |
+| v15 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-ranked-vanguard) | 20/20 | 50/50 | 50/50 | 0.9371 |
+| v16 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-symplay-vanguard) | 20/20 | 50/50 | 50/50 | 0.9522 |
+| v17 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-apex-vanguard) | 20/20 | 50/50 | 50/50 | 0.9528 |
 
 ## Changes by version
 
@@ -24,9 +37,21 @@ Each matchup column gives wins/episodes. The Hard score applies the Subtask B fo
 - [v4](../experiments/vdn_geometry_engagement_replay/A_value_based.ipynb). Samples up to two transitions per batch from a four-step casualty window.
 - [v5](../experiments/vdn_geometry_adaptive_self_play/A_value_based.ipynb). Weights self-play checkpoints by recent match outcomes to favor balanced opponents.
 - [v5.5](../experiments/vdn_geometry_movement_feasibility/A_value_based.ipynb). Adds auxiliary supervision for whether the selected move reached its intended tile.
+- [v6](../experiments/vdn_geometry_opponent_curriculum/A_value_based.ipynb). Adds a scheduled practice opponent alongside the existing training opponents.
+- [v7](../experiments/vdn_geometry_local_trade/A_value_based.ipynb). Adds an auxiliary target for local trades over four steps within a three-cell radius.
+- [v8](../experiments/vdn_geometry_exploration_decay/A_value_based.ipynb). Reduces exploratory actions against competitive training opponents from 10% to 2%.
+- [v9](../experiments/vdn_geometry_q_guided_exploration/A_value_based.ipynb). Adds exploration among the three highest-ranked legal actions by the Q-network. The repeat run has its own results.
+- [v10](../experiments/vdn_geometry_spatial_q/A_value_based.ipynb). Adds local spatial patches around action locations to the Q-network.
+- [v11](../experiments/vdn_geometry_tactical_dueling/A_value_based.ipynb). Uses a dueling network, three-step returns and a league with self-play checkpoints and scripted opponents.
+- [v12](../experiments/vdn_geometry_flank_flow/A_value_based.ipynb). Adds local crowding and movement-distance features, a cautious opponent and larger penalties for own-team losses.
+- [v13](../experiments/vdn_geometry_cannae_dueling/A_value_based.ipynb). Adds lateral spacing and overkill features, with auxiliary rewards for wounded agents using regeneration zones.
+- [v14](../experiments/vdn_geometry_vanguard_dueling/A_value_based.ipynb). Adds features for enemy and obstacle positions and keeps different ranking-loss floors depending on enemy visibility.
+- [v15](../experiments/vdn_geometry_ranked_vanguard/A_value_based.ipynb). Adds an attack-priority feature to estimate redundant hits and shifts seven training minutes from Easy to Hard.
+- [v16](../experiments/vdn_geometry_symplay_vanguard/A_value_based.ipynb). Alternates the learner side during training and evaluates both sides during internal validation.
+- [v17](../experiments/vdn_geometry_apex_vanguard/A_value_based.ipynb). Uses the aggressive scripted ranking targets, adjusts movement penalties and checks internal validation more frequently.
 
 ## Findings
 
-V4 had the highest measured Hard score in these runs. It won 50/50 Hard games while losing 55.65% of its army. V5.5 ended Hard games faster (113 versus 237 mean turns), won 48/50 and lost 73.68% of its army. V5 results were unavailable when this archive was prepared, so the independent effect of adaptive self-play remains unmeasured here.
+V8 had the highest measured Hard score against this baseline (0.9610), winning 50/50 while losing 38.69% of its army. V13 was close on Hard (0.9578) and won 47/50 on transfer from Easy. The archived runs for v12 and v14–v17 won every matchup against the course baseline. V5 was cancelled without output. Several later versions changed multiple training settings, so the results do not isolate the effect of any one change.
 
 The sources and metrics above are experiment archives. AI assistance was used for design discussion, implementation, debugging and analysis.

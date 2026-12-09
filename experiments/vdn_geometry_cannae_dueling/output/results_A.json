@@ -1,0 +1,161 @@
+{
+  "algorithm": "vdn_geometry_cannae_dueling",
+  "family": "value-based",
+  "training_seconds": 3296.5476506019995,
+  "train_seeds": {
+    "easy": 123,
+    "hard": 456
+  },
+  "eval_seed": 20261216,
+  "n_step": 3,
+  "gamma": 0.99,
+  "ranking_weight": 0.5,
+  "imitation_weight": 0.15,
+  "guidance_decay_steps": 35000,
+  "aux_loss_weight": 0.2,
+  "outcome_bonus": 0.6,
+  "survivor_trade_weight": 2.0,
+  "hp_swing_weight": 0.8,
+  "death_asymmetry": 1.45,
+  "hp_asymmetry": 1.3,
+  "env_reward_weight": 0.25,
+  "self_play_start_steps": 16000,
+  "snapshot_interval": 10000,
+  "max_snapshots": 8,
+  "replay_capacity": 12288,
+  "replay_batch_size": 16,
+  "replay_priority_count": 4,
+  "replay_casualty_window": 4,
+  "exploration_start_steps": 16000,
+  "exploration_full_steps": 50000,
+  "initial_exploration_prob": 0.1,
+  "final_competitive_exploration_prob": 0.015,
+  "lr_start": 0.0003,
+  "lr_end": 5e-05,
+  "weight_decay": 0.0001,
+  "polyak_tau": 0.005,
+  "val_start_frac": 0.45,
+  "val_interval_seconds": 240.0,
+  "val_episodes": 12,
+  "training_opponent_mode": "cannae_league_pfsp",
+  "settings": [
+    "easy",
+    "hard"
+  ],
+  "rows": [
+    {
+      "experiment": "easy_to_easy",
+      "setting": "easy",
+      "opponent": "random",
+      "episodes": 20,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 100.0,
+        "death_pct": 0.06172839506172839,
+        "kd_ratio": 1620.0,
+        "mean_len": 48.65
+      }
+    },
+    {
+      "experiment": "easy_to_easy",
+      "setting": "easy",
+      "opponent": "base_policy",
+      "episodes": 20,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 0.95,
+        "draw": 0.0,
+        "loss": 0.05,
+        "kill_pct": 99.19753086419753,
+        "death_pct": 80.30864197530865,
+        "kd_ratio": 1.2352036894696388,
+        "mean_len": 138.8
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "setting": "hard",
+      "opponent": "random",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 99.92592592592592,
+        "death_pct": 0.024691358024691357,
+        "kd_ratio": 4047.0,
+        "mean_len": 92.42
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "setting": "hard",
+      "opponent": "base_policy",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 99.03703703703704,
+        "death_pct": 41.25925925925926,
+        "kd_ratio": 2.400359066427289,
+        "mean_len": 249.32
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "setting": "hard",
+      "opponent": "random",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 99.9753086419753,
+        "death_pct": 0.024691358024691357,
+        "kd_ratio": 4049.0,
+        "mean_len": 69.24
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "setting": "hard",
+      "opponent": "base_policy",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.94,
+        "draw": 0.0,
+        "loss": 0.06,
+        "kill_pct": 99.1358024691358,
+        "death_pct": 76.27160493827161,
+        "kd_ratio": 1.2997733894464227,
+        "mean_len": 101.34
+      }
+    }
+  ]
+}
