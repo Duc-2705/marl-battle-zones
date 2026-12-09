@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-09T09:53  
+Generated 2026-12-09T10:50  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -171,6 +171,17 @@ Completed-run configuration comes from the downloaded results where recorded.
 | 160 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
 | 161 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
 | 162 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
+
+## Pending / running / failed
+
+| tag | family | algo | opp | account | kernel | ver | status | source | error |
+|---|---|---|---|---|---|---|---|---|---|
+| qtran_floor_b16_eps02 | value-based | QTRAN | heuristic13_curriculum | Viettran12 | `viettran12/value-qtran-floor-b16-eps02` | - | running | - |  |
+| qtran_floor_b16_league | value-based | QTRAN | league | TrgDinKai | `trgdinkai/value-qtran-floor-b16-league` | - | running | - |  |
+| vdn_dueling_b16 | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-dueling-b16` | - | running | - |  |
+| qtran_dueling_b16 | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-dueling-b16` | - | running | - |  |
+| vdn_rankcond_b16 | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-rankcond-b16` | - | running | - |  |
+| qtran_rankcond_b16 | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-rankcond-b16` | - | running | - |  |
 
 ## Details
 

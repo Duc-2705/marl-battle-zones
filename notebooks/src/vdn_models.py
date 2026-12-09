@@ -47,6 +47,30 @@ class AgentQ(nn.Module):
         return q
 
 
+class DuelingAgentQ(nn.Module):
+    """CNN trunk with a dueling head: Q = V(o) + A(o,a) - mean A (Chen et al.)."""
+
+    def __init__(self, hidden=256):
+        super().__init__()
+        self.trunk = nn.Sequential(
+            nn.Conv2d(7, 32, 3), nn.ReLU(),
+            nn.Conv2d(32, 32, 3), nn.ReLU(),
+            nn.Flatten(), nn.Linear(32 * 9 * 9, hidden), nn.ReLU())
+        self.value = nn.Linear(hidden, 1)
+        self.adv = nn.Linear(hidden, bz.N_ACTIONS)
+        self.register_buffer("attack_cells", torch.tensor(ATTACK_CELLS, dtype=torch.long))
+
+    def forward(self, obs):
+        h = self.trunk(obs.permute(0, 3, 1, 2).contiguous())
+        a = self.adv(h)
+        q = self.value(h) + a - a.mean(dim=-1, keepdim=True)
+        if MASK_ACTIONS:
+            cells = obs.reshape(-1, 169, 7).index_select(1, self.attack_cells)
+            targets = cells[..., 3] > 0
+            q = torch.cat([q[:, :13], q[:, 13:].masked_fill(~targets, -1e9)], dim=1)
+        return q
+
+
 class FeatureQ(nn.Module):
     """Dueling Q over the geometry teacher's 28 per-action features.
 

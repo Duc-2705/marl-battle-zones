@@ -136,6 +136,19 @@ def geo_guidance_weight(base_weight, start, budget_seconds, floor=0.0):
     return floor + max(0.0, base_weight - floor) * max(0.0, 1.0 - progress)
 
 
+def geo_rank_weight_tensor(base_weight, start, budget_seconds, obs_batch):
+    """Ranking weight per agent; floors can depend on whether an enemy is visible."""
+    fv = float(EXP.get("GEO_RANK_MIN_VISIBLE", 0.0) or 0.0)
+    fh = float(EXP.get("GEO_RANK_MIN_HIDDEN", 0.0) or 0.0)
+    if not (fv or fh):
+        return geo_guidance_weight(base_weight, start, budget_seconds,
+                                   float(EXP.get("GEO_RANK_MIN", 0.0) or 0.0))
+    vis = (obs_batch[..., 3] > 0).any(dim=(2, 3)).to(torch.float32).reshape(-1)
+    wv = geo_guidance_weight(base_weight, start, budget_seconds, fv)
+    wh = geo_guidance_weight(base_weight, start, budget_seconds, fh)
+    return vis * wv + (1.0 - vis) * wh
+
+
 def geo_aux_losses(q_or_logits, scores, legal, alive, imit_weight, rank_weight):
     """Imitation + ranking losses over a flat (B*N, 21) Q/logit tensor."""
     flat = q_or_logits.reshape(-1, bz.N_ACTIONS)
@@ -145,10 +158,11 @@ def geo_aux_losses(q_or_logits, scores, legal, alive, imit_weight, rank_weight):
     if imit_weight:
         ce = F.cross_entropy(flat, target, reduction="none")
         loss = loss + imit_weight * (ce * alive).sum() / alive.sum().clamp_min(1.0)
-    if rank_weight:
+    if rank_weight is not None and (torch.is_tensor(rank_weight) or rank_weight):
         rel_q = flat - flat.amax(dim=-1, keepdim=True)
         rel_s = scores - scores.amax(dim=-1, keepdim=True)
         active = legal & (alive.unsqueeze(-1) > 0)
         err = F.smooth_l1_loss(rel_q, rel_s, reduction="none")
-        loss = loss + rank_weight * (err * active).sum() / active.sum().clamp_min(1.0)
+        w = rank_weight.reshape(-1, 1) if torch.is_tensor(rank_weight) else rank_weight
+        loss = loss + (err * active * w).sum() / active.sum().clamp_min(1.0)
     return loss

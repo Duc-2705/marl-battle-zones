@@ -51,7 +51,12 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
     env = bz.parallel_env(setting, max_cycles=cfg['max_cycles'], seed=seed, **cfg['reward_args'])
     R, B = team_names(env, 'red'), team_names(env, 'blue')
     N = len(R); assert N == 81
-    QCLS = FeatureQ if EXP.get("FEATURE_Q") else AgentQ
+    if EXP.get("FEATURE_Q"):
+        QCLS = FeatureQ
+    elif EXP.get("DUELING_Q"):
+        QCLS = DuelingAgentQ
+    else:
+        QCLS = AgentQ
     online = QCLS().to(DEVICE)
     if init_model is not None:
         online.load_state_dict(init_model.state_dict())
@@ -241,7 +246,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                 actor_loss = actor_loss * mc['actor_loss_scale']
                 if use_geo:
                     w_i = geo_guidance_weight(geo_imit, start, budget_seconds, float(EXP.get("GEO_IMIT_MIN", 0.0) or 0.0))
-                    w_r = geo_guidance_weight(geo_rank, start, budget_seconds, float(EXP.get("GEO_RANK_MIN", 0.0) or 0.0))
+                    w_r = geo_rank_weight_tensor(geo_rank, start, budget_seconds, ob)
                     if w_i or w_r:
                         sc, lg = geo_teacher_actions(ob.reshape(-1, 13, 13, 7))
                         actor_loss = actor_loss + geo_aux_losses(logits_all, sc, lg, mask, w_i, w_r)
@@ -296,7 +301,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                     loss = F.smooth_l1_loss(q_total, td_target)
                 if use_geo:
                     w_i = geo_guidance_weight(geo_imit, start, budget_seconds, float(EXP.get("GEO_IMIT_MIN", 0.0) or 0.0))
-                    w_r = geo_guidance_weight(geo_rank, start, budget_seconds, float(EXP.get("GEO_RANK_MIN", 0.0) or 0.0))
+                    w_r = geo_rank_weight_tensor(geo_rank, start, budget_seconds, ob)
                     if w_i or w_r:
                         sc, lg = geo_teacher_actions(ob.reshape(-1, 13, 13, 7))
                         loss = loss + geo_aux_losses(q_all, sc, lg, mask, w_i, w_r)
