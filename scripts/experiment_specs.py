@@ -624,3 +624,7 @@ EXPERIMENTS = [
                    "SURVIVOR_TRADE_WEIGHT": 2.0, "OUTCOME_BONUS": 0.6,
                    "HP_SWING_WEIGHT": 0.8}},
 ]
+
+# Reference runs from the previous batch are dropped: they trained against the staff
+# baseline (mixed opponent), which the course rule makes evaluation-only.
+CONTROLS = []
