@@ -1,6 +1,6 @@
 # Geometry VDN experiments
 
-These are the Geometry development runs from Subtask A. Each completed run used separate Easy and Hard policies and evaluation seed 20261216. The Easy and Hard training budgets were 25 and 30 minutes through v14, then 18 and 37 minutes from v15 to v17. The course baseline was used for evaluation only.
+These are the Geometry development runs from Subtask A. Each completed run used separate Easy and Hard policies and evaluation seed 20261216. The Easy and Hard training budgets were 25 and 30 minutes through v14, 18 and 37 minutes from v15 to v18, and 18.5 and 36.5 minutes for v19. Versions v1–v17 use VDN, while v18–v19 upgrade the training mixer to monotonic CTDE QMIX. The course baseline was used for evaluation only.
 
 ## Results against the course baseline
 
@@ -28,6 +28,8 @@ Each matchup column gives wins/episodes. The Hard score applies the Subtask B fo
 | v15 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-ranked-vanguard) | 20/20 | 50/50 | 50/50 | 0.9371 |
 | v16 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-symplay-vanguard) | 20/20 | 50/50 | 50/50 | 0.9522 |
 | v17 | [Notebook](https://www.kaggle.com/code/quocbaotrann/vdn-geometry-apex-vanguard) | 20/20 | 50/50 | 50/50 | 0.9528 |
+| v18 | [Notebook](https://www.kaggle.com/code/quocbaotrann/qmix-geometry-spatial-vanguard) | 20/20 | 50/50 | 50/50 | 0.9500 |
+| v19 rerun 2 | [Notebook](https://www.kaggle.com/code/quocbaotrann/qmix-geometry-apex-spatial-vanguard-rerun-2) | 20/20 | 50/50 | 50/50 | 0.9506 |
 
 ## Changes by version
 
@@ -49,9 +51,11 @@ Each matchup column gives wins/episodes. The Hard score applies the Subtask B fo
 - [v15](../experiments/vdn_geometry_ranked_vanguard/A_value_based.ipynb). Adds an attack-priority feature to estimate redundant hits and shifts seven training minutes from Easy to Hard.
 - [v16](../experiments/vdn_geometry_symplay_vanguard/A_value_based.ipynb). Alternates the learner side during training and evaluates both sides during internal validation.
 - [v17](../experiments/vdn_geometry_apex_vanguard/A_value_based.ipynb). Uses the aggressive scripted ranking targets, adjusts movement penalties and checks internal validation more frequently.
+- [v18](../experiments/qmix_geometry_spatial_vanguard/A_value_based.ipynb). Upgrades the linear VDN sum to a monotonic CTDE QMIX mixer conditioned on global state, adds a shared four-quadrant spatial CNN to AgentQ, introduces a kiter training opponent and increases replay batch size to 24.
+- [v19](../experiments/qmix_geometry_apex_spatial_vanguard/A_value_based.ipynb). Replaces moving-snapshot validation with a stationary 12-episode bot suite plus a 4-episode head-to-head champion gate, scales Easy curriculum steps by 0.55x, tunes death/HP asymmetry to 1.22/1.15 and trains 60/40 Red/Blue.
 
 ## Findings
 
-V8 had the highest measured Hard score against this baseline (0.9610), winning 50/50 while losing 38.69% of its army. V13 was close on Hard (0.9578) and won 47/50 on transfer from Easy. The archived runs for v12 and v14–v17 won every matchup against the course baseline. V5 was cancelled without output. Several later versions changed multiple training settings, so the results do not isolate the effect of any one change.
+V8 had the highest measured Hard score against this baseline (0.9610), winning 50/50 while losing 38.69% of its army. V13 was close on Hard (0.9578) and won 47/50 on transfer from Easy. The archived runs for v12 and v14–v19 won every matchup against the course baseline. V5 was cancelled without output. Several later versions changed multiple training settings, so the results do not isolate the effect of any one change. V19 achieved a 100.0% kill rate across all six Subtask A evaluations with mean episode lengths under 40 steps (38.85 Easy-to-Easy, 38.30 Hard-to-Hard, 39.86 Easy-to-Hard). In internal paired Hard head-to-head evaluations among our own archived policies, v18 beat v17 32-2-14 (score 0.6548 over 48 games), and v19 beat v18 27-0-21 (0.5526 over 48 games), beat v17 35-0-13 (0.6904 over 48 games), and beat v15 14-3-7 (0.6178 over 24 games).
 
 The sources and metrics above are experiment archives. AI assistance was used for design discussion, implementation, debugging and analysis.
