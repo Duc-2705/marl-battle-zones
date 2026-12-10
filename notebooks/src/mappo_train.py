@@ -49,6 +49,8 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
     sampler = make_opponent_sampler(seed, budget_seconds); opponent = sampler()
 
     obs, _ = env.reset(seed=seed)
+    if float(EXP.get("SYMPLAY", 0.0) or 0.0) and random.random() < float(EXP.get("SYMPLAY", 0.0)):
+        R, B = B, R
     live = set(env.agents)
     x, m = stack_obs(obs, R, live)
     g = downsample_state(env.state())
@@ -150,7 +152,12 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
             if finished:
                 st = env.get_stats(); st['return'] = float(ep_return.mean()); episodes.append(st)
                 ep_return[:] = 0
-                nxt, _ = env.reset(); opponent = sampler()
+                _learner_side = 'red' if R[0].startswith('red') else 'blue'
+                sampler.record(getattr(sampler, "last_kind", None), st['winner'] == _learner_side)
+                nxt, _ = env.reset()
+                if float(EXP.get("SYMPLAY", 0.0) or 0.0) and random.random() < float(EXP.get("SYMPLAY", 0.0)):
+                    R, B = B, R
+                opponent = sampler()
             obs = nxt; live = set(env.agents); x, m = stack_obs(obs, R, live)
             g = downsample_state(env.state())
             if use_coma:
@@ -217,7 +224,11 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
                 loss = pgloss + cfg['vf_coef'] * vloss - ent_coef * entropy
                 _geo_w = float(EXP.get("GEO_IMIT_WEIGHT", 0.0) or 0.0)
                 if _geo_w:
-                    _w = geo_guidance_weight(_geo_w, start, budget_seconds, float(EXP.get("GEO_IMIT_MIN", 0.0) or 0.0))
+                    _progress = (time.monotonic() - start) / max(1.0, budget_seconds)
+                    _warm = float(EXP.get("GEO_WARM_FRAC", 0.0) or 0.0)
+                    _w = (1.0 if _progress < _warm else
+                          geo_guidance_weight(_geo_w, start, budget_seconds,
+                                              float(EXP.get("GEO_IMIT_MIN", 0.0) or 0.0)))
                     if _w:
                         _scores, _legal = geo_teacher_actions(oall[k])
                         _target = _scores.argmax(-1)

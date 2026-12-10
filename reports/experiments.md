@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-10T14:25  
+Generated 2026-12-10T14:38  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -188,6 +188,16 @@ Completed-run configuration comes from the downloaded results where recorded.
 | 177 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
 | 178 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
 | 179 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
+
+## Pending / running / failed
+
+| tag | family | algo | opp | account | kernel | ver | status | source | error |
+|---|---|---|---|---|---|---|---|---|---|
+| mappo_v19tech | policy-based | MAPPO | heuristic13_curriculum | Viettran12 | `viettran12/policy-mappo-v19tech` | - | running | - |  |
+| ippo_v19tech | policy-based | IPPO | heuristic13_curriculum | TrgDinKai | `trgdinkai/policy-ippo-v19tech` | - | running | - |  |
+| mappo_v19tech_league | policy-based | MAPPO | league4 | linhkhanhtruong | `linhkhanhtruong/policy-mappo-v19tech-league` | - | running | - |  |
+| mappo_v19tech_sym | policy-based | MAPPO | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/policy-mappo-v19tech-sym` | - | running | - |  |
+| mappo_v19tech_full | policy-based | MAPPO | league4 | Viettran12 | `viettran12/policy-mappo-v19tech-full` | - | running | - |  |
 
 ## Details
 

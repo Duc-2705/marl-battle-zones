@@ -13,7 +13,7 @@
 SMOKE_TEST = os.environ.get("BZ_SMOKE", "0") == "1"
 
 # Experiment knobs (kept on one line so scripts/experiment_runner.py can replace it).
-EXP = {"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.0, "STEP_REWARD": 0.0, "REWARD_SCALE": 1.0, "DOUBLE_Q": False, "VDN_LR": 2e-4, "VDN_BATCH": 8, "VDN_TRAIN_EVERY": 4, "VDN_WARMUP": 64, "VDN_REPLAY": 512, "EPS_END": 0.05, "EPS_DECAY_STEPS": 50000, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "ENEMY_HP_SHAPING": 0.0, "ADV_SHAPING": 0.0, "FOCUS_SHAPING": 0.0, "ATTACK_PENALTY": -0.02, "ACTION_MASK": False, "ATK_REWARD": 0.2, "APPROACH_COEF": 0.05, "BASE_KL_COEF": 0.0, "QTRAN_OPT_WEIGHT": 1.0, "QTRAN_NOPT_WEIGHT": 0.1, "OPPONENT_MODE": "heuristic13_curriculum", "SNAPSHOT_EVERY": 5, "SELFPLAY_START": 2, "POOL_SIZE": 5, "RANDOM_MIX": 0.2, "INIT_HARD_FROM_EASY": False, "INIT_FROM_BASE": False, "CRITIC_MODE": "global", "VALUE_ALGO": "vdn", "DETERMINISTIC_EVAL": False, "GEO_IMIT_WEIGHT": 0.0, "GEO_RANK_WEIGHT": 0.0, "GEO_DECAY_FRAC": 1.0, "ENGAGEMENT_REPLAY": False, "SURVIVOR_TRADE_WEIGHT": 0.0, "OUTCOME_BONUS": 0.0, "GEO_IMIT_MIN": 0.0, "GEO_RANK_MIN": 0.0, "FEATURE_Q": False, "NSTEP": 1, "DUELING_Q": False, "GEO_RANK_MIN_VISIBLE": 0.0, "GEO_RANK_MIN_HIDDEN": 0.0, "HP_SWING_WEIGHT": 0.0, "LR_END": 0.0, "AUX_LOSS_WEIGHT": 0.0}
+EXP = {"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.0, "STEP_REWARD": 0.0, "REWARD_SCALE": 1.0, "DOUBLE_Q": False, "VDN_LR": 2e-4, "VDN_BATCH": 8, "VDN_TRAIN_EVERY": 4, "VDN_WARMUP": 64, "VDN_REPLAY": 512, "EPS_END": 0.05, "EPS_DECAY_STEPS": 50000, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "ENEMY_HP_SHAPING": 0.0, "ADV_SHAPING": 0.0, "FOCUS_SHAPING": 0.0, "ATTACK_PENALTY": -0.02, "ACTION_MASK": False, "ATK_REWARD": 0.2, "APPROACH_COEF": 0.05, "BASE_KL_COEF": 0.0, "QTRAN_OPT_WEIGHT": 1.0, "QTRAN_NOPT_WEIGHT": 0.1, "OPPONENT_MODE": "heuristic13_curriculum", "SNAPSHOT_EVERY": 5, "SELFPLAY_START": 2, "POOL_SIZE": 5, "RANDOM_MIX": 0.2, "INIT_HARD_FROM_EASY": False, "INIT_FROM_BASE": False, "CRITIC_MODE": "global", "VALUE_ALGO": "vdn", "DETERMINISTIC_EVAL": False, "GEO_IMIT_WEIGHT": 0.0, "GEO_RANK_WEIGHT": 0.0, "GEO_DECAY_FRAC": 1.0, "ENGAGEMENT_REPLAY": False, "SURVIVOR_TRADE_WEIGHT": 0.0, "OUTCOME_BONUS": 0.0, "GEO_IMIT_MIN": 0.0, "GEO_RANK_MIN": 0.0, "FEATURE_Q": False, "NSTEP": 1, "DUELING_Q": False, "GEO_RANK_MIN_VISIBLE": 0.0, "GEO_RANK_MIN_HIDDEN": 0.0, "HP_SWING_WEIGHT": 0.0, "LR_END": 0.0, "AUX_LOSS_WEIGHT": 0.0, "ACTOR_FEATURES": False, "ACTOR_QUADS": False, "HARD_LEGAL": False, "GEO_WARM_FRAC": 0.0, "SYMPLAY": 0.0}
 
 EASY_MINUTES = float(os.environ.get("BZ_EASY_MINUTES", EXP["EASY_MINUTES"]))
 HARD_MINUTES = float(os.environ.get("BZ_HARD_MINUTES", EXP["HARD_MINUTES"]))
@@ -48,10 +48,11 @@ def make_opponent_sampler(seed, budget_seconds=None):
     mode = TRAIN_OPPONENT_MODE
     if mode not in ("random", "selfplay", "league", "heuristic", "heuristic_mix",
                     "heuristic2", "heuristic2_mix", "heuristic3", "heuristic4", "heuristic5",
-                    "heuristic6", "heuristic7", "heuristic13", "heuristic13_curriculum"):
+                    "heuristic6", "heuristic7", "heuristic13", "heuristic13_curriculum",
+                    "league4", "league4_mix"):
         raise ValueError("OPPONENT_MODE must be random, selfplay, league, heuristic, "
                          "heuristic_mix, heuristic2, heuristic2_mix, heuristic3, heuristic4, heuristic5 "
-                         "heuristic6, heuristic7, heuristic13 or heuristic13_curriculum")
+                         "heuristic6, heuristic7, heuristic13, heuristic13_curriculum, league4 or league4_mix")
     return OpponentSampler(seed, mode=mode,
                            pool_size=int(EXP.get("POOL_SIZE", 5)),
                            random_mix=float(EXP.get("RANDOM_MIX", 0.2)),

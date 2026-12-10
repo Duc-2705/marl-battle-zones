@@ -53,6 +53,11 @@ DEFAULT_EXP = {
     "HP_SWING_WEIGHT": 0.0,
     "LR_END": 0.0,
     "AUX_LOSS_WEIGHT": 0.0,
+    "ACTOR_FEATURES": False,
+    "ACTOR_QUADS": False,
+    "HARD_LEGAL": False,
+    "GEO_WARM_FRAC": 0.0,
+    "SYMPLAY": 0.0,
 }
 
 SHAPING = {"DEAD_PENALTY": -2.0, "HP_SHAPING": 0.02, "GREEN_SHAPING": 0.01}
@@ -623,6 +628,31 @@ EXPERIMENTS = [
                    "GEO_RANK_MIN": 0.08, "VDN_BATCH": 16, "AUX_LOSS_WEIGHT": 0.2,
                    "SURVIVOR_TRADE_WEIGHT": 2.0, "OUTCOME_BONUS": 0.6,
                    "HP_SWING_WEIGHT": 0.8}},
+    {"algo": "mappo", "tag": "v19tech",
+     "desc": "MAPPO + 33-dim action features + quadrant head + hard legality mask + teacher warm start",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "GEO_IMIT_WEIGHT": 0.15,
+                   "GEO_IMIT_MIN": 0.02, "GEO_WARM_FRAC": 0.15, "ACTOR_FEATURES": True,
+                   "ACTOR_QUADS": True, "HARD_LEGAL": True}},
+    {"algo": "mappo", "tag": "ippo_v19tech",
+     "desc": "IPPO with the same v19 techniques",
+     "overrides": {"CRITIC_MODE": "local", "OPPONENT_MODE": "heuristic13_curriculum",
+                   "GEO_IMIT_WEIGHT": 0.15, "GEO_IMIT_MIN": 0.02, "GEO_WARM_FRAC": 0.15,
+                   "ACTOR_FEATURES": True, "ACTOR_QUADS": True, "HARD_LEGAL": True}},
+    {"algo": "mappo", "tag": "v19tech_league",
+     "desc": "MAPPO v19 techniques + 4-bot league with PFSP",
+     "overrides": {"OPPONENT_MODE": "league4", "GEO_IMIT_WEIGHT": 0.15,
+                   "GEO_IMIT_MIN": 0.02, "GEO_WARM_FRAC": 0.15, "ACTOR_FEATURES": True,
+                   "ACTOR_QUADS": True, "HARD_LEGAL": True}},
+    {"algo": "mappo", "tag": "v19tech_sym",
+     "desc": "MAPPO v19 techniques + train both sides (symplay)",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "GEO_IMIT_WEIGHT": 0.15,
+                   "GEO_IMIT_MIN": 0.02, "GEO_WARM_FRAC": 0.15, "ACTOR_FEATURES": True,
+                   "ACTOR_QUADS": True, "HARD_LEGAL": True, "SYMPLAY": 0.5}},
+    {"algo": "mappo", "tag": "v19tech_full",
+     "desc": "MAPPO v19 techniques + league4 PFSP + symplay (full port)",
+     "overrides": {"OPPONENT_MODE": "league4", "GEO_IMIT_WEIGHT": 0.15,
+                   "GEO_IMIT_MIN": 0.02, "GEO_WARM_FRAC": 0.15, "ACTOR_FEATURES": True,
+                   "ACTOR_QUADS": True, "HARD_LEGAL": True, "SYMPLAY": 0.5}},
 ]
 
 # Reference runs from the previous batch are dropped: they trained against the staff

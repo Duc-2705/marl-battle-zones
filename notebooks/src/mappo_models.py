@@ -19,25 +19,53 @@ MASK_ACTIONS = bool(EXP.get("ACTION_MASK", False))
 
 
 class MAPPOActor(nn.Module):
+    """CNN actor, optionally fused with 33-dim action features, a four-quadrant
+    spatial context head, and a hard legality mask over all 21 actions."""
+
     def __init__(self, hidden=256, action_mask=None):
         super().__init__()
         self.action_mask = MASK_ACTIONS if action_mask is None else bool(action_mask)
-        self.features = nn.Sequential(
+        self.geo_fuse = bool(EXP.get("ACTOR_FEATURES", False))
+        self.quad = bool(EXP.get("ACTOR_QUADS", False))
+        self.hard_legal = bool(EXP.get("HARD_LEGAL", False))
+        self.conv = nn.Sequential(
             nn.Conv2d(7, 32, 3), nn.ReLU(),
-            nn.Conv2d(32, 32, 3), nn.ReLU(),
-            nn.Flatten(), nn.Linear(32 * 9 * 9, hidden), nn.ReLU())
+            nn.Conv2d(32, 32, 3), nn.ReLU())
+        self.fc = nn.Sequential(nn.Flatten(), nn.Linear(32 * 9 * 9, hidden), nn.ReLU())
         self.logits = nn.Linear(hidden, bz.N_ACTIONS)
         nn.init.orthogonal_(self.logits.weight, 0.01)
         nn.init.zeros_(self.logits.bias)
+        if self.geo_fuse:
+            self.geo_features = ActionFeatures()
+            self.geo_head = nn.Sequential(nn.Linear(33, 64), nn.ReLU(), nn.Linear(64, 1))
+        if self.quad:
+            self.quad_proj = nn.Sequential(nn.Linear(4 * 32, 32), nn.ReLU())
+            self.quad_head = nn.Linear(32, bz.N_ACTIONS)
         self.register_buffer("attack_cells", torch.tensor(ATTACK_CELLS, dtype=torch.long))
 
     def forward(self, obs):
-        logits = self.logits(self.features(obs.permute(0, 3, 1, 2).contiguous()))
+        fmap = self.conv(obs.permute(0, 3, 1, 2).contiguous())
+        logits = self.logits(self.fc(fmap))
+        if self.quad:
+            qs = [fmap[:, :, :4, :4].mean(dim=(-2, -1)), fmap[:, :, :4, 4:].mean(dim=(-2, -1)),
+                  fmap[:, :, 4:, :4].mean(dim=(-2, -1)), fmap[:, :, 4:, 4:].mean(dim=(-2, -1))]
+            logits = logits + self.quad_head(self.quad_proj(torch.cat(qs, dim=-1)))
+        legal_full = None
+        if self.geo_fuse or self.hard_legal:
+            feats, legal = self.geo_features(obs)
+            legal_full = legal
+            if self.geo_fuse:
+                ctx = feats[:, GEO_STAY:GEO_STAY + 1, :].expand_as(feats)
+                extra = torch.stack((legal.to(feats.dtype), feats[..., 8], feats[..., 11],
+                                     feats[..., 12], feats[..., 13]), dim=-1)
+                logits = logits + self.geo_head(torch.cat((feats, ctx, extra), dim=-1)).squeeze(-1)
         if self.action_mask:
             cells = obs.reshape(-1, 169, 7).index_select(1, self.attack_cells)
             targets = cells[..., 3] > 0
             logits = torch.cat([logits[:, :13],
                                 logits[:, 13:].masked_fill(~targets, -1e9)], dim=1)
+        if self.hard_legal and legal_full is not None:
+            logits = logits.masked_fill(~legal_full, -1e9)
         return logits
 
 

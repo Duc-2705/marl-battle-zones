@@ -580,6 +580,13 @@ class OpponentSampler:
             self.heuristic4_policy = TacticalHeuristicV4Policy(seed=seed + 905)
         elif mode == "heuristic5":
             self.heuristic5_policy = TacticalHeuristicV5Policy(seed=seed + 906, **HEURISTIC5_OPTIONS)
+        self.last_kind = None
+        if mode in ("league4", "league4_mix"):
+            self.bots = [("h1", HeuristicPolicy(seed=seed + 910)),
+                         ("h2", TacticalHeuristicPolicy(seed=seed + 911)),
+                         ("h13", TacticalHeuristicV13Policy(redirect=True)),
+                         ("rand", self.random_policy)]
+            self.pfsp = {name: [0.0, 0.0] for name, _ in self.bots}
         self.pool = []
         self.pool_size = max(1, int(pool_size))
         self.random_mix = float(random_mix)
@@ -588,6 +595,12 @@ class OpponentSampler:
                 raise ValueError("The heuristic13 curriculum requires a positive training budget.")
             self.curriculum_start = time.monotonic()
             self.curriculum_seconds = budget_seconds
+
+    def record(self, kind, win):
+        """PFSP bookkeeping: win-rate per scripted opponent."""
+        if getattr(self, "pfsp", None) is not None and kind in self.pfsp:
+            self.pfsp[kind][0] += float(win)
+            self.pfsp[kind][1] += 1.0
 
     def add(self, policy):
         self.pool.append(policy)
@@ -625,6 +638,22 @@ class OpponentSampler:
             if self.rng.random() < probability:
                 return TacticalHeuristicV13Policy(redirect=True)
             return self.random_policy
+        if self.mode in ("league4", "league4_mix"):
+            names = [n for n, _ in self.bots]
+            weights = []
+            for n in names:
+                wins, games = self.pfsp[n]
+                rate = wins / games if games else 0.5
+                weights.append((1.0 - rate + 0.15) ** 2)
+            thresh = self.rng.random() * sum(weights)
+            acc = 0.0
+            for (n, pol), wt in zip(self.bots, weights):
+                acc += wt
+                if thresh <= acc:
+                    self.last_kind = n
+                    return pol
+            self.last_kind = names[-1]
+            return self.bots[-1][1]
         if self.mode == "selfplay":
             return self.pool[-1]
         if self.mode == "league":
