@@ -134,7 +134,7 @@ def write_metadata(algo, tag, account, code_file, out_dir, exp=None):
         "enable_tpu": False,
         "enable_internet": True,
         "machine_shape": "",
-        "dataset_sources": [DATASET] + list((exp or {}).get("EXTRA_DATASETS", [])),
+        "dataset_sources": [DATASET],
         "competition_sources": [],
         "kernel_sources": [],
         "model_sources": [MODEL],

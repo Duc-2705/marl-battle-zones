@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-10T14:07  
+Generated 2026-12-10T14:21  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -196,7 +196,7 @@ Completed-run configuration comes from the downloaded results where recorded.
 | mappo_v19 | policy-based | MAPPO | v19 | Viettran12 | `viettran12/policy-mappo-v19` | - | running | - |  |
 | mappo_v19mix | policy-based | MAPPO | v19_mix | TrgDinKai | `trgdinkai/policy-mappo-v19mix` | - | running | - |  |
 | ippo_v19 | policy-based | IPPO | v19 | phongnguyen0301 | `phongnguyen0301/policy-ippo-v19` | - | running | - |  |
-| ippo_v19mix | policy-based | IPPO | v19_mix | Viettran12 | `viettran12/policy-ippo-v19mix` | - | running | - |  |
+| ippo_v19mix | policy-based | IPPO | v19_mix | Viettran12 | `viettran12/policy-ippo-v19mix` | - | error | - | G: LOOKS LIKE YOU'RE USING AN OUTDATED `KAGGLE` VERSION (INSTALLED: 2.2.4), PLEASE CONSIDER UPGRADING TO THE LATEST VERSION (2.2.5) VIETTRAN12/POLICY-IPPO-V19MI |
 
 ## Details
 
@@ -2638,7 +2638,37 @@ S_B(hard policy) = 0.6660 · S_B(easy→hard policy) = 0.8184
 | easy_to_hard | random | 50 | 100 | 0 | 0 | 97.78 | 0.10 | 990.00 | 477 |
 | easy_to_hard | base_policy | 50 | 88 | 0 | 12 | 95.63 | 81.26 | 1.18 | 330 |
 
-*Chờ Claude phân tích (analysis queue).*
+# vdn_qtran_aux_shaping — QTRAN aux head + shaping (valid)
+
+Config: QTRAN + aux 0.2 + survivor 2.0/outcome 0.6/HP-swing 0.8, floors, batch 16. S_B = **0.818** (hard 0.666 / transfer 0.818).
+
+## Kết quả
+- Hard vs base: win 70%, thua 30%, kill 94.2%, **death 88.2%**, 314 bước → 0.666.
+- Easy vs base: win 95%, kill 98.9%, death 80.6% → 0.860.
+- Transfer vs base: win 88%, kill 95.6%, death 81.3% → 0.818.
+
+## Đánh giá
+| QTRAN | hard | transfer |
+|---|---:|---:|
+| **qtran_floor_b16** (kỷ lục) | **0.976** | **0.944** |
+| qtran_aux | 0.934 | 0.928 |
+| **qtran_aux_shaping** | 0.666 | 0.818 |
+
+- Ghép aux + shaping **tệ hơn từng thành phần**: death hard 88.2%, hard chỉ 0.666.
+- Cùng quy luật đã thấy nhiều lần: **tối đa 2 núm tín hiệu**, thêm aux vào shaping đẩy policy sang đánh đổi quân cực đoan.
+
+## Kết luận vòng 37 (aux head)
+
+| Run | S_B hard |
+|---|---:|
+| vdn_aux | 0.816 |
+| qtran_aux | 0.934 |
+| vdn_aux_b24 | 0.016 |
+| qtran_aux_b24 | 0.126 |
+| qtran_aux_shaping | 0.666 |
+
+- **Aux head 1-bước không vượt kỷ lục**; kết hợp với replay lớn hoặc shaping đều có hại.
+- Recipe v19 coi như đóng hồ sơ: chỉ giữ floors + batch 16 + đối thủ v13.
 
 ### vdn_aux — VDN + per-action auxiliary return head + floors + batch 16
 

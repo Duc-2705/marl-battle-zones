@@ -48,10 +48,10 @@ def make_opponent_sampler(seed, budget_seconds=None):
     mode = TRAIN_OPPONENT_MODE
     if mode not in ("random", "selfplay", "league", "heuristic", "heuristic_mix",
                     "heuristic2", "heuristic2_mix", "heuristic3", "heuristic4", "heuristic5",
-                    "heuristic6", "heuristic7", "heuristic13", "heuristic13_curriculum", "v19", "v19_mix"):
+                    "heuristic6", "heuristic7", "heuristic13", "heuristic13_curriculum"):
         raise ValueError("OPPONENT_MODE must be random, selfplay, league, heuristic, "
                          "heuristic_mix, heuristic2, heuristic2_mix, heuristic3, heuristic4, heuristic5 "
-                         "heuristic6, heuristic7, heuristic13, heuristic13_curriculum, v19 or v19_mix")
+                         "heuristic6, heuristic7, heuristic13 or heuristic13_curriculum")
     return OpponentSampler(seed, mode=mode,
                            pool_size=int(EXP.get("POOL_SIZE", 5)),
                            random_mix=float(EXP.get("RANDOM_MIX", 0.2)),
