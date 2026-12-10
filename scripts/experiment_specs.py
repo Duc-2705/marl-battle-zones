@@ -623,6 +623,26 @@ EXPERIMENTS = [
                    "GEO_RANK_MIN": 0.08, "VDN_BATCH": 16, "AUX_LOSS_WEIGHT": 0.2,
                    "SURVIVOR_TRADE_WEIGHT": 2.0, "OUTCOME_BONUS": 0.6,
                    "HP_SWING_WEIGHT": 0.8}},
+    # --- round 38: train MAPPO/IPPO against the teammate v19 checkpoint ----------
+    {"algo": "mappo", "tag": "v19",
+     "desc": "MAPPO trained only against the teammate v19 QMIX checkpoint",
+     "overrides": {"OPPONENT_MODE": "v19", "GEO_IMIT_WEIGHT": 0.2,
+                   "EXTRA_DATASETS": ["phongnguyen0301/policy-duel-ckpts-v10"]}},
+    {"algo": "mappo", "tag": "v19mix",
+     "desc": "MAPPO against v19 mixed 50/50 with Random",
+     "overrides": {"OPPONENT_MODE": "v19_mix", "RANDOM_MIX": 0.5,
+                   "GEO_IMIT_WEIGHT": 0.2,
+                   "EXTRA_DATASETS": ["phongnguyen0301/policy-duel-ckpts-v10"]}},
+    {"algo": "mappo", "tag": "ippo_v19",
+     "desc": "IPPO trained only against the teammate v19 QMIX checkpoint",
+     "overrides": {"CRITIC_MODE": "local", "OPPONENT_MODE": "v19",
+                   "GEO_IMIT_WEIGHT": 0.2,
+                   "EXTRA_DATASETS": ["phongnguyen0301/policy-duel-ckpts-v10"]}},
+    {"algo": "mappo", "tag": "ippo_v19mix",
+     "desc": "IPPO against v19 mixed 50/50 with Random",
+     "overrides": {"CRITIC_MODE": "local", "OPPONENT_MODE": "v19_mix",
+                   "RANDOM_MIX": 0.5, "GEO_IMIT_WEIGHT": 0.2,
+                   "EXTRA_DATASETS": ["phongnguyen0301/policy-duel-ckpts-v10"]}},
 ]
 
 # Reference runs from the previous batch are dropped: they trained against the staff

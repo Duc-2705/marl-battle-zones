@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-10T12:39  
+Generated 2026-12-10T14:07  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -25,174 +25,178 @@ Completed-run configuration comes from the downloaded results where recorded.
 | 14 | vdn_geo | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-geo` | v1 | 06:35 08/12/26 | opp=heuristic13_curriculum | 0.939 | hard | 100/0/0 | 93.0/54.1 | 100% / kill 34.0% | 55.1 |
 | 15 | qtran_v19cfg | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-v19cfg` | v1 | 12:00 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.938 | hard | 100/0/0 | 98.8/60.9 | 100% / kill 96.2% | 55.1 |
 | 16 | mappo_survival | policy-based | MAPPO | heuristic13_curriculum | Viettran12 | `viettran12/policy-mappo-survival` | v1 | 12:06 10/12/26 | opp=heuristic13_curriculum | 0.938 | hard | 100/0/0 | 98.6/61.1 | 100% / kill 100.0% | 55.0 |
-| 17 | qtran_geo_floor | value-based | QTRAN | heuristic13_curriculum | Viettran12 | `viettran12/value-qtran-geo-floor` | v1 | 04:18 09/12/26 | opp=heuristic13_curriculum | 0.934 | easy | 100/0/0 | 99.3/65.2 | 100% / kill 98.6% | 55.0 |
-| 18 | mappo_survival_v13 | policy-based | MAPPO | heuristic13 | TrgDinKai | `trgdinkai/policy-mappo-survival-v13` | v1 | 12:08 10/12/26 | opp=heuristic13 | 0.933 | hard | 100/0/0 | 99.6/66.4 | 100% / kill 99.2% | 55.0 |
-| 19 | maddpg_combat_b3025 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-b3025` | v1 | 23:06 01/12/26 | budget=30/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.933 | hard | 100/0/0 | 99.9/66.8 | 100% / kill 100.0% | 55.0 |
-| 20 | vdn_geo_imit01_b16 | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-imit01-b16` | v1 | 08:45 09/12/26 | bs=16/4, opp=heuristic13 | 0.932 | hard | 100/0/0 | 96.1/63.6 | 100% / kill 98.8% | 55.1 |
-| 21 | vdn_dueling_b16 | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-dueling-b16` | v1 | 12:48 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.932 | hard | 100/0/0 | 89.6/57.5 | 100% / kill 98.8% | 55.0 |
-| 22 | vdn_geo_imit012_b16 | value-based | VDN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-imit012-b16` | v1 | 09:51 09/12/26 | bs=16/4, opp=heuristic13 | 0.932 | easy | 100/0/0 | 98.5/66.5 | 100% / kill 98.4% | 55.1 |
-| 23 | maddpg_combat_seed1 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-seed1` | v1 | 01:18 02/12/26 | budget=25/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.930 | hard | 100/0/0 | 99.9/69.4 | 100% / kill 100.0% | 50.0 |
-| 24 | qtran_geo | value-based | QTRAN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qtran-geo` | v1 | 10:41 08/12/26 | opp=heuristic13_curriculum | 0.930 | hard | 98/0/2 | 90.7/44.9 | 100% / kill 98.1% | 55.1 |
-| 25 | vdn_geo_floor | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-geo-floor` | v1 | 04:14 09/12/26 | opp=heuristic13_curriculum | 0.930 | hard | 100/0/0 | 99.8/70.2 | 100% / kill 98.9% | 55.1 |
-| 26 | vdn_geo_imit01_shaping | value-based | VDN | heuristic13 | TrgDinKai | `trgdinkai/value-vdn-geo-imit01-shaping` | v1 | 08:46 09/12/26 | opp=heuristic13 | 0.928 | easy | 100/0/0 | 99.9/72.2 | 100% / kill 98.5% | 55.1 |
-| 27 | vdn_geo_opp13 | value-based | VDN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-opp13` | v1 | 04:21 09/12/26 | opp=heuristic13 | 0.927 | hard | 100/0/0 | 99.3/72.6 | 100% / kill 98.5% | 55.1 |
-| 28 | qtran_bigreplay | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-bigreplay` | v1 | 12:03 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.926 | hard | 100/0/0 | 98.0/71.7 | 100% / kill 97.4% | 55.1 |
-| 29 | qtran_rankcond_b16 | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-rankcond-b16` | v1 | 12:51 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.925 | hard | 100/0/0 | 98.8/73.8 | 100% / kill 97.2% | 55.0 |
-| 30 | maddpg_combat_league | policy-based | MADDPG | league | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-league` | v1 | 02:50 02/12/26 | budget=30/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, opp=league, maddpg | 0.924 | hard | 100/0/0 | 99.8/76.2 | 100% / kill 100.0% | 55.0 |
-| 31 | ippo_selfplay_step01_combat | policy-based | IPPO | selfplay | phongnguyen0301 | `phongnguyen0301/policy-ippo-selfplay-step01-combat` | v1 | 05:19 02/12/26 | step=-0.010, mask, atk=0.40, opp=selfplay | 0.923 | hard | 100/0/0 | 85.2/62.2 | 100% / kill 93.8% | 55.0 |
-| 32 | vdn_geo_h35 | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-h35` | v1 | 21:17 08/12/26 | budget=20/35, opp=heuristic13_curriculum | 0.917 | hard | 98/0/2 | 68.6/35.5 | 100% / kill 35.8% | 55.1 |
-| 33 | vdn_geo_combo_b16 | value-based | VDN | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-vdn-geo-combo-b16` | v1 | 07:34 09/12/26 | bs=16/4, opp=heuristic13 | 0.914 | hard | 100/0/0 | 99.7/85.3 | 100% / kill 97.6% | 55.1 |
-| 34 | ippo_heur13c | policy-based | IPPO | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/policy-ippo-heur13c` | v1 | 15:15 07/12/26 | opp=heuristic13_curriculum | 0.914 | hard | 94/0/6 | 99.0/36.8 | 100% / kill 100.0% | 55.0 |
-| 35 | ippo_selfplay_step01 | policy-based | IPPO | selfplay | TrgDinKai | `trgdinkai/policy-ippo-selfplay-step01` | v1 | 14:10 30/11/26 | step=-0.010, opp=selfplay | 0.909 | easy | 98/0/2 | 77.9/52.5 | 100% / kill 91.4% | 55.0 |
-| 36 | maddpg_combat_b3520 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-b3520` | v1 | 04:37 02/12/26 | budget=35/20, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.906 | hard | 98/0/2 | 99.4/77.7 | 100% / kill 100.0% | 55.0 |
-| 37 | vdn_v19cfg | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-v19cfg` | v1 | 11:58 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.889 | hard | 96/0/4 | 99.2/78.3 | 100% / kill 97.8% | 55.1 |
-| 38 | maddpg_combat_seed3 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-seed3` | v1 | 10:16 02/12/26 | budget=25/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.883 | hard | 96/0/4 | 98.6/83.2 | 100% / kill 100.0% | 50.0 |
-| 39 | qtran_geo_combo | value-based | QTRAN | heuristic13 | TrgDinKai | `trgdinkai/value-qtran-geo-combo` | v1 | 07:31 09/12/26 | opp=heuristic13 | 0.882 | hard | 96/0/4 | 99.5/85.1 | 100% / kill 98.2% | 55.1 |
-| 40 | mappo_rand_ehp02 | policy-based | MAPPO | random | TrgDinKai | `trgdinkai/policy-mappo-rand-ehp02` | v1 | 19:18 29/11/26 | ehp=0.20 | 0.880 | hard | 94/0/6 | 98.7/71.2 | 100% / kill 100.0% | 55.0 |
-| 41 | qtran_dueling_b16 | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-dueling-b16` | v1 | 11:52 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.877 | easy | 94/0/6 | 96.9/71.4 | 100% / kill 96.8% | 55.1 |
-| 42 | vdn_geo_imit015 | value-based | VDN | heuristic13 | TrgDinKai | `trgdinkai/value-vdn-geo-imit015` | v1 | 08:41 09/12/26 | opp=heuristic13 | 0.875 | easy | 94/0/6 | 99.0/75.9 | 100% / kill 98.5% | 55.1 |
-| 43 | mappo_heur2_combat | policy-based | MAPPO | heuristic2 | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur2-combat` | v1 | 14:58 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40, opp=heuristic2 | 0.873 | hard | 94/4/2 | 9.3/3.9 | 100% / kill 50.3% | 55.0 |
-| 44 | qtran_geo_imit01 | value-based | QTRAN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-qtran-geo-imit01` | v1 | 08:42 09/12/26 | opp=heuristic13 | 0.870 | hard | 94/0/6 | 99.4/81.6 | 100% / kill 98.9% | 55.1 |
-| 45 | vdn_geo_b16_floor | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-geo-b16-floor` | v1 | 04:16 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.865 | easy | 92/0/8 | 95.0/65.6 | 100% / kill 90.7% | 55.1 |
-| 46 | vdn_geo_b16 | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-geo-b16` | v1 | 21:14 08/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.860 | hard | 90/8/2 | 56.1/48.2 | 100% / kill 53.4% | 55.1 |
-| 47 | maddpg_combat_selfplay_seed1 | policy-based | MADDPG | selfplay | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-selfplay-seed1` | v1 | 04:36 02/12/26 | budget=30/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, opp=selfplay, maddpg | 0.859 | hard | 92/0/8 | 84.7/61.3 | 100% / kill 97.8% | 55.0 |
-| 48 | qtran_floor_b16_league | value-based | QTRAN | league | TrgDinKai | `trgdinkai/value-qtran-floor-b16-league` | v1 | 11:51 09/12/26 | bs=16/4, opp=league | 0.851 | hard | 92/0/8 | 99.0/84.4 | 100% / kill 98.2% | 55.1 |
-| 49 | vdn_geo_imit01_b16_shaping | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-imit01-b16-shaping` | v1 | 09:48 09/12/26 | bs=16/4, opp=heuristic13 | 0.839 | easy | 90/0/10 | 98.7/79.6 | 100% / kill 98.1% | 55.1 |
-| 50 | mappo_heur13c | policy-based | MAPPO | heuristic13_curriculum | Viettran12 | `viettran12/policy-mappo-heur13c` | v1 | 15:13 07/12/26 | opp=heuristic13_curriculum | 0.830 | hard | 88/2/10 | 98.5/80.6 | 100% / kill 100.0% | 55.0 |
-| 51 | qtran_geo_imit005 | value-based | QTRAN | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-qtran-geo-imit005` | v1 | 08:43 09/12/26 | opp=heuristic13 | 0.826 | easy | 88/2/10 | 98.5/84.7 | 100% / kill 98.5% | 55.1 |
-| 52 | mappo_rand_combat_b3025 | policy-based | MAPPO | random | phongnguyen0301 | `phongnguyen0301/policy-mappo-rand-combat-b3025` | v1 | 06:37 02/12/26 | budget=30/25, dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.822 | hard | 88/0/12 | 98.6/81.0 | 100% / kill 100.0% | 55.0 |
-| 53 | vdn_geo_combo | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-combo` | v1 | 07:29 09/12/26 | opp=heuristic13 | 0.814 | hard | 88/0/12 | 99.0/89.1 | 100% / kill 98.3% | 55.1 |
-| 54 | mappo_heur_combat | policy-based | MAPPO | heuristic | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur-combat` | v1 | 11:46 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40, opp=heuristic | 0.790 | hard | 84/0/16 | 96.3/77.9 | 100% / kill 99.6% | 55.0 |
-| 55 | mappo_selfplay_steppen | policy-based | MAPPO | selfplay | Viettran12 | `viettran12/policy-mappo-selfplay-steppen` | v1 | 15:41 30/11/26 | step=-0.005, opp=selfplay | 0.783 | easy | 82/2/16 | 80.2/61.7 | 100% / kill 10.9% | 55.0 |
-| 56 | vdn_geo_imit005 | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-imit005` | v1 | 08:39 09/12/26 | opp=heuristic13 | 0.771 | hard | 82/2/16 | 98.5/91.2 | 100% / kill 98.5% | 55.1 |
-| 57 | qtran_floor_b16_eps02 | value-based | QTRAN | heuristic13_curriculum | Viettran12 | `viettran12/value-qtran-floor-b16-eps02` | v1 | 12:46 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.749 | hard | 80/0/20 | 95.4/86.6 | 100% / kill 98.5% | 55.1 |
-| 58 | vdn_geo_combo_shaping | value-based | VDN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-combo-shaping` | v1 | 07:32 09/12/26 | opp=heuristic13 | 0.747 | hard | 80/0/20 | 98.2/91.3 | 100% / kill 98.7% | 55.1 |
-| 59 | mappo_rand_focus05 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-focus05` | v1 | 18:51 29/11/26 | focus=0.50 | 0.705 | hard | 74/0/26 | 96.3/83.1 | 100% / kill 100.0% | 55.0 |
-| 60 | mappo_heur13_combat | policy-based | MAPPO | heuristic13 | Viettran12 | `viettran12/policy-mappo-heur13-combat` | v1 | 09:08 07/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40, opp=heuristic13 | 0.701 | hard | 54/42/4 | 7.5/6.0 | 100% / kill 31.7% | 55.1 |
-| 61 | mappo_rand_nopen | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-nopen` | v1 | 16:39 29/11/26 | attack=0.00 | 0.695 | hard | 72/2/26 | 96.0/85.5 | 100% / kill 100.0% | 55.1 |
-| 62 | ippo_selfplay_step01_mask | policy-based | IPPO | selfplay | phongnguyen0301 | `phongnguyen0301/policy-ippo-selfplay-step01-mask` | v1 | 04:34 02/12/26 | step=-0.010, mask, opp=selfplay | 0.682 | easy | 68/8/24 | 54.4/48.3 | 100% / kill 10.8% | 55.0 |
-| 63 | mappo_selfplay_step01_hi | policy-based | MAPPO | selfplay | linhkhanhtruong | `linhkhanhtruong/policy-mappo-selfplay-step01-hi` | v1 | 09:28 01/12/26 | step=-0.010, init=yes, opp=selfplay | 0.628 | hard | 62/10/28 | 25.4/33.0 | 100% / kill 66.8% | 55.1 |
-| 64 | maddpg_combat_selfplay_b3520 | policy-based | MADDPG | selfplay | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-selfplay-b3520` | v1 | 10:16 02/12/26 | budget=35/20, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, opp=selfplay, maddpg | 0.612 | hard | 38/52/10 | 1.4/1.3 | 100% / kill 18.8% | 55.0 |
-| 65 | maddpg_combat_seed0 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-combat-seed0` | v1 | 20:03 01/12/26 | budget=25/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.607 | hard | 60/6/34 | 94.3/91.5 | 100% / kill 100.0% | 50.0 |
-| 66 | maddpg_combat_b3025_seed1 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-b3025-seed1` | v1 | 00:07 02/12/26 | budget=30/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.601 | easy | 60/4/36 | 90.2/85.2 | 100% / kill 100.0% | 55.0 |
-| 67 | qtran_geo_b16 | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-geo-b16` | v1 | 04:20 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.598 | easy | 58/8/34 | 62.0/59.9 | 100% / kill 96.3% | 55.1 |
-| 68 | vdn_geo_replay_b32 | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-geo-replay-b32` | v1 | 21:18 08/12/26 | bs=32/4, opp=heuristic13_curriculum | 0.597 | easy | 36/52/12 | 2.3/1.7 | 100% / kill 69.6% | 55.1 |
-| 69 | ippo_selfplay_step005 | policy-based | IPPO | selfplay | Viettran12 | `viettran12/policy-ippo-selfplay-step005` | v1 | 13:34 30/11/26 | step=-0.005, opp=selfplay | 0.586 | easy | 60/0/40 | 86.8/80.8 | 100% / kill 98.7% | 55.0 |
-| 70 | ippo_heur13 | policy-based | IPPO | heuristic13 | TrgDinKai | `trgdinkai/policy-ippo-heur13` | v1 | 09:08 07/12/26 | opp=heuristic13 | 0.571 | hard | 30/58/12 | 4.4/5.8 | 100% / kill 15.0% | 55.0 |
-| 71 | mappo_heur13 | policy-based | MAPPO | heuristic13 | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur13` | v1 | 09:06 07/12/26 | opp=heuristic13 | 0.564 | easy | 40/34/26 | 12.3/4.2 | 100% / kill 8.1% | 55.0 |
-| 72 | vdn_nstep3 | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-nstep3` | v1 | 06:27 09/12/26 | opp=heuristic13_curriculum | 0.548 | hard | 16/80/4 | 1.2/0.9 | 100% / kill 8.5% | 55.1 |
-| 73 | mappo_heur2 | policy-based | MAPPO | heuristic2 | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur2` | v1 | 14:35 02/12/26 | opp=heuristic2 | 0.548 | hard | 22/68/10 | 3.2/3.1 | 100% / kill 19.1% | 55.0 |
-| 74 | mappo_heur2mix_combat | policy-based | MAPPO | heuristic2_mix | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur2mix-combat` | v1 | 16:02 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40, opp=heuristic2_mix | 0.537 | easy | 54/0/46 | 79.6/75.1 | 100% / kill 99.9% | 55.1 |
-| 75 | qmix_geo | value-based | QMIX | heuristic13_curriculum | Viettran12 | `viettran12/value-qmix-geo` | v1 | 11:34 08/12/26 | opp=heuristic13_curriculum | 0.517 | easy | 36/32/32 | 9.9/9.2 | 100% / kill 95.1% | 55.1 |
-| 76 | mappo_selfplay_default | policy-based | MAPPO | selfplay | Viettran12 | `viettran12/policy-mappo-selfplay-default` | v1 | 12:32 30/11/26 | opp=selfplay | 0.490 | easy | 14/70/16 | 1.4/3.3 | 100% / kill 77.7% | 55.0 |
-| 77 | qtran_geo_full | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-geo-full` | v1 | 09:13 08/12/26 | opp=heuristic13_curriculum | 0.484 | hard | 46/4/50 | 73.2/73.0 | 100% / kill 94.7% | 55.1 |
-| 78 | ippo_selfplay_default | policy-based | IPPO | selfplay | truongdinhduc06 | `truongdinhduc06/policy-ippo-selfplay-default` | v1 | 02:40 30/11/26 | opp=selfplay | 0.484 | hard | 4/88/8 | 0.1/0.2 | 100% / kill 10.6% | 55.0 |
-| 79 | mappo_rand | policy-based | MAPPO | random | TrgDinKai | `trgdinkai/policy-mappo-rand` | v1 | 16:35 29/11/26 | control | 0.472 | easy | 46/2/52 | 86.0/89.8 | 100% / kill 100.0% | 55.0 |
-| 80 | maddpg_heur | policy-based | MADDPG | heuristic | phongnguyen0301 | `phongnguyen0301/policy-maddpg-heur` | v1 | 01:22 05/12/26 | opp=heuristic, maddpg | 0.459 | hard | 0/90/10 | 0.0/1.2 | 0% / kill 0.0% | 55.1 |
-| 81 | qplex_combat | value-based | QPLEX | random | linhkhanhtruong | `linhkhanhtruong/value-qplex-combat` | v1 | 09:09 07/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.443 | easy | 0/86/14 | 0.0/1.1 | 0% / kill 0.0% | 55.1 |
-| 82 | qmix_rand_nopen | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-rand-nopen` | v1 | 07:15 01/12/26 | attack=0.00 | 0.439 | hard | 20/46/34 | 3.7/9.1 | 100% / kill 26.1% | 55.1 |
-| 83 | vdn_combat | value-based | VDN | random | phongnguyen0301 | `phongnguyen0301/value-vdn-combat` | v1 | 10:41 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.434 | easy | 0/84/16 | 0.0/1.6 | 0% / kill 0.0% | 55.1 |
-| 84 | qmix_scale81 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81` | v1 | 10:46 01/12/26 | scale=81 | 0.433 | hard | 8/68/24 | 1.7/4.8 | 100% / kill 8.2% | 55.1 |
-| 85 | mappo_rand_b2035 | policy-based | MAPPO | random | phongnguyen0301 | `phongnguyen0301/policy-mappo-rand-b2035` | v1 | 07:37 02/12/26 | budget=20/35 | 0.432 | hard | 42/0/58 | 88.5/92.4 | 100% / kill 100.0% | 55.0 |
-| 86 | coma_heur | policy-based | COMA | heuristic | phongnguyen0301 | `phongnguyen0301/policy-coma-heur` | v1 | 13:27 02/12/26 | opp=heuristic | 0.432 | hard | 0/84/16 | 0.0/4.3 | 0% / kill 0.0% | 55.0 |
-| 87 | mappo_selfplay_step01 | policy-based | MAPPO | selfplay | linhkhanhtruong | `linhkhanhtruong/policy-mappo-selfplay-step01` | v1 | 08:41 01/12/26 | step=-0.010, opp=selfplay | 0.426 | easy | 40/2/58 | 73.7/75.3 | 100% / kill 97.5% | 55.0 |
-| 88 | vdn_geo_replay | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-geo-replay` | v1 | 11:39 08/12/26 | opp=heuristic13_curriculum | 0.419 | easy | 4/72/24 | 0.6/1.9 | 100% / kill 82.0% | 55.1 |
-| 89 | qplex_geo | value-based | QPLEX | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qplex-geo` | v1 | 11:36 08/12/26 | opp=heuristic13_curriculum | 0.398 | easy | 4/68/28 | 0.7/6.4 | 88% / kill 2.8% | 55.1 |
-| 90 | qmix_scale81_step005 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-step005` | v1 | 11:54 01/12/26 | step=-0.005, scale=81 | 0.395 | hard | 0/76/24 | 0.0/8.8 | 0% / kill 0.0% | 55.1 |
-| 91 | qmix_scale81_fast | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-fast` | v1 | 18:04 01/12/26 | scale=81, lr=5.0e-04, bs=32/1 | 0.395 | hard | 0/76/24 | 0.0/9.2 | 0% / kill 0.0% | 55.1 |
-| 92 | coma_heur13 | policy-based | COMA | heuristic13 | linhkhanhtruong | `linhkhanhtruong/policy-coma-heur13` | v1 | 09:08 07/12/26 | opp=heuristic13 | 0.379 | easy | 6/58/36 | 2.8/4.2 | 100% / kill 19.2% | 55.0 |
-| 93 | maddpg_heur13 | policy-based | MADDPG | heuristic13 | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-heur13` | v1 | 15:17 07/12/26 | opp=heuristic13, maddpg | 0.376 | easy | 8/54/38 | 3.3/6.8 | 0% / kill 6.9% | 55.0 |
-| 94 | mappo_rand_adv005 | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-adv005` | v1 | 19:07 29/11/26 | adv=0.05 | 0.365 | hard | 0/70/30 | 0.0/14.7 | 0% / kill 0.0% | 55.0 |
-| 95 | vdn_geo_full | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-geo-full` | v2 | 08:39 08/12/26 | opp=heuristic13_curriculum | 0.357 | easy | 22/22/56 | 8.3/14.9 | 100% / kill 14.3% | 55.1 |
-| 96 | vdn_nstep3_te1 | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-nstep3-te1` | v1 | 07:37 09/12/26 | bs=8/1, opp=heuristic13_curriculum | 0.349 | easy | 14/36/50 | 3.2/10.0 | 100% / kill 97.5% | 55.1 |
-| 97 | ippo_rand | policy-based | IPPO | random | TrgDinKai | `trgdinkai/policy-ippo-rand-ippo` | v1 | 17:25 29/11/26 | control | 0.349 | easy | 32/0/68 | 87.3/94.5 | 100% / kill 100.0% | 55.0 |
-| 98 | mappo_rand_ehp02_nopen | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-ehp02-nopen` | v1 | 10:26 30/11/26 | ehp=0.20, attack=0.00 | 0.347 | hard | 30/4/66 | 85.4/94.4 | 100% / kill 100.0% | 55.0 |
-| 99 | ippo_selfplay_step01_hi | policy-based | IPPO | selfplay | linhkhanhtruong | `linhkhanhtruong/policy-ippo-selfplay-step01-hi` | v1 | 03:20 01/12/26 | step=-0.010, init=yes, opp=selfplay | 0.338 | hard | 28/4/68 | 43.9/45.9 | 100% / kill 92.9% | 55.0 |
-| 100 | qmix_heur13c | value-based | QMIX | heuristic13_curriculum | Viettran12 | `viettran12/value-qmix-heur13c` | v1 | 03:54 08/12/26 | opp=heuristic13_curriculum | 0.327 | easy | 0/58/42 | 0.4/5.9 | 100% / kill 9.6% | 55.1 |
-| 101 | maddpg_geo_full | policy-based | MADDPG | heuristic13_curriculum | Viettran12 | `viettran12/policy-maddpg-geo-full` | v2 | 09:15 08/12/26 | opp=heuristic13_curriculum, maddpg | 0.321 | easy | 10/40/50 | 1.3/20.4 | 100% / kill 41.7% | 55.1 |
-| 102 | vdn_scale81_eps | value-based | VDN | random | phongnguyen0301 | `phongnguyen0301/value-vdn-scale81-eps` | v1 | 07:25 02/12/26 | scale=81 | 0.317 | hard | 0/56/44 | 0.0/7.1 | 0% / kill 0.0% | 55.1 |
-| 103 | mappo_heur | policy-based | MAPPO | heuristic | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur` | v1 | 11:48 02/12/26 | opp=heuristic | 0.304 | hard | 0/56/44 | 0.0/20.0 | 0% / kill 0.0% | 55.1 |
-| 104 | qmix_league_default | value-based | QMIX | league | linhkhanhtruong | `linhkhanhtruong/value-qmix-league-default` | v1 | 08:20 01/12/26 | opp=league | 0.302 | easy | 0/52/48 | 0.0/5.5 | 100% / kill 96.4% | 55.1 |
-| 105 | vdn_rand_ehp02 | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-rand-ehp02` | v1 | 05:07 01/12/26 | ehp=0.20 | 0.293 | easy | 2/48/50 | 1.0/16.3 | 56% / kill 32.4% | 55.1 |
-| 106 | qplex_rand_ehp02 | value-based | QPLEX | random | linhkhanhtruong | `linhkhanhtruong/value-qplex-rand-ehp02` | v1 | 05:29 01/12/26 | ehp=0.20 | 0.292 | hard | 2/48/50 | 0.2/16.5 | 98% / kill 19.8% | 55.1 |
-| 107 | qplex_heur | value-based | QPLEX | heuristic | phongnguyen0301 | `phongnguyen0301/value-qplex-heur` | v1 | 18:32 02/12/26 | opp=heuristic | 0.290 | hard | 4/44/52 | 1.1/18.6 | 100% / kill 26.9% | 55.1 |
-| 108 | qmix_scale81_selfplay | value-based | QMIX | selfplay | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-selfplay` | v1 | 12:59 01/12/26 | scale=81, opp=selfplay | 0.289 | easy | 6/40/54 | 0.2/19.1 | 0% / kill 0.0% | 55.1 |
-| 109 | vdn_fast | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-fast` | v1 | 15:48 01/12/26 | lr=5.0e-04, bs=32/1 | 0.289 | hard | 0/50/50 | 0.1/11.6 | 52% / kill 1.1% | 55.1 |
-| 110 | qmix_geo_full | value-based | QMIX | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qmix-geo-full` | v1 | 08:37 08/12/26 | opp=heuristic13_curriculum | 0.288 | easy | 0/48/52 | 1.8/5.9 | 100% / kill 95.7% | 55.1 |
-| 111 | qtran_rand | value-based | QTRAN | random | TrgDinKai | `trgdinkai/value-qtran-rand` | v1 | 00:44 30/11/26 | control | 0.284 | hard | 16/24/60 | 3.1/43.4 | 100% / kill 83.9% | 55.1 |
-| 112 | qmix_scale81_ehp02 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-ehp02` | v1 | 12:49 01/12/26 | scale=81, ehp=0.20 | 0.283 | easy | 10/32/58 | 0.3/25.5 | 0% / kill 0.0% | 55.1 |
-| 113 | qmix_scale81_nopen | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-nopen` | v1 | 11:44 01/12/26 | scale=81, attack=0.00 | 0.282 | easy | 14/20/66 | 23.0/33.4 | 46% / kill 1.0% | 55.1 |
-| 114 | qmix_heur | value-based | QMIX | heuristic | TrgDinKai | `trgdinkai/value-qmix-heur` | v1 | 09:09 07/12/26 | opp=heuristic | 0.279 | hard | 4/44/52 | 0.8/30.2 | 96% / kill 7.7% | 55.1 |
-| 115 | qplex_rand_focus05 | value-based | QPLEX | random | linhkhanhtruong | `linhkhanhtruong/value-qplex-rand-focus05` | v1 | 06:11 01/12/26 | focus=0.50 | 0.277 | easy | 0/50/50 | 0.0/23.3 | 44% / kill 4.5% | 55.1 |
-| 116 | mappo_rand_ehp02_step01 | policy-based | MAPPO | random | linhkhanhtruong | `linhkhanhtruong/policy-mappo-rand-ehp02-step01` | v1 | 01:45 01/12/26 | step=-0.010, ehp=0.20 | 0.275 | easy | 24/0/76 | 76.7/93.6 | 100% / kill 100.0% | 55.1 |
-| 117 | qplex_geo_full | value-based | QPLEX | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qplex-geo-full` | v1 | 08:41 08/12/26 | opp=heuristic13_curriculum | 0.265 | hard | 0/42/58 | 0.0/3.0 | 100% / kill 8.5% | 55.1 |
-| 118 | vdn_league_steppen | value-based | VDN | league | Viettran12 | `viettran12/value-vdn-league-steppen` | v1 | 05:38 30/11/26 | step=-0.005, opp=league | 0.259 | hard | 0/44/56 | 0.8/17.7 | 60% / kill 4.0% | 55.1 |
-| 119 | qmix_rand_nopen_step01 | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-rand-nopen-step01` | v1 | 08:30 02/12/26 | step=-0.010, attack=0.00 | 0.255 | easy | 10/28/62 | 7.7/44.8 | 100% / kill 98.4% | 55.1 |
-| 120 | qmix_rand | value-based | QMIX | random | Viettran12 | `viettran12/value-qmix-rand-qmix` | v1 | 00:16 30/11/26 | control | 0.252 | easy | 0/40/60 | 0.1/8.0 | 100% / kill 99.5% | 55.1 |
-| 121 | mappo_rand_focus05_nopen | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-focus05-nopen` | v1 | 01:35 30/11/26 | focus=0.50, attack=0.00 | 0.251 | hard | 20/2/78 | 80.4/97.4 | 100% / kill 100.0% | 55.0 |
-| 122 | vdn_heur13c | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-heur13c` | v1 | 23:45 07/12/26 | opp=heuristic13_curriculum | 0.250 | hard | 4/34/62 | 2.4/20.6 | 96% / kill 5.7% | 55.1 |
-| 123 | vdn_league_default | value-based | VDN | league | TrgDinKai | `trgdinkai/value-vdn-league-default` | v1 | 04:33 30/11/26 | opp=league | 0.247 | hard | 0/44/56 | 0.0/29.5 | 0% / kill 0.0% | 55.1 |
-| 124 | vdn_heur | value-based | VDN | heuristic | Viettran12 | `viettran12/value-vdn-heur` | v1 | 04:48 07/12/26 | opp=heuristic | 0.245 | hard | 0/40/60 | 1.1/15.6 | 98% / kill 5.7% | 55.1 |
-| 125 | qmix_double_scale81 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-double-scale81` | v1 | 20:28 01/12/26 | scale=81, dq | 0.240 | easy | 0/40/60 | 0.0/20.0 | 0% / kill 0.1% | 55.1 |
-| 126 | qmix_rand_ehp02 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-rand-ehp02` | v1 | 06:33 01/12/26 | ehp=0.20 | 0.237 | hard | 0/36/64 | 0.0/6.8 | 0% / kill 0.0% | 55.1 |
-| 127 | vdn_scale81_fast | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-scale81-fast` | v1 | 16:58 01/12/26 | scale=81, lr=5.0e-04, bs=32/1 | 0.232 | hard | 2/36/62 | 0.1/28.0 | 50% / kill 3.2% | 55.1 |
-| 128 | vdn_selfplay_default | value-based | VDN | selfplay | TrgDinKai | `trgdinkai/value-vdn-selfplay-default` | v1 | 12:35 30/11/26 | opp=selfplay | 0.220 | hard | 0/34/66 | 0.0/16.1 | 0% / kill 0.0% | 55.1 |
-| 129 | maddpg_geo | policy-based | MADDPG | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/policy-maddpg-geo` | v1 | 11:37 08/12/26 | opp=heuristic13_curriculum, maddpg | 0.216 | hard | 0/34/66 | 0.0/20.3 | 36% / kill 1.6% | 55.1 |
-| 130 | mappo_rand_b3025 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-b3025` | v1 | 20:49 29/11/26 | budget=30/25 | 0.214 | hard | 16/0/84 | 83.7/97.8 | 100% / kill 100.0% | 55.1 |
-| 131 | vdn_scale81 | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-scale81` | v1 | 10:32 01/12/26 | scale=81 | 0.210 | hard | 0/38/62 | 0.1/42.4 | 100% / kill 24.5% | 55.1 |
-| 132 | coma_rand | policy-based | COMA | random | truongdinhduc06 | `truongdinhduc06/policy-coma-rand` | v1 | 20:24 29/11/26 | control | 0.206 | easy | 14/2/84 | 63.7/77.9 | 100% / kill 95.7% | 55.0 |
-| 133 | ippo_rand_nopen | policy-based | IPPO | random | TrgDinKai | `trgdinkai/policy-ippo-rand-nopen` | v1 | 02:03 30/11/26 | attack=0.00 | 0.202 | easy | 14/2/84 | 77.7/96.0 | 100% / kill 100.0% | 55.1 |
-| 134 | mappo_rand_dead05 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-dead05` | v1 | 17:26 29/11/26 | dead=-0.5 | 0.195 | easy | 14/0/86 | 80.9/97.7 | 100% / kill 100.0% | 55.0 |
-| 135 | vdn_bigreplay | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-bigreplay` | v1 | 12:01 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.194 | hard | 14/4/82 | 61.7/95.9 | 100% / kill 98.1% | 55.1 |
-| 136 | qtran_featq | value-based | QTRAN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qtran-featq` | v1 | 04:47 09/12/26 | opp=heuristic13_curriculum | 0.193 | easy | 0/30/70 | 9.7/36.6 | 0% / kill 0.0% | 55.1 |
-| 137 | mappo_rand_hi | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-hi` | v1 | 19:20 29/11/26 | init=yes | 0.192 | hard | 14/0/86 | 77.6/97.4 | 100% / kill 100.0% | 55.0 |
-| 138 | qtran_heur13 | value-based | QTRAN | heuristic13 | TrgDinKai | `trgdinkai/value-qtran-heur13` | v1 | 22:32 07/12/26 | opp=heuristic13 | 0.156 | easy | 6/10/84 | 41.5/73.6 | 100% / kill 96.6% | 55.1 |
-| 139 | qplex_heur13 | value-based | QPLEX | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-qplex-heur13` | v1 | 22:31 07/12/26 | opp=heuristic13 | 0.144 | easy | 2/20/78 | 0.2/52.5 | 98% / kill 14.7% | 55.1 |
-| 140 | coma_league_default | policy-based | COMA | league | Viettran12 | `viettran12/policy-coma-league-default` | v1 | 03:04 30/11/26 | opp=league | 0.126 | easy | 8/2/90 | 25.5/71.7 | 100% / kill 100.0% | 55.1 |
-| 141 | mappo_rand_nopen_dead15 | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-nopen-dead15` | v1 | 01:40 30/11/26 | dead=-1.5, attack=0.00 | 0.122 | hard | 6/0/94 | 73.7/99.3 | 100% / kill 100.0% | 55.0 |
-| 142 | vdn_scale81_step005 | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-scale81-step005` | v1 | 14:04 01/12/26 | step=-0.005, scale=81 | 0.118 | easy | 0/20/80 | 0.3/62.3 | 100% / kill 35.7% | 55.1 |
-| 143 | vdn_heur2 | value-based | VDN | heuristic2 | phongnguyen0301 | `phongnguyen0301/value-vdn-heur2` | v1 | 15:41 02/12/26 | opp=heuristic2 | 0.108 | hard | 6/0/94 | 7.5/47.4 | 88% / kill 7.7% | 55.1 |
-| 144 | qtran_heur | value-based | QTRAN | heuristic | phongnguyen0301 | `phongnguyen0301/value-qtran-heur` | v1 | 01:19 05/12/26 | opp=heuristic | 0.105 | easy | 2/6/92 | 11.5/46.2 | 100% / kill 81.7% | 55.1 |
-| 145 | qtran_selfplay_default | value-based | QTRAN | selfplay | linhkhanhtruong | `linhkhanhtruong/value-qtran-selfplay-default` | v1 | 02:51 01/12/26 | opp=selfplay | 0.095 | easy | 0/10/90 | 28.1/73.5 | 100% / kill 94.7% | 55.1 |
-| 146 | coma_selfplay_default | policy-based | COMA | selfplay | TrgDinKai | `trgdinkai/policy-coma-selfplay-default` | v1 | 04:26 30/11/26 | opp=selfplay | 0.093 | easy | 2/0/98 | 54.3/77.7 | 100% / kill 95.5% | 55.0 |
-| 147 | ippo_league_default | policy-based | IPPO | league | truongdinhduc06 | `truongdinhduc06/policy-ippo-league-default` | v1 | 02:44 30/11/26 | opp=league | 0.089 | easy | 2/0/98 | 71.6/98.7 | 100% / kill 100.0% | 55.0 |
-| 148 | vdn_featq_floor | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-featq-floor` | v1 | 05:24 09/12/26 | opp=heuristic13_curriculum | 0.077 | easy | 0/0/100 | 49.4/72.7 | 100% / kill 52.1% | 55.1 |
-| 149 | qplex_league_default | value-based | QPLEX | league | TrgDinKai | `trgdinkai/value-qplex-league-default` | v1 | 16:40 30/11/26 | opp=league | 0.076 | easy | 0/12/88 | 0.6/72.7 | 100% / kill 71.0% | 55.1 |
-| 150 | vdn_heur13 | value-based | VDN | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-vdn-heur13` | v1 | 09:09 07/12/26 | opp=heuristic13 | 0.071 | easy | 0/2/98 | 50.1/87.1 | 96% / kill 7.3% | 55.1 |
-| 151 | mappo_rand_nopen_adv005 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-nopen-adv005` | v1 | 02:01 30/11/26 | adv=0.05, attack=0.00 | 0.068 | easy | 2/0/98 | 51.5/99.1 | 100% / kill 100.0% | 55.1 |
-| 152 | vdn_featq | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-featq` | v1 | 22:44 08/12/26 | opp=heuristic13_curriculum | 0.064 | easy | 0/0/100 | 42.1/78.1 | 100% / kill 43.3% | 55.1 |
-| 153 | vdn_featq_shaping | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-featq-shaping` | v1 | 04:45 09/12/26 | opp=heuristic13_curriculum | 0.061 | easy | 0/0/100 | 46.1/85.1 | 100% / kill 42.6% | 55.1 |
-| 154 | mappo_rand_ehp02_b2035 | policy-based | MAPPO | random | linhkhanhtruong | `linhkhanhtruong/policy-mappo-rand-ehp02-b2035` | v1 | 09:40 01/12/26 | budget=20/35, ehp=0.20 | 0.059 | hard | 0/0/100 | 58.9/100.0 | 100% / kill 100.0% | 55.1 |
-| 155 | ippo_heur | policy-based | IPPO | heuristic | phongnguyen0301 | `phongnguyen0301/policy-ippo-heur` | v1 | 13:24 02/12/26 | opp=heuristic | 0.059 | easy | 0/6/94 | 0.0/65.2 | 0% / kill 0.0% | 55.0 |
-| 156 | vdn_featq_nstep3 | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-featq-nstep3` | v1 | 05:10 09/12/26 | opp=heuristic13_curriculum | 0.055 | hard | 0/0/100 | 36.9/82.0 | 100% / kill 41.1% | 55.1 |
-| 157 | mappo_rand_ehp01 | policy-based | MAPPO | random | TrgDinKai | `trgdinkai/policy-mappo-rand-ehp01` | v1 | 01:47 30/11/26 | ehp=0.10 | 0.051 | hard | 0/0/100 | 51.2/100.0 | 100% / kill 100.0% | 55.1 |
-| 158 | mappo_league_default | policy-based | MAPPO | league | TrgDinKai | `trgdinkai/policy-mappo-league-default` | v1 | 12:33 30/11/26 | opp=league | 0.049 | hard | 2/0/98 | 29.8/96.5 | 100% / kill 100.0% | 55.0 |
-| 159 | qplex_rand | value-based | QPLEX | random | truongdinhduc06 | `truongdinhduc06/value-qplex-rand` | v1 | 00:31 30/11/26 | control | 0.047 | easy | 0/2/98 | 36.7/98.0 | 100% / kill 94.0% | 55.1 |
-| 160 | qmix_heur13 | value-based | QMIX | heuristic13 | Viettran12 | `viettran12/value-qmix-heur13` | v1 | 10:09 07/12/26 | opp=heuristic13 | 0.036 | easy | 0/0/100 | 35.4/99.7 | 100% / kill 48.8% | 55.1 |
-| 161 | qtran_rand_ehp02 | value-based | QTRAN | random | linhkhanhtruong | `linhkhanhtruong/value-qtran-rand-ehp02` | v1 | 07:38 01/12/26 | ehp=0.20 | 0.034 | easy | 0/4/96 | 2.1/84.2 | 100% / kill 36.6% | 55.1 |
-| 162 | qmix_fast | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-fast` | v1 | 16:54 01/12/26 | lr=5.0e-04, bs=32/1 | 0.033 | easy | 0/4/96 | 0.3/83.2 | 100% / kill 19.2% | 55.1 |
-| 163 | mappo_rand_focus02 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-focus02` | v1 | 03:48 30/11/26 | focus=0.20 | 0.032 | hard | 0/0/100 | 32.3/100.0 | 100% / kill 100.0% | 55.0 |
-| 164 | vdn_rand | value-based | VDN | random | TrgDinKai | `trgdinkai/value-vdn-rand` | v1 | 20:51 29/11/26 | control | 0.029 | hard | 0/0/100 | 29.3/100.0 | 98% / kill 54.7% | 55.1 |
-| 165 | qtran_league_default | value-based | QTRAN | league | linhkhanhtruong | `linhkhanhtruong/value-qtran-league-default` | v1 | 04:02 01/12/26 | opp=league | 0.025 | hard | 0/0/100 | 24.6/99.9 | 100% / kill 98.0% | 55.1 |
-| 166 | qmix_selfplay_default | value-based | QMIX | selfplay | TrgDinKai | `trgdinkai/value-qmix-selfplay-default` | v1 | 13:37 30/11/26 | opp=selfplay | 0.015 | easy | 0/0/100 | 15.5/100.0 | 100% / kill 85.1% | 55.1 |
-| 167 | vdn_double_scale81 | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-double-scale81` | v1 | 19:06 01/12/26 | scale=81, dq | 0.015 | hard | 0/0/100 | 14.7/100.0 | 100% / kill 82.3% | 55.1 |
-| 168 | vdn_rand_nopen | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-rand-nopen` | v1 | 04:23 01/12/26 | attack=0.00 | 0.010 | easy | 0/0/100 | 9.7/100.0 | 100% / kill 78.5% | 55.1 |
-| 169 | qmix_heur2 | value-based | QMIX | heuristic2 | phongnguyen0301 | `phongnguyen0301/value-qmix-heur2` | v1 | 18:02 02/12/26 | opp=heuristic2 | 0.007 | hard | 0/0/100 | 3.9/96.5 | 48% / kill 2.6% | 55.1 |
-| 170 | maddpg_rand | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-rand` | v1 | 14:09 01/12/26 | maddpg | 0.006 | hard | 0/0/100 | 0.0/94.2 | 0% / kill 0.0% | 55.1 |
-| 171 | qplex_selfplay_default | value-based | QPLEX | selfplay | TrgDinKai | `trgdinkai/value-qplex-selfplay-default` | v1 | 15:41 30/11/26 | opp=selfplay | 0.005 | easy | 0/0/100 | 5.1/100.0 | 0% / kill 0.0% | 55.1 |
-| 172 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
-| 173 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
-| 174 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
+| 17 | qtran_aux | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-aux` | v1 | 14:00 10/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.934 | hard | 100/0/0 | 98.8/64.7 | 100% / kill 98.5% | 55.1 |
+| 18 | qtran_geo_floor | value-based | QTRAN | heuristic13_curriculum | Viettran12 | `viettran12/value-qtran-geo-floor` | v1 | 04:18 09/12/26 | opp=heuristic13_curriculum | 0.934 | easy | 100/0/0 | 99.3/65.2 | 100% / kill 98.6% | 55.0 |
+| 19 | mappo_survival_v13 | policy-based | MAPPO | heuristic13 | TrgDinKai | `trgdinkai/policy-mappo-survival-v13` | v1 | 12:08 10/12/26 | opp=heuristic13 | 0.933 | hard | 100/0/0 | 99.6/66.4 | 100% / kill 99.2% | 55.0 |
+| 20 | maddpg_combat_b3025 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-b3025` | v1 | 23:06 01/12/26 | budget=30/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.933 | hard | 100/0/0 | 99.9/66.8 | 100% / kill 100.0% | 55.0 |
+| 21 | vdn_geo_imit01_b16 | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-imit01-b16` | v1 | 08:45 09/12/26 | bs=16/4, opp=heuristic13 | 0.932 | hard | 100/0/0 | 96.1/63.6 | 100% / kill 98.8% | 55.1 |
+| 22 | vdn_dueling_b16 | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-dueling-b16` | v1 | 12:48 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.932 | hard | 100/0/0 | 89.6/57.5 | 100% / kill 98.8% | 55.0 |
+| 23 | vdn_geo_imit012_b16 | value-based | VDN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-imit012-b16` | v1 | 09:51 09/12/26 | bs=16/4, opp=heuristic13 | 0.932 | easy | 100/0/0 | 98.5/66.5 | 100% / kill 98.4% | 55.1 |
+| 24 | maddpg_combat_seed1 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-seed1` | v1 | 01:18 02/12/26 | budget=25/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.930 | hard | 100/0/0 | 99.9/69.4 | 100% / kill 100.0% | 50.0 |
+| 25 | qtran_geo | value-based | QTRAN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qtran-geo` | v1 | 10:41 08/12/26 | opp=heuristic13_curriculum | 0.930 | hard | 98/0/2 | 90.7/44.9 | 100% / kill 98.1% | 55.1 |
+| 26 | vdn_geo_floor | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-geo-floor` | v1 | 04:14 09/12/26 | opp=heuristic13_curriculum | 0.930 | hard | 100/0/0 | 99.8/70.2 | 100% / kill 98.9% | 55.1 |
+| 27 | vdn_geo_imit01_shaping | value-based | VDN | heuristic13 | TrgDinKai | `trgdinkai/value-vdn-geo-imit01-shaping` | v1 | 08:46 09/12/26 | opp=heuristic13 | 0.928 | easy | 100/0/0 | 99.9/72.2 | 100% / kill 98.5% | 55.1 |
+| 28 | vdn_geo_opp13 | value-based | VDN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-opp13` | v1 | 04:21 09/12/26 | opp=heuristic13 | 0.927 | hard | 100/0/0 | 99.3/72.6 | 100% / kill 98.5% | 55.1 |
+| 29 | qtran_bigreplay | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-bigreplay` | v1 | 12:03 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.926 | hard | 100/0/0 | 98.0/71.7 | 100% / kill 97.4% | 55.1 |
+| 30 | qtran_rankcond_b16 | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-rankcond-b16` | v1 | 12:51 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.925 | hard | 100/0/0 | 98.8/73.8 | 100% / kill 97.2% | 55.0 |
+| 31 | maddpg_combat_league | policy-based | MADDPG | league | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-league` | v1 | 02:50 02/12/26 | budget=30/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, opp=league, maddpg | 0.924 | hard | 100/0/0 | 99.8/76.2 | 100% / kill 100.0% | 55.0 |
+| 32 | ippo_selfplay_step01_combat | policy-based | IPPO | selfplay | phongnguyen0301 | `phongnguyen0301/policy-ippo-selfplay-step01-combat` | v1 | 05:19 02/12/26 | step=-0.010, mask, atk=0.40, opp=selfplay | 0.923 | hard | 100/0/0 | 85.2/62.2 | 100% / kill 93.8% | 55.0 |
+| 33 | vdn_geo_h35 | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-h35` | v1 | 21:17 08/12/26 | budget=20/35, opp=heuristic13_curriculum | 0.917 | hard | 98/0/2 | 68.6/35.5 | 100% / kill 35.8% | 55.1 |
+| 34 | vdn_geo_combo_b16 | value-based | VDN | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-vdn-geo-combo-b16` | v1 | 07:34 09/12/26 | bs=16/4, opp=heuristic13 | 0.914 | hard | 100/0/0 | 99.7/85.3 | 100% / kill 97.6% | 55.1 |
+| 35 | ippo_heur13c | policy-based | IPPO | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/policy-ippo-heur13c` | v1 | 15:15 07/12/26 | opp=heuristic13_curriculum | 0.914 | hard | 94/0/6 | 99.0/36.8 | 100% / kill 100.0% | 55.0 |
+| 36 | ippo_selfplay_step01 | policy-based | IPPO | selfplay | TrgDinKai | `trgdinkai/policy-ippo-selfplay-step01` | v1 | 14:10 30/11/26 | step=-0.010, opp=selfplay | 0.909 | easy | 98/0/2 | 77.9/52.5 | 100% / kill 91.4% | 55.0 |
+| 37 | maddpg_combat_b3520 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-b3520` | v1 | 04:37 02/12/26 | budget=35/20, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.906 | hard | 98/0/2 | 99.4/77.7 | 100% / kill 100.0% | 55.0 |
+| 38 | vdn_v19cfg | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-v19cfg` | v1 | 11:58 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.889 | hard | 96/0/4 | 99.2/78.3 | 100% / kill 97.8% | 55.1 |
+| 39 | maddpg_combat_seed3 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-seed3` | v1 | 10:16 02/12/26 | budget=25/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.883 | hard | 96/0/4 | 98.6/83.2 | 100% / kill 100.0% | 50.0 |
+| 40 | qtran_geo_combo | value-based | QTRAN | heuristic13 | TrgDinKai | `trgdinkai/value-qtran-geo-combo` | v1 | 07:31 09/12/26 | opp=heuristic13 | 0.882 | hard | 96/0/4 | 99.5/85.1 | 100% / kill 98.2% | 55.1 |
+| 41 | mappo_rand_ehp02 | policy-based | MAPPO | random | TrgDinKai | `trgdinkai/policy-mappo-rand-ehp02` | v1 | 19:18 29/11/26 | ehp=0.20 | 0.880 | hard | 94/0/6 | 98.7/71.2 | 100% / kill 100.0% | 55.0 |
+| 42 | qtran_dueling_b16 | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-dueling-b16` | v1 | 11:52 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.877 | easy | 94/0/6 | 96.9/71.4 | 100% / kill 96.8% | 55.1 |
+| 43 | vdn_geo_imit015 | value-based | VDN | heuristic13 | TrgDinKai | `trgdinkai/value-vdn-geo-imit015` | v1 | 08:41 09/12/26 | opp=heuristic13 | 0.875 | easy | 94/0/6 | 99.0/75.9 | 100% / kill 98.5% | 55.1 |
+| 44 | mappo_heur2_combat | policy-based | MAPPO | heuristic2 | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur2-combat` | v1 | 14:58 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40, opp=heuristic2 | 0.873 | hard | 94/4/2 | 9.3/3.9 | 100% / kill 50.3% | 55.0 |
+| 45 | qtran_geo_imit01 | value-based | QTRAN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-qtran-geo-imit01` | v1 | 08:42 09/12/26 | opp=heuristic13 | 0.870 | hard | 94/0/6 | 99.4/81.6 | 100% / kill 98.9% | 55.1 |
+| 46 | vdn_geo_b16_floor | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-geo-b16-floor` | v1 | 04:16 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.865 | easy | 92/0/8 | 95.0/65.6 | 100% / kill 90.7% | 55.1 |
+| 47 | vdn_geo_b16 | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-geo-b16` | v1 | 21:14 08/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.860 | hard | 90/8/2 | 56.1/48.2 | 100% / kill 53.4% | 55.1 |
+| 48 | maddpg_combat_selfplay_seed1 | policy-based | MADDPG | selfplay | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-selfplay-seed1` | v1 | 04:36 02/12/26 | budget=30/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, opp=selfplay, maddpg | 0.859 | hard | 92/0/8 | 84.7/61.3 | 100% / kill 97.8% | 55.0 |
+| 49 | qtran_floor_b16_league | value-based | QTRAN | league | TrgDinKai | `trgdinkai/value-qtran-floor-b16-league` | v1 | 11:51 09/12/26 | bs=16/4, opp=league | 0.851 | hard | 92/0/8 | 99.0/84.4 | 100% / kill 98.2% | 55.1 |
+| 50 | vdn_geo_imit01_b16_shaping | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-imit01-b16-shaping` | v1 | 09:48 09/12/26 | bs=16/4, opp=heuristic13 | 0.839 | easy | 90/0/10 | 98.7/79.6 | 100% / kill 98.1% | 55.1 |
+| 51 | mappo_heur13c | policy-based | MAPPO | heuristic13_curriculum | Viettran12 | `viettran12/policy-mappo-heur13c` | v1 | 15:13 07/12/26 | opp=heuristic13_curriculum | 0.830 | hard | 88/2/10 | 98.5/80.6 | 100% / kill 100.0% | 55.0 |
+| 52 | qtran_geo_imit005 | value-based | QTRAN | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-qtran-geo-imit005` | v1 | 08:43 09/12/26 | opp=heuristic13 | 0.826 | easy | 88/2/10 | 98.5/84.7 | 100% / kill 98.5% | 55.1 |
+| 53 | mappo_rand_combat_b3025 | policy-based | MAPPO | random | phongnguyen0301 | `phongnguyen0301/policy-mappo-rand-combat-b3025` | v1 | 06:37 02/12/26 | budget=30/25, dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.822 | hard | 88/0/12 | 98.6/81.0 | 100% / kill 100.0% | 55.0 |
+| 54 | qtran_aux_shaping | value-based | QTRAN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qtran-aux-shaping` | v1 | 14:07 10/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.818 | easy | 88/0/12 | 95.6/81.3 | 100% / kill 97.0% | 55.1 |
+| 55 | vdn_aux | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-aux` | v1 | 13:58 10/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.816 | hard | 88/0/12 | 92.8/80.9 | 100% / kill 95.9% | 55.1 |
+| 56 | vdn_geo_combo | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-combo` | v1 | 07:29 09/12/26 | opp=heuristic13 | 0.814 | hard | 88/0/12 | 99.0/89.1 | 100% / kill 98.3% | 55.1 |
+| 57 | mappo_heur_combat | policy-based | MAPPO | heuristic | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur-combat` | v1 | 11:46 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40, opp=heuristic | 0.790 | hard | 84/0/16 | 96.3/77.9 | 100% / kill 99.6% | 55.0 |
+| 58 | mappo_selfplay_steppen | policy-based | MAPPO | selfplay | Viettran12 | `viettran12/policy-mappo-selfplay-steppen` | v1 | 15:41 30/11/26 | step=-0.005, opp=selfplay | 0.783 | easy | 82/2/16 | 80.2/61.7 | 100% / kill 10.9% | 55.0 |
+| 59 | vdn_geo_imit005 | value-based | VDN | heuristic13 | Viettran12 | `viettran12/value-vdn-geo-imit005` | v1 | 08:39 09/12/26 | opp=heuristic13 | 0.771 | hard | 82/2/16 | 98.5/91.2 | 100% / kill 98.5% | 55.1 |
+| 60 | qtran_floor_b16_eps02 | value-based | QTRAN | heuristic13_curriculum | Viettran12 | `viettran12/value-qtran-floor-b16-eps02` | v1 | 12:46 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.749 | hard | 80/0/20 | 95.4/86.6 | 100% / kill 98.5% | 55.1 |
+| 61 | vdn_geo_combo_shaping | value-based | VDN | heuristic13 | linhkhanhtruong | `linhkhanhtruong/value-vdn-geo-combo-shaping` | v1 | 07:32 09/12/26 | opp=heuristic13 | 0.747 | hard | 80/0/20 | 98.2/91.3 | 100% / kill 98.7% | 55.1 |
+| 62 | mappo_rand_focus05 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-focus05` | v1 | 18:51 29/11/26 | focus=0.50 | 0.705 | hard | 74/0/26 | 96.3/83.1 | 100% / kill 100.0% | 55.0 |
+| 63 | mappo_heur13_combat | policy-based | MAPPO | heuristic13 | Viettran12 | `viettran12/policy-mappo-heur13-combat` | v1 | 09:08 07/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40, opp=heuristic13 | 0.701 | hard | 54/42/4 | 7.5/6.0 | 100% / kill 31.7% | 55.1 |
+| 64 | mappo_rand_nopen | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-nopen` | v1 | 16:39 29/11/26 | attack=0.00 | 0.695 | hard | 72/2/26 | 96.0/85.5 | 100% / kill 100.0% | 55.1 |
+| 65 | ippo_selfplay_step01_mask | policy-based | IPPO | selfplay | phongnguyen0301 | `phongnguyen0301/policy-ippo-selfplay-step01-mask` | v1 | 04:34 02/12/26 | step=-0.010, mask, opp=selfplay | 0.682 | easy | 68/8/24 | 54.4/48.3 | 100% / kill 10.8% | 55.0 |
+| 66 | mappo_selfplay_step01_hi | policy-based | MAPPO | selfplay | linhkhanhtruong | `linhkhanhtruong/policy-mappo-selfplay-step01-hi` | v1 | 09:28 01/12/26 | step=-0.010, init=yes, opp=selfplay | 0.628 | hard | 62/10/28 | 25.4/33.0 | 100% / kill 66.8% | 55.1 |
+| 67 | maddpg_combat_selfplay_b3520 | policy-based | MADDPG | selfplay | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-selfplay-b3520` | v1 | 10:16 02/12/26 | budget=35/20, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, opp=selfplay, maddpg | 0.612 | hard | 38/52/10 | 1.4/1.3 | 100% / kill 18.8% | 55.0 |
+| 68 | maddpg_combat_seed0 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-combat-seed0` | v1 | 20:03 01/12/26 | budget=25/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.607 | hard | 60/6/34 | 94.3/91.5 | 100% / kill 100.0% | 50.0 |
+| 69 | maddpg_combat_b3025_seed1 | policy-based | MADDPG | random | phongnguyen0301 | `phongnguyen0301/policy-maddpg-combat-b3025-seed1` | v1 | 00:07 02/12/26 | budget=30/25, dead=-0.2, step=-0.002, lr=2.5e-04, attack=0.00, mask, atk=0.40, appr=0.40, maddpg | 0.601 | easy | 60/4/36 | 90.2/85.2 | 100% / kill 100.0% | 55.0 |
+| 70 | qtran_geo_b16 | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-geo-b16` | v1 | 04:20 09/12/26 | bs=16/4, opp=heuristic13_curriculum | 0.598 | easy | 58/8/34 | 62.0/59.9 | 100% / kill 96.3% | 55.1 |
+| 71 | vdn_geo_replay_b32 | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-geo-replay-b32` | v1 | 21:18 08/12/26 | bs=32/4, opp=heuristic13_curriculum | 0.597 | easy | 36/52/12 | 2.3/1.7 | 100% / kill 69.6% | 55.1 |
+| 72 | ippo_selfplay_step005 | policy-based | IPPO | selfplay | Viettran12 | `viettran12/policy-ippo-selfplay-step005` | v1 | 13:34 30/11/26 | step=-0.005, opp=selfplay | 0.586 | easy | 60/0/40 | 86.8/80.8 | 100% / kill 98.7% | 55.0 |
+| 73 | ippo_heur13 | policy-based | IPPO | heuristic13 | TrgDinKai | `trgdinkai/policy-ippo-heur13` | v1 | 09:08 07/12/26 | opp=heuristic13 | 0.571 | hard | 30/58/12 | 4.4/5.8 | 100% / kill 15.0% | 55.0 |
+| 74 | mappo_heur13 | policy-based | MAPPO | heuristic13 | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur13` | v1 | 09:06 07/12/26 | opp=heuristic13 | 0.564 | easy | 40/34/26 | 12.3/4.2 | 100% / kill 8.1% | 55.0 |
+| 75 | vdn_nstep3 | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-nstep3` | v1 | 06:27 09/12/26 | opp=heuristic13_curriculum | 0.548 | hard | 16/80/4 | 1.2/0.9 | 100% / kill 8.5% | 55.1 |
+| 76 | mappo_heur2 | policy-based | MAPPO | heuristic2 | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur2` | v1 | 14:35 02/12/26 | opp=heuristic2 | 0.548 | hard | 22/68/10 | 3.2/3.1 | 100% / kill 19.1% | 55.0 |
+| 77 | mappo_heur2mix_combat | policy-based | MAPPO | heuristic2_mix | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur2mix-combat` | v1 | 16:02 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40, opp=heuristic2_mix | 0.537 | easy | 54/0/46 | 79.6/75.1 | 100% / kill 99.9% | 55.1 |
+| 78 | qmix_geo | value-based | QMIX | heuristic13_curriculum | Viettran12 | `viettran12/value-qmix-geo` | v1 | 11:34 08/12/26 | opp=heuristic13_curriculum | 0.517 | easy | 36/32/32 | 9.9/9.2 | 100% / kill 95.1% | 55.1 |
+| 79 | mappo_selfplay_default | policy-based | MAPPO | selfplay | Viettran12 | `viettran12/policy-mappo-selfplay-default` | v1 | 12:32 30/11/26 | opp=selfplay | 0.490 | easy | 14/70/16 | 1.4/3.3 | 100% / kill 77.7% | 55.0 |
+| 80 | qtran_geo_full | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-geo-full` | v1 | 09:13 08/12/26 | opp=heuristic13_curriculum | 0.484 | hard | 46/4/50 | 73.2/73.0 | 100% / kill 94.7% | 55.1 |
+| 81 | ippo_selfplay_default | policy-based | IPPO | selfplay | truongdinhduc06 | `truongdinhduc06/policy-ippo-selfplay-default` | v1 | 02:40 30/11/26 | opp=selfplay | 0.484 | hard | 4/88/8 | 0.1/0.2 | 100% / kill 10.6% | 55.0 |
+| 82 | mappo_rand | policy-based | MAPPO | random | TrgDinKai | `trgdinkai/policy-mappo-rand` | v1 | 16:35 29/11/26 | control | 0.472 | easy | 46/2/52 | 86.0/89.8 | 100% / kill 100.0% | 55.0 |
+| 83 | maddpg_heur | policy-based | MADDPG | heuristic | phongnguyen0301 | `phongnguyen0301/policy-maddpg-heur` | v1 | 01:22 05/12/26 | opp=heuristic, maddpg | 0.459 | hard | 0/90/10 | 0.0/1.2 | 0% / kill 0.0% | 55.1 |
+| 84 | qplex_combat | value-based | QPLEX | random | linhkhanhtruong | `linhkhanhtruong/value-qplex-combat` | v1 | 09:09 07/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.443 | easy | 0/86/14 | 0.0/1.1 | 0% / kill 0.0% | 55.1 |
+| 85 | qmix_rand_nopen | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-rand-nopen` | v1 | 07:15 01/12/26 | attack=0.00 | 0.439 | hard | 20/46/34 | 3.7/9.1 | 100% / kill 26.1% | 55.1 |
+| 86 | vdn_combat | value-based | VDN | random | phongnguyen0301 | `phongnguyen0301/value-vdn-combat` | v1 | 10:41 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.434 | easy | 0/84/16 | 0.0/1.6 | 0% / kill 0.0% | 55.1 |
+| 87 | qmix_scale81 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81` | v1 | 10:46 01/12/26 | scale=81 | 0.433 | hard | 8/68/24 | 1.7/4.8 | 100% / kill 8.2% | 55.1 |
+| 88 | mappo_rand_b2035 | policy-based | MAPPO | random | phongnguyen0301 | `phongnguyen0301/policy-mappo-rand-b2035` | v1 | 07:37 02/12/26 | budget=20/35 | 0.432 | hard | 42/0/58 | 88.5/92.4 | 100% / kill 100.0% | 55.0 |
+| 89 | coma_heur | policy-based | COMA | heuristic | phongnguyen0301 | `phongnguyen0301/policy-coma-heur` | v1 | 13:27 02/12/26 | opp=heuristic | 0.432 | hard | 0/84/16 | 0.0/4.3 | 0% / kill 0.0% | 55.0 |
+| 90 | mappo_selfplay_step01 | policy-based | MAPPO | selfplay | linhkhanhtruong | `linhkhanhtruong/policy-mappo-selfplay-step01` | v1 | 08:41 01/12/26 | step=-0.010, opp=selfplay | 0.426 | easy | 40/2/58 | 73.7/75.3 | 100% / kill 97.5% | 55.0 |
+| 91 | vdn_geo_replay | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-geo-replay` | v1 | 11:39 08/12/26 | opp=heuristic13_curriculum | 0.419 | easy | 4/72/24 | 0.6/1.9 | 100% / kill 82.0% | 55.1 |
+| 92 | qplex_geo | value-based | QPLEX | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qplex-geo` | v1 | 11:36 08/12/26 | opp=heuristic13_curriculum | 0.398 | easy | 4/68/28 | 0.7/6.4 | 88% / kill 2.8% | 55.1 |
+| 93 | qmix_scale81_step005 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-step005` | v1 | 11:54 01/12/26 | step=-0.005, scale=81 | 0.395 | hard | 0/76/24 | 0.0/8.8 | 0% / kill 0.0% | 55.1 |
+| 94 | qmix_scale81_fast | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-fast` | v1 | 18:04 01/12/26 | scale=81, lr=5.0e-04, bs=32/1 | 0.395 | hard | 0/76/24 | 0.0/9.2 | 0% / kill 0.0% | 55.1 |
+| 95 | coma_heur13 | policy-based | COMA | heuristic13 | linhkhanhtruong | `linhkhanhtruong/policy-coma-heur13` | v1 | 09:08 07/12/26 | opp=heuristic13 | 0.379 | easy | 6/58/36 | 2.8/4.2 | 100% / kill 19.2% | 55.0 |
+| 96 | maddpg_heur13 | policy-based | MADDPG | heuristic13 | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-heur13` | v1 | 15:17 07/12/26 | opp=heuristic13, maddpg | 0.376 | easy | 8/54/38 | 3.3/6.8 | 0% / kill 6.9% | 55.0 |
+| 97 | mappo_rand_adv005 | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-adv005` | v1 | 19:07 29/11/26 | adv=0.05 | 0.365 | hard | 0/70/30 | 0.0/14.7 | 0% / kill 0.0% | 55.0 |
+| 98 | vdn_geo_full | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-geo-full` | v2 | 08:39 08/12/26 | opp=heuristic13_curriculum | 0.357 | easy | 22/22/56 | 8.3/14.9 | 100% / kill 14.3% | 55.1 |
+| 99 | vdn_nstep3_te1 | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-nstep3-te1` | v1 | 07:37 09/12/26 | bs=8/1, opp=heuristic13_curriculum | 0.349 | easy | 14/36/50 | 3.2/10.0 | 100% / kill 97.5% | 55.1 |
+| 100 | ippo_rand | policy-based | IPPO | random | TrgDinKai | `trgdinkai/policy-ippo-rand-ippo` | v1 | 17:25 29/11/26 | control | 0.349 | easy | 32/0/68 | 87.3/94.5 | 100% / kill 100.0% | 55.0 |
+| 101 | mappo_rand_ehp02_nopen | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-ehp02-nopen` | v1 | 10:26 30/11/26 | ehp=0.20, attack=0.00 | 0.347 | hard | 30/4/66 | 85.4/94.4 | 100% / kill 100.0% | 55.0 |
+| 102 | ippo_selfplay_step01_hi | policy-based | IPPO | selfplay | linhkhanhtruong | `linhkhanhtruong/policy-ippo-selfplay-step01-hi` | v1 | 03:20 01/12/26 | step=-0.010, init=yes, opp=selfplay | 0.338 | hard | 28/4/68 | 43.9/45.9 | 100% / kill 92.9% | 55.0 |
+| 103 | qmix_heur13c | value-based | QMIX | heuristic13_curriculum | Viettran12 | `viettran12/value-qmix-heur13c` | v1 | 03:54 08/12/26 | opp=heuristic13_curriculum | 0.327 | easy | 0/58/42 | 0.4/5.9 | 100% / kill 9.6% | 55.1 |
+| 104 | maddpg_geo_full | policy-based | MADDPG | heuristic13_curriculum | Viettran12 | `viettran12/policy-maddpg-geo-full` | v2 | 09:15 08/12/26 | opp=heuristic13_curriculum, maddpg | 0.321 | easy | 10/40/50 | 1.3/20.4 | 100% / kill 41.7% | 55.1 |
+| 105 | vdn_scale81_eps | value-based | VDN | random | phongnguyen0301 | `phongnguyen0301/value-vdn-scale81-eps` | v1 | 07:25 02/12/26 | scale=81 | 0.317 | hard | 0/56/44 | 0.0/7.1 | 0% / kill 0.0% | 55.1 |
+| 106 | mappo_heur | policy-based | MAPPO | heuristic | phongnguyen0301 | `phongnguyen0301/policy-mappo-heur` | v1 | 11:48 02/12/26 | opp=heuristic | 0.304 | hard | 0/56/44 | 0.0/20.0 | 0% / kill 0.0% | 55.1 |
+| 107 | qmix_league_default | value-based | QMIX | league | linhkhanhtruong | `linhkhanhtruong/value-qmix-league-default` | v1 | 08:20 01/12/26 | opp=league | 0.302 | easy | 0/52/48 | 0.0/5.5 | 100% / kill 96.4% | 55.1 |
+| 108 | vdn_rand_ehp02 | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-rand-ehp02` | v1 | 05:07 01/12/26 | ehp=0.20 | 0.293 | easy | 2/48/50 | 1.0/16.3 | 56% / kill 32.4% | 55.1 |
+| 109 | qplex_rand_ehp02 | value-based | QPLEX | random | linhkhanhtruong | `linhkhanhtruong/value-qplex-rand-ehp02` | v1 | 05:29 01/12/26 | ehp=0.20 | 0.292 | hard | 2/48/50 | 0.2/16.5 | 98% / kill 19.8% | 55.1 |
+| 110 | qplex_heur | value-based | QPLEX | heuristic | phongnguyen0301 | `phongnguyen0301/value-qplex-heur` | v1 | 18:32 02/12/26 | opp=heuristic | 0.290 | hard | 4/44/52 | 1.1/18.6 | 100% / kill 26.9% | 55.1 |
+| 111 | qmix_scale81_selfplay | value-based | QMIX | selfplay | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-selfplay` | v1 | 12:59 01/12/26 | scale=81, opp=selfplay | 0.289 | easy | 6/40/54 | 0.2/19.1 | 0% / kill 0.0% | 55.1 |
+| 112 | vdn_fast | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-fast` | v1 | 15:48 01/12/26 | lr=5.0e-04, bs=32/1 | 0.289 | hard | 0/50/50 | 0.1/11.6 | 52% / kill 1.1% | 55.1 |
+| 113 | qmix_geo_full | value-based | QMIX | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qmix-geo-full` | v1 | 08:37 08/12/26 | opp=heuristic13_curriculum | 0.288 | easy | 0/48/52 | 1.8/5.9 | 100% / kill 95.7% | 55.1 |
+| 114 | qtran_rand | value-based | QTRAN | random | TrgDinKai | `trgdinkai/value-qtran-rand` | v1 | 00:44 30/11/26 | control | 0.284 | hard | 16/24/60 | 3.1/43.4 | 100% / kill 83.9% | 55.1 |
+| 115 | qmix_scale81_ehp02 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-ehp02` | v1 | 12:49 01/12/26 | scale=81, ehp=0.20 | 0.283 | easy | 10/32/58 | 0.3/25.5 | 0% / kill 0.0% | 55.1 |
+| 116 | qmix_scale81_nopen | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-scale81-nopen` | v1 | 11:44 01/12/26 | scale=81, attack=0.00 | 0.282 | easy | 14/20/66 | 23.0/33.4 | 46% / kill 1.0% | 55.1 |
+| 117 | qmix_heur | value-based | QMIX | heuristic | TrgDinKai | `trgdinkai/value-qmix-heur` | v1 | 09:09 07/12/26 | opp=heuristic | 0.279 | hard | 4/44/52 | 0.8/30.2 | 96% / kill 7.7% | 55.1 |
+| 118 | qplex_rand_focus05 | value-based | QPLEX | random | linhkhanhtruong | `linhkhanhtruong/value-qplex-rand-focus05` | v1 | 06:11 01/12/26 | focus=0.50 | 0.277 | easy | 0/50/50 | 0.0/23.3 | 44% / kill 4.5% | 55.1 |
+| 119 | mappo_rand_ehp02_step01 | policy-based | MAPPO | random | linhkhanhtruong | `linhkhanhtruong/policy-mappo-rand-ehp02-step01` | v1 | 01:45 01/12/26 | step=-0.010, ehp=0.20 | 0.275 | easy | 24/0/76 | 76.7/93.6 | 100% / kill 100.0% | 55.1 |
+| 120 | qplex_geo_full | value-based | QPLEX | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qplex-geo-full` | v1 | 08:41 08/12/26 | opp=heuristic13_curriculum | 0.265 | hard | 0/42/58 | 0.0/3.0 | 100% / kill 8.5% | 55.1 |
+| 121 | vdn_league_steppen | value-based | VDN | league | Viettran12 | `viettran12/value-vdn-league-steppen` | v1 | 05:38 30/11/26 | step=-0.005, opp=league | 0.259 | hard | 0/44/56 | 0.8/17.7 | 60% / kill 4.0% | 55.1 |
+| 122 | qmix_rand_nopen_step01 | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-rand-nopen-step01` | v1 | 08:30 02/12/26 | step=-0.010, attack=0.00 | 0.255 | easy | 10/28/62 | 7.7/44.8 | 100% / kill 98.4% | 55.1 |
+| 123 | qmix_rand | value-based | QMIX | random | Viettran12 | `viettran12/value-qmix-rand-qmix` | v1 | 00:16 30/11/26 | control | 0.252 | easy | 0/40/60 | 0.1/8.0 | 100% / kill 99.5% | 55.1 |
+| 124 | mappo_rand_focus05_nopen | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-focus05-nopen` | v1 | 01:35 30/11/26 | focus=0.50, attack=0.00 | 0.251 | hard | 20/2/78 | 80.4/97.4 | 100% / kill 100.0% | 55.0 |
+| 125 | vdn_heur13c | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-heur13c` | v1 | 23:45 07/12/26 | opp=heuristic13_curriculum | 0.250 | hard | 4/34/62 | 2.4/20.6 | 96% / kill 5.7% | 55.1 |
+| 126 | vdn_league_default | value-based | VDN | league | TrgDinKai | `trgdinkai/value-vdn-league-default` | v1 | 04:33 30/11/26 | opp=league | 0.247 | hard | 0/44/56 | 0.0/29.5 | 0% / kill 0.0% | 55.1 |
+| 127 | vdn_heur | value-based | VDN | heuristic | Viettran12 | `viettran12/value-vdn-heur` | v1 | 04:48 07/12/26 | opp=heuristic | 0.245 | hard | 0/40/60 | 1.1/15.6 | 98% / kill 5.7% | 55.1 |
+| 128 | qmix_double_scale81 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-double-scale81` | v1 | 20:28 01/12/26 | scale=81, dq | 0.240 | easy | 0/40/60 | 0.0/20.0 | 0% / kill 0.1% | 55.1 |
+| 129 | qmix_rand_ehp02 | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-rand-ehp02` | v1 | 06:33 01/12/26 | ehp=0.20 | 0.237 | hard | 0/36/64 | 0.0/6.8 | 0% / kill 0.0% | 55.1 |
+| 130 | vdn_scale81_fast | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-scale81-fast` | v1 | 16:58 01/12/26 | scale=81, lr=5.0e-04, bs=32/1 | 0.232 | hard | 2/36/62 | 0.1/28.0 | 50% / kill 3.2% | 55.1 |
+| 131 | vdn_selfplay_default | value-based | VDN | selfplay | TrgDinKai | `trgdinkai/value-vdn-selfplay-default` | v1 | 12:35 30/11/26 | opp=selfplay | 0.220 | hard | 0/34/66 | 0.0/16.1 | 0% / kill 0.0% | 55.1 |
+| 132 | maddpg_geo | policy-based | MADDPG | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/policy-maddpg-geo` | v1 | 11:37 08/12/26 | opp=heuristic13_curriculum, maddpg | 0.216 | hard | 0/34/66 | 0.0/20.3 | 36% / kill 1.6% | 55.1 |
+| 133 | mappo_rand_b3025 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-b3025` | v1 | 20:49 29/11/26 | budget=30/25 | 0.214 | hard | 16/0/84 | 83.7/97.8 | 100% / kill 100.0% | 55.1 |
+| 134 | vdn_scale81 | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-scale81` | v1 | 10:32 01/12/26 | scale=81 | 0.210 | hard | 0/38/62 | 0.1/42.4 | 100% / kill 24.5% | 55.1 |
+| 135 | coma_rand | policy-based | COMA | random | truongdinhduc06 | `truongdinhduc06/policy-coma-rand` | v1 | 20:24 29/11/26 | control | 0.206 | easy | 14/2/84 | 63.7/77.9 | 100% / kill 95.7% | 55.0 |
+| 136 | ippo_rand_nopen | policy-based | IPPO | random | TrgDinKai | `trgdinkai/policy-ippo-rand-nopen` | v1 | 02:03 30/11/26 | attack=0.00 | 0.202 | easy | 14/2/84 | 77.7/96.0 | 100% / kill 100.0% | 55.1 |
+| 137 | mappo_rand_dead05 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-dead05` | v1 | 17:26 29/11/26 | dead=-0.5 | 0.195 | easy | 14/0/86 | 80.9/97.7 | 100% / kill 100.0% | 55.0 |
+| 138 | vdn_bigreplay | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-bigreplay` | v1 | 12:01 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.194 | hard | 14/4/82 | 61.7/95.9 | 100% / kill 98.1% | 55.1 |
+| 139 | qtran_featq | value-based | QTRAN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qtran-featq` | v1 | 04:47 09/12/26 | opp=heuristic13_curriculum | 0.193 | easy | 0/30/70 | 9.7/36.6 | 0% / kill 0.0% | 55.1 |
+| 140 | mappo_rand_hi | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-hi` | v1 | 19:20 29/11/26 | init=yes | 0.192 | hard | 14/0/86 | 77.6/97.4 | 100% / kill 100.0% | 55.0 |
+| 141 | qtran_heur13 | value-based | QTRAN | heuristic13 | TrgDinKai | `trgdinkai/value-qtran-heur13` | v1 | 22:32 07/12/26 | opp=heuristic13 | 0.156 | easy | 6/10/84 | 41.5/73.6 | 100% / kill 96.6% | 55.1 |
+| 142 | qplex_heur13 | value-based | QPLEX | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-qplex-heur13` | v1 | 22:31 07/12/26 | opp=heuristic13 | 0.144 | easy | 2/20/78 | 0.2/52.5 | 98% / kill 14.7% | 55.1 |
+| 143 | coma_league_default | policy-based | COMA | league | Viettran12 | `viettran12/policy-coma-league-default` | v1 | 03:04 30/11/26 | opp=league | 0.126 | easy | 8/2/90 | 25.5/71.7 | 100% / kill 100.0% | 55.1 |
+| 144 | qtran_aux_b24 | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-aux-b24` | v1 | 14:03 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.126 | easy | 6/2/92 | 65.8/96.1 | 100% / kill 96.0% | 55.1 |
+| 145 | mappo_rand_nopen_dead15 | policy-based | MAPPO | random | truongdinhduc06 | `truongdinhduc06/policy-mappo-rand-nopen-dead15` | v1 | 01:40 30/11/26 | dead=-1.5, attack=0.00 | 0.122 | hard | 6/0/94 | 73.7/99.3 | 100% / kill 100.0% | 55.0 |
+| 146 | vdn_scale81_step005 | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-scale81-step005` | v1 | 14:04 01/12/26 | step=-0.005, scale=81 | 0.118 | easy | 0/20/80 | 0.3/62.3 | 100% / kill 35.7% | 55.1 |
+| 147 | vdn_heur2 | value-based | VDN | heuristic2 | phongnguyen0301 | `phongnguyen0301/value-vdn-heur2` | v1 | 15:41 02/12/26 | opp=heuristic2 | 0.108 | hard | 6/0/94 | 7.5/47.4 | 88% / kill 7.7% | 55.1 |
+| 148 | qtran_heur | value-based | QTRAN | heuristic | phongnguyen0301 | `phongnguyen0301/value-qtran-heur` | v1 | 01:19 05/12/26 | opp=heuristic | 0.105 | easy | 2/6/92 | 11.5/46.2 | 100% / kill 81.7% | 55.1 |
+| 149 | qtran_selfplay_default | value-based | QTRAN | selfplay | linhkhanhtruong | `linhkhanhtruong/value-qtran-selfplay-default` | v1 | 02:51 01/12/26 | opp=selfplay | 0.095 | easy | 0/10/90 | 28.1/73.5 | 100% / kill 94.7% | 55.1 |
+| 150 | coma_selfplay_default | policy-based | COMA | selfplay | TrgDinKai | `trgdinkai/policy-coma-selfplay-default` | v1 | 04:26 30/11/26 | opp=selfplay | 0.093 | easy | 2/0/98 | 54.3/77.7 | 100% / kill 95.5% | 55.0 |
+| 151 | ippo_league_default | policy-based | IPPO | league | truongdinhduc06 | `truongdinhduc06/policy-ippo-league-default` | v1 | 02:44 30/11/26 | opp=league | 0.089 | easy | 2/0/98 | 71.6/98.7 | 100% / kill 100.0% | 55.0 |
+| 152 | vdn_featq_floor | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-featq-floor` | v1 | 05:24 09/12/26 | opp=heuristic13_curriculum | 0.077 | easy | 0/0/100 | 49.4/72.7 | 100% / kill 52.1% | 55.1 |
+| 153 | qplex_league_default | value-based | QPLEX | league | TrgDinKai | `trgdinkai/value-qplex-league-default` | v1 | 16:40 30/11/26 | opp=league | 0.076 | easy | 0/12/88 | 0.6/72.7 | 100% / kill 71.0% | 55.1 |
+| 154 | vdn_heur13 | value-based | VDN | heuristic13 | phongnguyen0301 | `phongnguyen0301/value-vdn-heur13` | v1 | 09:09 07/12/26 | opp=heuristic13 | 0.071 | easy | 0/2/98 | 50.1/87.1 | 96% / kill 7.3% | 55.1 |
+| 155 | mappo_rand_nopen_adv005 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-nopen-adv005` | v1 | 02:01 30/11/26 | adv=0.05, attack=0.00 | 0.068 | easy | 2/0/98 | 51.5/99.1 | 100% / kill 100.0% | 55.1 |
+| 156 | vdn_featq | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-featq` | v1 | 22:44 08/12/26 | opp=heuristic13_curriculum | 0.064 | easy | 0/0/100 | 42.1/78.1 | 100% / kill 43.3% | 55.1 |
+| 157 | vdn_featq_shaping | value-based | VDN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-vdn-featq-shaping` | v1 | 04:45 09/12/26 | opp=heuristic13_curriculum | 0.061 | easy | 0/0/100 | 46.1/85.1 | 100% / kill 42.6% | 55.1 |
+| 158 | mappo_rand_ehp02_b2035 | policy-based | MAPPO | random | linhkhanhtruong | `linhkhanhtruong/policy-mappo-rand-ehp02-b2035` | v1 | 09:40 01/12/26 | budget=20/35, ehp=0.20 | 0.059 | hard | 0/0/100 | 58.9/100.0 | 100% / kill 100.0% | 55.1 |
+| 159 | ippo_heur | policy-based | IPPO | heuristic | phongnguyen0301 | `phongnguyen0301/policy-ippo-heur` | v1 | 13:24 02/12/26 | opp=heuristic | 0.059 | easy | 0/6/94 | 0.0/65.2 | 0% / kill 0.0% | 55.0 |
+| 160 | vdn_featq_nstep3 | value-based | VDN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-vdn-featq-nstep3` | v1 | 05:10 09/12/26 | opp=heuristic13_curriculum | 0.055 | hard | 0/0/100 | 36.9/82.0 | 100% / kill 41.1% | 55.1 |
+| 161 | mappo_rand_ehp01 | policy-based | MAPPO | random | TrgDinKai | `trgdinkai/policy-mappo-rand-ehp01` | v1 | 01:47 30/11/26 | ehp=0.10 | 0.051 | hard | 0/0/100 | 51.2/100.0 | 100% / kill 100.0% | 55.1 |
+| 162 | mappo_league_default | policy-based | MAPPO | league | TrgDinKai | `trgdinkai/policy-mappo-league-default` | v1 | 12:33 30/11/26 | opp=league | 0.049 | hard | 2/0/98 | 29.8/96.5 | 100% / kill 100.0% | 55.0 |
+| 163 | qplex_rand | value-based | QPLEX | random | truongdinhduc06 | `truongdinhduc06/value-qplex-rand` | v1 | 00:31 30/11/26 | control | 0.047 | easy | 0/2/98 | 36.7/98.0 | 100% / kill 94.0% | 55.1 |
+| 164 | qmix_heur13 | value-based | QMIX | heuristic13 | Viettran12 | `viettran12/value-qmix-heur13` | v1 | 10:09 07/12/26 | opp=heuristic13 | 0.036 | easy | 0/0/100 | 35.4/99.7 | 100% / kill 48.8% | 55.1 |
+| 165 | qtran_rand_ehp02 | value-based | QTRAN | random | linhkhanhtruong | `linhkhanhtruong/value-qtran-rand-ehp02` | v1 | 07:38 01/12/26 | ehp=0.20 | 0.034 | easy | 0/4/96 | 2.1/84.2 | 100% / kill 36.6% | 55.1 |
+| 166 | qmix_fast | value-based | QMIX | random | linhkhanhtruong | `linhkhanhtruong/value-qmix-fast` | v1 | 16:54 01/12/26 | lr=5.0e-04, bs=32/1 | 0.033 | easy | 0/4/96 | 0.3/83.2 | 100% / kill 19.2% | 55.1 |
+| 167 | mappo_rand_focus02 | policy-based | MAPPO | random | Viettran12 | `viettran12/policy-mappo-rand-focus02` | v1 | 03:48 30/11/26 | focus=0.20 | 0.032 | hard | 0/0/100 | 32.3/100.0 | 100% / kill 100.0% | 55.0 |
+| 168 | vdn_aux_b24 | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-aux-b24` | v1 | 14:02 10/12/26 | bs=24/4, opp=heuristic13_curriculum | 0.030 | easy | 0/0/100 | 29.5/99.1 | 100% / kill 92.8% | 55.1 |
+| 169 | vdn_rand | value-based | VDN | random | TrgDinKai | `trgdinkai/value-vdn-rand` | v1 | 20:51 29/11/26 | control | 0.029 | hard | 0/0/100 | 29.3/100.0 | 98% / kill 54.7% | 55.1 |
+| 170 | qtran_league_default | value-based | QTRAN | league | linhkhanhtruong | `linhkhanhtruong/value-qtran-league-default` | v1 | 04:02 01/12/26 | opp=league | 0.025 | hard | 0/0/100 | 24.6/99.9 | 100% / kill 98.0% | 55.1 |
+| 171 | qmix_selfplay_default | value-based | QMIX | selfplay | TrgDinKai | `trgdinkai/value-qmix-selfplay-default` | v1 | 13:37 30/11/26 | opp=selfplay | 0.015 | easy | 0/0/100 | 15.5/100.0 | 100% / kill 85.1% | 55.1 |
+| 172 | vdn_double_scale81 | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-double-scale81` | v1 | 19:06 01/12/26 | scale=81, dq | 0.015 | hard | 0/0/100 | 14.7/100.0 | 100% / kill 82.3% | 55.1 |
+| 173 | vdn_rand_nopen | value-based | VDN | random | linhkhanhtruong | `linhkhanhtruong/value-vdn-rand-nopen` | v1 | 04:23 01/12/26 | attack=0.00 | 0.010 | easy | 0/0/100 | 9.7/100.0 | 100% / kill 78.5% | 55.1 |
+| 174 | qmix_heur2 | value-based | QMIX | heuristic2 | phongnguyen0301 | `phongnguyen0301/value-qmix-heur2` | v1 | 18:02 02/12/26 | opp=heuristic2 | 0.007 | hard | 0/0/100 | 3.9/96.5 | 48% / kill 2.6% | 55.1 |
+| 175 | maddpg_rand | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-rand` | v1 | 14:09 01/12/26 | maddpg | 0.006 | hard | 0/0/100 | 0.0/94.2 | 0% / kill 0.0% | 55.1 |
+| 176 | qplex_selfplay_default | value-based | QPLEX | selfplay | TrgDinKai | `trgdinkai/value-qplex-selfplay-default` | v1 | 15:41 30/11/26 | opp=selfplay | 0.005 | easy | 0/0/100 | 5.1/100.0 | 0% / kill 0.0% | 55.1 |
+| 177 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
+| 178 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
+| 179 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
 
 ## Pending / running / failed
 
 | tag | family | algo | opp | account | kernel | ver | status | source | error |
 |---|---|---|---|---|---|---|---|---|---|
-| vdn_aux | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-aux` | - | running | - |  |
-| qtran_aux | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-aux` | - | running | - |  |
-| vdn_aux_b24 | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-aux-b24` | - | running | - |  |
-| qtran_aux_b24 | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-aux-b24` | - | running | - |  |
-| qtran_aux_shaping | value-based | QTRAN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-qtran-aux-shaping` | - | running | - |  |
+| mappo_v19 | policy-based | MAPPO | v19 | Viettran12 | `viettran12/policy-mappo-v19` | - | running | - |  |
+| mappo_v19mix | policy-based | MAPPO | v19_mix | TrgDinKai | `trgdinkai/policy-mappo-v19mix` | - | running | - |  |
+| ippo_v19 | policy-based | IPPO | v19 | phongnguyen0301 | `phongnguyen0301/policy-ippo-v19` | - | running | - |  |
+| ippo_v19mix | policy-based | IPPO | v19_mix | Viettran12 | `viettran12/policy-ippo-v19mix` | - | running | - |  |
 
 ## Details
 
@@ -933,6 +937,51 @@ Config: MAPPO v13 curriculum, imitation 0.2 (floor 0.02), `SURVIVOR_TRADE_WEIGHT
 - Reward shaping kiểu v19 **không cải thiện MAPPO** của ta — hợp với nhận xét trước đó: teacher imitation đã cung cấp tín hiệu tốt hơn shaping thủ công.
 - Chờ `mappo_survival_v13` và các run aux/value để hoàn tất vòng 36–37.
 - Vòng 37 (aux return head) là hướng port đúng còn lại; n-step/replay/shaping đều đã bị loại.
+
+### qtran_aux — QTRAN + per-action auxiliary return head + floors + batch 16
+
+family: value-based · algorithm: QTRAN  
+protocol: valid (baseline-free training)  
+opponent: heuristic13_curriculum  
+account: phongnguyen0301 · kernel: `phongnguyen0301/value-qtran-aux` · version: v1  
+pulled: 14:00 10/12/26  
+config: `{"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.0, "STEP_REWARD": 0.0, "REWARD_SCALE": 1.0, "DOUBLE_Q": false, "VDN_LR": 0.0002, "VDN_BATCH": 16, "VDN_TRAIN_EVERY": 4, "VDN_WARMUP": 64, "VDN_REPLAY": 512, "EPS_END": 0.05, "EPS_DECAY_STEPS": 50000, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "ENEMY_HP_SHAPING": 0.0, "ADV_SHAPING": 0.0, "FOCUS_SHAPING": 0.0, "ATTACK_PENALTY": -0.02, "ACTION_MASK": false, "ATK_REWARD": 0.2, "APPROACH_COEF": 0.05, "BASE_KL_COEF": 0.0, "QTRAN_OPT_WEIGHT": 1.0, "QTRAN_NOPT_WEIGHT": 0.1, "OPPONENT_MODE": "heuristic13_curriculum", "SNAPSHOT_EVERY": 5, "SELFPLAY_START": 2, "POOL_SIZE": 5, "RANDOM_MIX": 0.2, "INIT_HARD_FROM_EASY": false, "INIT_FROM_BASE": false, "CRITIC_MODE": "global", "VALUE_ALGO": "qtran", "DETERMINISTIC_EVAL": false, "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "GEO_DECAY_FRAC": 1.0, "ENGAGEMENT_REPLAY": false, "SURVIVOR_TRADE_WEIGHT": 0.0, "OUTCOME_BONUS": 0.0, "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08, "FEATURE_Q": false, "NSTEP": 1, "DUELING_Q": false, "GEO_RANK_MIN_VISIBLE": 0.0, "GEO_RANK_MIN_HIDDEN": 0.0, "HP_SWING_WEIGHT": 0.0, "LR_END": 0.0, "AUX_LOSS_WEIGHT": 0.2}`  
+training: 55.1 min  
+S_B(hard policy) = 0.9341 · S_B(easy→hard policy) = 0.9285
+
+| experiment | opponent | ep | W | D | L | kill % | death % | K/D | len |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| easy_to_easy | random | 20 | 100 | 0 | 0 | 97.53 | 0.00 | 1580.00 | 481 |
+| easy_to_easy | base_policy | 20 | 100 | 0 | 0 | 98.02 | 52.41 | 1.87 | 249 |
+| hard_to_hard | random | 50 | 100 | 0 | 0 | 98.52 | 0.00 | 3990.00 | 405 |
+| hard_to_hard | base_policy | 50 | 100 | 0 | 0 | 98.81 | 64.72 | 1.53 | 236 |
+| easy_to_hard | random | 50 | 100 | 0 | 0 | 96.64 | 0.00 | 3914.00 | 496 |
+| easy_to_hard | base_policy | 50 | 98 | 0 | 2 | 97.04 | 52.57 | 1.85 | 312 |
+
+# vdn_qtran_aux — QTRAN + aux return head per-action (valid)
+
+Config: QTRAN + floors 0.02/0.08, batch 16, aux loss 0.2 (aux target 1-bước). S_B = **0.934** (hard 0.934 / transfer 0.928).
+
+## Kết quả
+- Hard vs base: **win 100%**, kill 98.8%, death 64.7%, 236 bước → 0.934.
+- Easy vs base: win 100%, kill 98.0%, death 52.4% → 0.948.
+- Transfer vs base: **win 98%**, kill 97.0%, death 52.6% → 0.928.
+- Vs random: 100% thắng.
+
+## Đánh giá
+| QTRAN | hard | transfer |
+|---|---:|---:|
+| **qtran_floor_b16** (kỷ lục) | **0.976** | **0.944** |
+| **qtran_aux** | 0.934 | 0.928 |
+| qtran_rankcond_b16 | 0.925 | 0.918 |
+
+- Aux head sát kỷ lục (0.934/0.928 vs 0.976/0.944) và **thắng 100% ở hard**, nhưng không vượt.
+- Chênh lệch chủ yếu ở death hard (64.7% vs 13.5% của bản kỷ lục) — bản kỷ lục giữ quân tốt hơn hẳn.
+- Như với VDN: aux target 1-bước không tạo tín hiệu mới đủ mạnh; v19 dùng aux n-step.
+
+## Kết luận tạm
+- Aux head **an toàn** (không phá như n-step) nhưng **không cải thiện**.
+- Hai run còn lại của vòng: `vdn_aux_b24`, `vdn_qtran_aux_b24` (scale replay lớn), `vdn_qtran_aux_shaping` (aux + shaping) — nếu vẫn dưới 0.976 thì chốt: v19 không port được.
 
 ### qtran_geo_floor — QTRAN + guidance decaying to floors 0.02/0.08
 
@@ -2568,6 +2617,73 @@ Config: combat preset (`ACTION_MASK`, `ATK_REWARD=0.4`, `DEAD_PENALTY=-0.2`, `ST
 ## Kết luận
 - Giữ `mappo_rand_combat` (25/30) = 0.940 làm cấu hình MAPPO tốt nhất.
 - Không thêm biến thể budget cho MAPPO combat.
+
+### qtran_aux_shaping — QTRAN aux head + floors + survivor/outcome/HP-swing + batch 16
+
+family: value-based · algorithm: QTRAN  
+protocol: valid (baseline-free training)  
+opponent: heuristic13_curriculum  
+account: linhkhanhtruong · kernel: `linhkhanhtruong/value-qtran-aux-shaping` · version: v1  
+pulled: 14:07 10/12/26  
+config: `{"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.0, "STEP_REWARD": 0.0, "REWARD_SCALE": 1.0, "DOUBLE_Q": false, "VDN_LR": 0.0002, "VDN_BATCH": 16, "VDN_TRAIN_EVERY": 4, "VDN_WARMUP": 64, "VDN_REPLAY": 512, "EPS_END": 0.05, "EPS_DECAY_STEPS": 50000, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "ENEMY_HP_SHAPING": 0.0, "ADV_SHAPING": 0.0, "FOCUS_SHAPING": 0.0, "ATTACK_PENALTY": -0.02, "ACTION_MASK": false, "ATK_REWARD": 0.2, "APPROACH_COEF": 0.05, "BASE_KL_COEF": 0.0, "QTRAN_OPT_WEIGHT": 1.0, "QTRAN_NOPT_WEIGHT": 0.1, "OPPONENT_MODE": "heuristic13_curriculum", "SNAPSHOT_EVERY": 5, "SELFPLAY_START": 2, "POOL_SIZE": 5, "RANDOM_MIX": 0.2, "INIT_HARD_FROM_EASY": false, "INIT_FROM_BASE": false, "CRITIC_MODE": "global", "VALUE_ALGO": "qtran", "DETERMINISTIC_EVAL": false, "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "GEO_DECAY_FRAC": 1.0, "ENGAGEMENT_REPLAY": false, "SURVIVOR_TRADE_WEIGHT": 2.0, "OUTCOME_BONUS": 0.6, "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08, "FEATURE_Q": false, "NSTEP": 1, "DUELING_Q": false, "GEO_RANK_MIN_VISIBLE": 0.0, "GEO_RANK_MIN_HIDDEN": 0.0, "HP_SWING_WEIGHT": 0.8, "LR_END": 0.0, "AUX_LOSS_WEIGHT": 0.2}`  
+training: 55.1 min  
+S_B(hard policy) = 0.6660 · S_B(easy→hard policy) = 0.8184
+
+| experiment | opponent | ep | W | D | L | kill % | death % | K/D | len |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| easy_to_easy | random | 20 | 100 | 0 | 0 | 98.33 | 0.00 | 1593.00 | 423 |
+| easy_to_easy | base_policy | 20 | 95 | 0 | 5 | 98.89 | 80.62 | 1.23 | 250 |
+| hard_to_hard | random | 50 | 100 | 0 | 0 | 96.96 | 0.00 | 3927.00 | 474 |
+| hard_to_hard | base_policy | 50 | 70 | 0 | 30 | 94.22 | 88.17 | 1.07 | 314 |
+| easy_to_hard | random | 50 | 100 | 0 | 0 | 97.78 | 0.10 | 990.00 | 477 |
+| easy_to_hard | base_policy | 50 | 88 | 0 | 12 | 95.63 | 81.26 | 1.18 | 330 |
+
+*Chờ Claude phân tích (analysis queue).*
+
+### vdn_aux — VDN + per-action auxiliary return head + floors + batch 16
+
+family: value-based · algorithm: VDN  
+protocol: valid (baseline-free training)  
+opponent: heuristic13_curriculum  
+account: linhkhanhtruong · kernel: `linhkhanhtruong/value-vdn-aux` · version: v1  
+pulled: 13:58 10/12/26  
+config: `{"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.0, "STEP_REWARD": 0.0, "REWARD_SCALE": 1.0, "DOUBLE_Q": false, "VDN_LR": 0.0002, "VDN_BATCH": 16, "VDN_TRAIN_EVERY": 4, "VDN_WARMUP": 64, "VDN_REPLAY": 512, "EPS_END": 0.05, "EPS_DECAY_STEPS": 50000, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "ENEMY_HP_SHAPING": 0.0, "ADV_SHAPING": 0.0, "FOCUS_SHAPING": 0.0, "ATTACK_PENALTY": -0.02, "ACTION_MASK": false, "ATK_REWARD": 0.2, "APPROACH_COEF": 0.05, "BASE_KL_COEF": 0.0, "QTRAN_OPT_WEIGHT": 1.0, "QTRAN_NOPT_WEIGHT": 0.1, "OPPONENT_MODE": "heuristic13_curriculum", "SNAPSHOT_EVERY": 5, "SELFPLAY_START": 2, "POOL_SIZE": 5, "RANDOM_MIX": 0.2, "INIT_HARD_FROM_EASY": false, "INIT_FROM_BASE": false, "CRITIC_MODE": "global", "VALUE_ALGO": "vdn", "DETERMINISTIC_EVAL": false, "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "GEO_DECAY_FRAC": 1.0, "ENGAGEMENT_REPLAY": false, "SURVIVOR_TRADE_WEIGHT": 0.0, "OUTCOME_BONUS": 0.0, "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08, "FEATURE_Q": false, "NSTEP": 1, "DUELING_Q": false, "GEO_RANK_MIN_VISIBLE": 0.0, "GEO_RANK_MIN_HIDDEN": 0.0, "HP_SWING_WEIGHT": 0.0, "LR_END": 0.0, "AUX_LOSS_WEIGHT": 0.2}`  
+training: 55.1 min  
+S_B(hard policy) = 0.8159 · S_B(easy→hard policy) = 0.7552
+
+| experiment | opponent | ep | W | D | L | kill % | death % | K/D | len |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| easy_to_easy | random | 20 | 100 | 0 | 0 | 96.67 | 0.00 | 1566.00 | 492 |
+| easy_to_easy | base_policy | 20 | 100 | 0 | 0 | 93.64 | 58.89 | 1.59 | 461 |
+| hard_to_hard | random | 50 | 100 | 0 | 0 | 95.88 | 0.00 | 3883.00 | 495 |
+| hard_to_hard | base_policy | 50 | 88 | 0 | 12 | 92.84 | 80.94 | 1.15 | 362 |
+| easy_to_hard | random | 50 | 100 | 0 | 0 | 96.52 | 0.07 | 1303.00 | 475 |
+| easy_to_hard | base_policy | 50 | 80 | 0 | 20 | 86.52 | 71.28 | 1.21 | 417 |
+
+# vdn_aux — VDN + aux return head per-action (valid)
+
+Config: VDN + floors 0.02/0.08, batch 16, n-step 1, **`AUX_LOSS_WEIGHT=0.2`** (aux head dự đoán return của action được chọn). S_B = **0.816** (hard 0.816 / transfer 0.755).
+
+## Kết quả
+- Hard vs base: win 88%, thua 12%, kill 92.8%, death 80.9%, 362 bước → 0.816.
+- Easy vs base: **win 100%**, kill 93.6%, death 58.9% → 0.888.
+- Transfer vs base: win 80%, kill 86.5%, death 71.3% → 0.755.
+- Vs random: 100% thắng.
+
+## Đánh giá
+| VDN | hard | transfer |
+|---|---:|---:|
+| **vdn_geo** (không aux) | **0.939** | 0.353 |
+| **vdn_geo_imit01** (không aux) | **0.939** | **0.767** |
+| **vdn_aux** | 0.816 | 0.755 |
+
+- Aux head **không cải thiện hard** (0.939 → 0.816), transfer gần ngang bản tốt nhất (0.755 vs 0.767).
+- Có thể do ta dùng **aux target 1-bước**, trong khi v19 dùng **aux target n-step (γ riêng)**; thiếu phần n-step thì aux chỉ là bản sao Q head, thêm nhiễu.
+- Death vẫn cao (71–81%) — lối đánh đổi quân.
+
+## Kết luận tạm
+- Aux head một mình chưa đủ; nếu muốn đúng công thức v19 phải ghép **aux n-step + n-step Q** cùng lúc — nhưng n-step Q đã được chứng minh phá pipeline của ta (0.194–0.938 ở các lần trước).
+- Chờ `qtran_aux`, `*_aux_b24`, `qtran_aux_shaping` để xác nhận aux không hiệu quả với mọi mixer.
 
 ### vdn_geo_combo — VDN + guidance floors + v13-only opponent (combo of both levers)
 
@@ -6185,6 +6301,28 @@ Config: `CRITIC_MODE=coma`, `OPPONENT_MODE=league`, `RANDOM_MIX=0.2`, `BASE_MIX_
 ## Đề xuất
 - Không queue thêm COMA self-play/league. Kết luận: COMA chỉ từng hiệu quả khi có base-init (đã bị cấm); trong protocol hiện tại nên loại.
 
+### qtran_aux_b24 — QTRAN aux head + floors + batch 24 + replay 4096 (v19 scale, n-step 1)
+
+family: value-based · algorithm: QTRAN  
+protocol: valid (baseline-free training)  
+opponent: heuristic13_curriculum  
+account: TrgDinKai · kernel: `trgdinkai/value-qtran-aux-b24` · version: v1  
+pulled: 14:03 10/12/26  
+config: `{"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.0, "STEP_REWARD": 0.0, "REWARD_SCALE": 1.0, "DOUBLE_Q": false, "VDN_LR": 0.0002, "VDN_BATCH": 24, "VDN_TRAIN_EVERY": 4, "VDN_WARMUP": 64, "VDN_REPLAY": 4096, "EPS_END": 0.05, "EPS_DECAY_STEPS": 50000, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "ENEMY_HP_SHAPING": 0.0, "ADV_SHAPING": 0.0, "FOCUS_SHAPING": 0.0, "ATTACK_PENALTY": -0.02, "ACTION_MASK": false, "ATK_REWARD": 0.2, "APPROACH_COEF": 0.05, "BASE_KL_COEF": 0.0, "QTRAN_OPT_WEIGHT": 1.0, "QTRAN_NOPT_WEIGHT": 0.1, "OPPONENT_MODE": "heuristic13_curriculum", "SNAPSHOT_EVERY": 5, "SELFPLAY_START": 2, "POOL_SIZE": 5, "RANDOM_MIX": 0.2, "INIT_HARD_FROM_EASY": false, "INIT_FROM_BASE": false, "CRITIC_MODE": "global", "VALUE_ALGO": "qtran", "DETERMINISTIC_EVAL": false, "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "GEO_DECAY_FRAC": 1.0, "ENGAGEMENT_REPLAY": false, "SURVIVOR_TRADE_WEIGHT": 0.0, "OUTCOME_BONUS": 0.0, "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08, "FEATURE_Q": false, "NSTEP": 1, "DUELING_Q": false, "GEO_RANK_MIN_VISIBLE": 0.0, "GEO_RANK_MIN_HIDDEN": 0.0, "HP_SWING_WEIGHT": 0.0, "LR_END": 0.0, "AUX_LOSS_WEIGHT": 0.2}`  
+training: 55.1 min  
+S_B(hard policy) = 0.0781 · S_B(easy→hard policy) = 0.1256
+
+| experiment | opponent | ep | W | D | L | kill % | death % | K/D | len |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| easy_to_easy | random | 20 | 100 | 0 | 0 | 98.33 | 0.00 | 1593.00 | 410 |
+| easy_to_easy | base_policy | 20 | 0 | 0 | 100 | 69.14 | 99.26 | 0.70 | 146 |
+| hard_to_hard | random | 50 | 100 | 0 | 0 | 96.05 | 0.00 | 3890.00 | 500 |
+| hard_to_hard | base_policy | 50 | 2 | 0 | 98 | 62.00 | 99.88 | 0.62 | 58 |
+| easy_to_hard | random | 50 | 100 | 0 | 0 | 98.05 | 0.07 | 1323.67 | 437 |
+| easy_to_hard | base_policy | 50 | 6 | 2 | 92 | 65.78 | 96.15 | 0.68 | 309 |
+
+*Chờ Claude phân tích (analysis queue).*
+
 ### mappo_rand_nopen_dead15 — Random opponent + no attack penalty + death -1.5
 
 family: policy-based · algorithm: MAPPO  
@@ -7145,6 +7283,50 @@ Config: `BASE_MIX_PROB=0`, `FOCUS_SHAPING=0.2`. S_B = **0.032** (hard 0.032 / ea
 
 ## Đề xuất
 - Không queue thêm focus. Kết luận: focus shaping không ổn định; nếu báo cáo, chỉ ghi nhận `focus05` như một điểm may mắn/không reproducible, không dùng làm cấu hình chính.
+
+### vdn_aux_b24 — VDN aux head + floors + batch 24 + replay 4096 (v19 scale, n-step 1)
+
+family: value-based · algorithm: VDN  
+protocol: valid (baseline-free training)  
+opponent: heuristic13_curriculum  
+account: Viettran12 · kernel: `viettran12/value-vdn-aux-b24` · version: v1  
+pulled: 14:02 10/12/26  
+config: `{"EASY_MINUTES": 25.0, "HARD_MINUTES": 30.0, "BASE_MIX_PROB": 0.0, "STEP_REWARD": 0.0, "REWARD_SCALE": 1.0, "DOUBLE_Q": false, "VDN_LR": 0.0002, "VDN_BATCH": 24, "VDN_TRAIN_EVERY": 4, "VDN_WARMUP": 64, "VDN_REPLAY": 4096, "EPS_END": 0.05, "EPS_DECAY_STEPS": 50000, "DEAD_PENALTY": -1.0, "HP_SHAPING": 0.0, "GREEN_SHAPING": 0.0, "ENEMY_HP_SHAPING": 0.0, "ADV_SHAPING": 0.0, "FOCUS_SHAPING": 0.0, "ATTACK_PENALTY": -0.02, "ACTION_MASK": false, "ATK_REWARD": 0.2, "APPROACH_COEF": 0.05, "BASE_KL_COEF": 0.0, "QTRAN_OPT_WEIGHT": 1.0, "QTRAN_NOPT_WEIGHT": 0.1, "OPPONENT_MODE": "heuristic13_curriculum", "SNAPSHOT_EVERY": 5, "SELFPLAY_START": 2, "POOL_SIZE": 5, "RANDOM_MIX": 0.2, "INIT_HARD_FROM_EASY": false, "INIT_FROM_BASE": false, "CRITIC_MODE": "global", "VALUE_ALGO": "vdn", "DETERMINISTIC_EVAL": false, "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "GEO_DECAY_FRAC": 1.0, "ENGAGEMENT_REPLAY": false, "SURVIVOR_TRADE_WEIGHT": 0.0, "OUTCOME_BONUS": 0.0, "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08, "FEATURE_Q": false, "NSTEP": 1, "DUELING_Q": false, "GEO_RANK_MIN_VISIBLE": 0.0, "GEO_RANK_MIN_HIDDEN": 0.0, "HP_SWING_WEIGHT": 0.0, "LR_END": 0.0, "AUX_LOSS_WEIGHT": 0.2}`  
+training: 55.1 min  
+S_B(hard policy) = 0.0157 · S_B(easy→hard policy) = 0.0303
+
+| experiment | opponent | ep | W | D | L | kill % | death % | K/D | len |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| easy_to_easy | random | 20 | 100 | 0 | 0 | 96.11 | 0.06 | 1557.00 | 493 |
+| easy_to_easy | base_policy | 20 | 0 | 0 | 100 | 9.88 | 100.00 | 0.10 | 43 |
+| hard_to_hard | random | 50 | 100 | 0 | 0 | 92.84 | 0.05 | 1880.00 | 498 |
+| hard_to_hard | base_policy | 50 | 0 | 0 | 100 | 15.65 | 100.00 | 0.16 | 58 |
+| easy_to_hard | random | 50 | 100 | 0 | 0 | 95.83 | 0.17 | 554.43 | 486 |
+| easy_to_hard | base_policy | 50 | 0 | 0 | 100 | 29.46 | 99.11 | 0.30 | 152 |
+
+# vdn_aux_b24 — VDN aux head + replay 4096 + batch 24 (valid)
+
+Config: VDN aux 0.2, batch 24, replay 4096, floors 0.02/0.08, n-step 1. S_B = **0.030** (hard 0.016 / transfer 0.030).
+
+## Kết quả
+- Hard vs base: **thua 100%**, kill 15.7%, **death 100%**, 58 bước → 0.016.
+- Easy vs base: thua 100%, kill 9.9%, death 100%, 43 bước → 0.010.
+- Transfer vs base: thua 100%, kill 29.5%, death 99.1% → 0.030.
+- Vs random: 100% thắng.
+
+## Đánh giá
+| VDN | replay/batch | S_B hard |
+|---|---|---:|
+| vdn_aux | 512 / 16 | **0.816** |
+| **vdn_aux_b24** | 4096 / 24 | **0.016** |
+
+- Big replay + batch 24 **phá sập** model (death 100%, chết trong 43–58 bước).
+- Nguyên nhân khả dĩ: với buffer 4096 (≈1.5 GB) nhưng chỉ ~55 phút train, phân phối mẫu cũ đi lẫn mới, target lệch; batch 24 + train_every 4 giảm số update hiệu dụng; aux head thêm nhiễu.
+- Đây là lần thứ ba "replay lớn" gây hại (trước: nstep, bigreplay) — trong pipeline của ta replay 512 là phù hợp.
+
+## Kết luận
+- Loại hướng replay/batch lớn của v19.
+- Còn `qtran_aux_b24` (dự kiến tương tự) và `qtran_aux_shaping` (aux + shaping) — run cuối đáng chờ.
 
 ### vdn_rand — VDN, random opponent (valid protocol)
 

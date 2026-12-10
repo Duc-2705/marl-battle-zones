@@ -580,6 +580,13 @@ class OpponentSampler:
             self.heuristic4_policy = TacticalHeuristicV4Policy(seed=seed + 905)
         elif mode == "heuristic5":
             self.heuristic5_policy = TacticalHeuristicV5Policy(seed=seed + 906, **HEURISTIC5_OPTIONS)
+        if mode in ("v19", "v19_mix"):
+            import glob as _glob
+            _paths = _glob.glob("/kaggle/input/**/v19_hard.pt", recursive=True)
+            if not _paths:
+                raise FileNotFoundError("v19_hard.pt not found; attach phongnguyen0301/policy-duel-ckpts-v10")
+            self.v19_policy = TorchPolicy(torch.jit.load(_paths[0], map_location=DEVICE),
+                                         DEVICE, deterministic=True)
         self.pool = []
         self.pool_size = max(1, int(pool_size))
         self.random_mix = float(random_mix)
@@ -625,6 +632,11 @@ class OpponentSampler:
             if self.rng.random() < probability:
                 return TacticalHeuristicV13Policy(redirect=True)
             return self.random_policy
+        if self.mode == "v19":
+            return self.v19_policy
+        if self.mode == "v19_mix":
+            return (self.v19_policy if self.rng.random() >= self.random_mix
+                    else self.random_policy)
         if self.mode == "selfplay":
             return self.pool[-1]
         if self.mode == "league":
