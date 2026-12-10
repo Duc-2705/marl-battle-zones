@@ -51,10 +51,13 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
     env = bz.parallel_env(setting, max_cycles=cfg['max_cycles'], seed=seed, **cfg['reward_args'])
     R, B = team_names(env, 'red'), team_names(env, 'blue')
     N = len(R); assert N == 81
+    use_aux = float(EXP.get("AUX_LOSS_WEIGHT", 0.0) or 0.0) > 0
     if EXP.get("FEATURE_Q"):
         QCLS = FeatureQ
     elif EXP.get("DUELING_Q"):
         QCLS = DuelingAgentQ
+    elif use_aux:
+        QCLS = AgentQAux
     else:
         QCLS = AgentQ
     online = QCLS().to(DEVICE)
@@ -172,7 +175,8 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                 team_r += _hpw * (cfg['gamma'] * phi_next - phi) / N
         transition = (x.astype(np.float16), act.astype(np.uint8), m.astype(np.float32),
                       team_r, xn.astype(np.float16), mn.astype(np.float32), float(finished),
-                      s9.astype(np.float16), s9_next.astype(np.float16))
+                      s9.astype(np.float16), s9_next.astype(np.float16),
+                      (r * m).astype(np.float32))
         if nstep > 1:
             # n-step returns: merge the last `nstep` transitions before storing.
             pending.append(transition)
@@ -180,7 +184,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                 first, last = pending[0], pending[-1]
                 total = sum((cfg['gamma'] ** i) * pending[i][3] for i in range(nstep))
                 merged = (first[0], first[1], first[2], float(total),
-                          last[4], last[5], last[6], first[7], last[8])
+                          last[4], last[5], last[6], first[7], last[8], first[9])
                 buffer.append(merged)
                 if engagement is not None:
                     recent_steps.append(merged)
@@ -192,7 +196,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                     first, last = pending[0], pending[-1]
                     total = sum((cfg['gamma'] ** i) * pending[i][3] for i in range(len(pending)))
                     merged = (first[0], first[1], first[2], float(total),
-                              last[4], last[5], 1.0, first[7], last[8])
+                              last[4], last[5], 1.0, first[7], last[8], first[9])
                     buffer.append(merged)
                     if engagement is not None:
                         recent_steps.append(merged)
@@ -219,6 +223,7 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
             ends = torch.as_tensor([z[6] for z in batch], device=DEVICE, dtype=torch.float32)
             ss = torch.as_tensor(np.stack([z[7] for z in batch]), device=DEVICE, dtype=torch.float32)
             ss2 = torch.as_tensor(np.stack([z[8] for z in batch]), device=DEVICE, dtype=torch.float32)
+            rind = torch.as_tensor(np.stack([z[9] for z in batch]), device=DEVICE, dtype=torch.float32)
             bsize = ob.shape[0]
             _lr_end = float(EXP.get("LR_END", 0.0) or 0.0)
             if _lr_end > 0:
@@ -319,6 +324,18 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
                     if w_i or w_r:
                         sc, lg = geo_teacher_actions(ob.reshape(-1, 13, 13, 7))
                         loss = loss + geo_aux_losses(q_all, sc, lg, mask, w_i, w_r)
+                if use_aux:
+                    _obf = ob.reshape(-1, 13, 13, 7)
+                    _nof = no.reshape(-1, 13, 13, 7)
+                    aux_raw = online.forward_aux(_obf).reshape(bsize, N, -1)
+                    aux_sel = aux_raw.gather(-1, ac.unsqueeze(-1)).squeeze(-1)
+                    with torch.no_grad():
+                        next_a_aux = online(_nof).reshape(bsize, N, -1).argmax(-1)
+                        next_aux = target.forward_aux(_nof).reshape(bsize, N, -1)
+                        next_aux_sel = next_aux.gather(-1, next_a_aux.unsqueeze(-1)).squeeze(-1)
+                        aux_target = rind + cfg['gamma'] * (1.0 - ends.unsqueeze(-1)) * next_aux_sel
+                    aux_loss = (F.smooth_l1_loss(aux_sel, aux_target, reduction="none") * mask).sum() / mask.sum().clamp_min(1.0)
+                    loss = loss + float(EXP.get("AUX_LOSS_WEIGHT", 0.0)) * aux_loss
                 optim.zero_grad(); loss.backward()
                 nn.utils.clip_grad_norm_(params, cfg['max_grad_norm'])
                 optim.step(); updates += 1; last_loss = float(loss.item())

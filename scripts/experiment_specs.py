@@ -52,6 +52,7 @@ DEFAULT_EXP = {
     "GEO_RANK_MIN_HIDDEN": 0.0,
     "HP_SWING_WEIGHT": 0.0,
     "LR_END": 0.0,
+    "AUX_LOSS_WEIGHT": 0.0,
 }
 
 SHAPING = {"DEAD_PENALTY": -2.0, "HP_SHAPING": 0.02, "GREEN_SHAPING": 0.01}
@@ -593,6 +594,35 @@ EXPERIMENTS = [
      "overrides": {"OPPONENT_MODE": "heuristic13", "GEO_IMIT_WEIGHT": 0.2,
                    "GEO_IMIT_MIN": 0.02, "SURVIVOR_TRADE_WEIGHT": 2.0,
                    "OUTCOME_BONUS": 0.6, "HP_SWING_WEIGHT": 0.8, "LR_END": 5e-5}},
+    # --- round 37: aux per-action return head (the missing v19 ingredient) -------
+    {"algo": "vdn", "tag": "aux",
+     "desc": "VDN + per-action auxiliary return head + floors + batch 16",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "GEO_IMIT_WEIGHT": 0.2,
+                   "GEO_RANK_WEIGHT": 0.8, "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08,
+                   "VDN_BATCH": 16, "AUX_LOSS_WEIGHT": 0.2}},
+    {"algo": "vdn", "tag": "qtran_aux",
+     "desc": "QTRAN + per-action auxiliary return head + floors + batch 16",
+     "overrides": {"VALUE_ALGO": "qtran", "OPPONENT_MODE": "heuristic13_curriculum",
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "GEO_IMIT_MIN": 0.02,
+                   "GEO_RANK_MIN": 0.08, "VDN_BATCH": 16, "AUX_LOSS_WEIGHT": 0.2}},
+    {"algo": "vdn", "tag": "aux_b24",
+     "desc": "VDN aux head + floors + batch 24 + replay 4096 (v19 scale, n-step 1)",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "GEO_IMIT_WEIGHT": 0.2,
+                   "GEO_RANK_WEIGHT": 0.8, "GEO_IMIT_MIN": 0.02, "GEO_RANK_MIN": 0.08,
+                   "VDN_BATCH": 24, "VDN_REPLAY": 4096, "AUX_LOSS_WEIGHT": 0.2}},
+    {"algo": "vdn", "tag": "qtran_aux_b24",
+     "desc": "QTRAN aux head + floors + batch 24 + replay 4096 (v19 scale, n-step 1)",
+     "overrides": {"VALUE_ALGO": "qtran", "OPPONENT_MODE": "heuristic13_curriculum",
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "GEO_IMIT_MIN": 0.02,
+                   "GEO_RANK_MIN": 0.08, "VDN_BATCH": 24, "VDN_REPLAY": 4096,
+                   "AUX_LOSS_WEIGHT": 0.2}},
+    {"algo": "vdn", "tag": "qtran_aux_shaping",
+     "desc": "QTRAN aux head + floors + survivor/outcome/HP-swing + batch 16",
+     "overrides": {"VALUE_ALGO": "qtran", "OPPONENT_MODE": "heuristic13_curriculum",
+                   "GEO_IMIT_WEIGHT": 0.2, "GEO_RANK_WEIGHT": 0.8, "GEO_IMIT_MIN": 0.02,
+                   "GEO_RANK_MIN": 0.08, "VDN_BATCH": 16, "AUX_LOSS_WEIGHT": 0.2,
+                   "SURVIVOR_TRADE_WEIGHT": 2.0, "OUTCOME_BONUS": 0.6,
+                   "HP_SWING_WEIGHT": 0.8}},
 ]
 
 # Reference runs from the previous batch are dropped: they trained against the staff

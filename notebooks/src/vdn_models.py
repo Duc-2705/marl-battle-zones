@@ -47,6 +47,38 @@ class AgentQ(nn.Module):
         return q
 
 
+class AgentQAux(nn.Module):
+    """Shared CNN Q plus a per-action auxiliary return head (v19-style).
+
+    `forward` returns the 21 Q-values; `forward_aux` returns a per-action
+    auxiliary value trained on the individual n-step return.
+    """
+
+    def __init__(self, hidden=256):
+        super().__init__()
+        self.trunk = nn.Sequential(
+            nn.Conv2d(7, 32, 3), nn.ReLU(),
+            nn.Conv2d(32, 32, 3), nn.ReLU(),
+            nn.Flatten(), nn.Linear(32 * 9 * 9, hidden), nn.ReLU())
+        self.head = nn.Linear(hidden, bz.N_ACTIONS)
+        self.aux = nn.Sequential(nn.Linear(hidden, 128), nn.ReLU(), nn.Linear(128, bz.N_ACTIONS))
+        self.register_buffer("attack_cells", torch.tensor(ATTACK_CELLS, dtype=torch.long))
+
+    def _hidden(self, obs):
+        return self.trunk(obs.permute(0, 3, 1, 2).contiguous())
+
+    def forward(self, obs):
+        q = self.head(self._hidden(obs))
+        if MASK_ACTIONS:
+            cells = obs.reshape(-1, 169, 7).index_select(1, self.attack_cells)
+            targets = cells[..., 3] > 0
+            q = torch.cat([q[:, :13], q[:, 13:].masked_fill(~targets, -1e9)], dim=1)
+        return q
+
+    def forward_aux(self, obs):
+        return self.aux(self._hidden(obs))
+
+
 class DuelingAgentQ(nn.Module):
     """CNN trunk with a dueling head: Q = V(o) + A(o,a) - mean A (Chen et al.)."""
 
