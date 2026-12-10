@@ -653,6 +653,18 @@ EXPERIMENTS = [
      "overrides": {"OPPONENT_MODE": "league4", "GEO_IMIT_WEIGHT": 0.15,
                    "GEO_IMIT_MIN": 0.02, "GEO_WARM_FRAC": 0.15, "ACTOR_FEATURES": True,
                    "ACTOR_QUADS": True, "HARD_LEGAL": True, "SYMPLAY": 0.5}},
+    {"algo": "mappo", "tag": "geo_sym",
+     "desc": "MAPPO teacher imitation (0.2) + symplay (train both sides)",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "GEO_IMIT_WEIGHT": 0.2,
+                   "SYMPLAY": 0.5}},
+    {"algo": "mappo", "tag": "ippo_geo_sym",
+     "desc": "IPPO teacher imitation + symplay",
+     "overrides": {"CRITIC_MODE": "local", "OPPONENT_MODE": "heuristic13_curriculum",
+                   "GEO_IMIT_WEIGHT": 0.2, "SYMPLAY": 0.5}},
+    {"algo": "mappo", "tag": "geo_sym_floor",
+     "desc": "MAPPO imitation 0.2 with floor 0.02 + symplay",
+     "overrides": {"OPPONENT_MODE": "heuristic13_curriculum", "GEO_IMIT_WEIGHT": 0.2,
+                   "GEO_IMIT_MIN": 0.02, "SYMPLAY": 0.5}},
 ]
 
 # Reference runs from the previous batch are dropped: they trained against the staff
