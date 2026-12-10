@@ -123,6 +123,24 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
                         if n in nxt and not terms.get(n, False) else 0.0
                         for n in R], np.float32)
                     r += _coef * (cfg['gamma'] * _phi_next - _phi)
+            _sw = float(EXP.get("SURVIVOR_TRADE_WEIGHT", 0.0) or 0.0)
+            _ob = float(EXP.get("OUTCOME_BONUS", 0.0) or 0.0)
+            _hpw = float(EXP.get("HP_SWING_WEIGHT", 0.0) or 0.0)
+            if _sw or _ob or _hpw:
+                xbn, mbn = stack_obs(nxt, B, set(env.agents))
+                xnr, mnr = stack_obs(nxt, R, set(env.agents))
+                prev_red, prev_blue = float(m.sum()), float(mb.sum())
+                next_red, next_blue = float(mnr.sum()), float(mbn.sum())
+                if _sw:
+                    r = r + _sw * ((prev_blue - next_blue) / N - (prev_red - next_red) / N)
+                if _hpw:
+                    phi = float(x[..., 2].sum()) - float(xb[..., 2].sum())
+                    phi_next = float(xnr[..., 2].sum()) - float(xbn[..., 2].sum())
+                    r = r + _hpw * (cfg['gamma'] * phi_next - phi) / N
+                if _ob:
+                    outcome = (1.0 if next_red > next_blue else -1.0 if next_red < next_blue else 0.0)
+                    r = r + _ob * outcome * float(not env.agents)
+
             finished = not env.agents
             # Important: no GAE propagation across env.reset() within a rollout.
             if finished:
@@ -172,6 +190,12 @@ def train_one_setting(setting, seed, budget_seconds, cfg=MAPPO_CFG, init_model=N
         logpall = buf_lp.flatten()[valid]
         advantages = (advantages - advantages.mean()) / (advantages.std(unbiased=False) + 1e-8)
 
+        _lr_end = float(EXP.get("LR_END", 0.0) or 0.0)
+        if _lr_end > 0:
+            _prog = min(1.0, max(0.0, (time.monotonic() - start) / max(1.0, budget_seconds)))
+            _lr = _lr_end + (cfg['lr'] - _lr_end) * (1.0 - _prog)
+            for _g in optimizer.param_groups:
+                _g['lr'] = _lr
         model.train()
         for _ in range(cfg['epochs']):
             idxs = torch.randperm(nvalid, device=DEVICE)

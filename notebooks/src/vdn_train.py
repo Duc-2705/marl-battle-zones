@@ -157,14 +157,19 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
 
         # Fixed-size agent slots; half-precision observations keep the replay buffer small.
         team_r = float((r * m).sum() / N) * float(EXP.get("REWARD_SCALE", 1.0))
-        if EXP.get("SURVIVOR_TRADE_WEIGHT") or EXP.get("OUTCOME_BONUS"):
+        if EXP.get("SURVIVOR_TRADE_WEIGHT") or EXP.get("OUTCOME_BONUS") or EXP.get("HP_SWING_WEIGHT"):
             prev_red, prev_blue = float(m.sum()), float(mb.sum())
-            _, mbn = stack_obs(nxt, B, set(env.agents))
+            xbn, mbn = stack_obs(nxt, B, set(env.agents))
             next_red, next_blue = float(mn.sum()), float(mbn.sum())
             trade = (prev_blue - next_blue) / N - (prev_red - next_red) / N
             outcome = (1.0 if next_red > next_blue else -1.0 if next_red < next_blue else 0.0)
             team_r += (float(EXP.get("SURVIVOR_TRADE_WEIGHT", 0.0) or 0.0) * trade
                        + float(EXP.get("OUTCOME_BONUS", 0.0) or 0.0) * outcome * float(finished))
+            _hpw = float(EXP.get("HP_SWING_WEIGHT", 0.0) or 0.0)
+            if _hpw:
+                phi = float(x[..., 2].sum()) - float(xb[..., 2].sum())
+                phi_next = float(xn[..., 2].sum()) - float(xbn[..., 2].sum())
+                team_r += _hpw * (cfg['gamma'] * phi_next - phi) / N
         transition = (x.astype(np.float16), act.astype(np.uint8), m.astype(np.float32),
                       team_r, xn.astype(np.float16), mn.astype(np.float32), float(finished),
                       s9.astype(np.float16), s9_next.astype(np.float16))
@@ -215,6 +220,15 @@ def train_one_setting(setting, seed, budget_seconds, cfg=VDN_CFG, init_model=Non
             ss = torch.as_tensor(np.stack([z[7] for z in batch]), device=DEVICE, dtype=torch.float32)
             ss2 = torch.as_tensor(np.stack([z[8] for z in batch]), device=DEVICE, dtype=torch.float32)
             bsize = ob.shape[0]
+            _lr_end = float(EXP.get("LR_END", 0.0) or 0.0)
+            if _lr_end > 0:
+                _prog = min(1.0, max(0.0, (time.monotonic() - start) / max(1.0, budget_seconds)))
+                _lr = _lr_end + (cfg['lr'] - _lr_end) * (1.0 - _prog)
+                for _g in optim.param_groups:
+                    _g['lr'] = _lr
+                if critic_optim is not None:
+                    for _g in critic_optim.param_groups:
+                        _g['lr'] = _lr
 
             if use_maddpg:
                 mc = cfg['maddpg']

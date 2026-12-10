@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-09T12:53  
+Generated 2026-12-10T10:58  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -177,6 +177,17 @@ Completed-run configuration comes from the downloaded results where recorded.
 | 166 | maddpg_scale81 | policy-based | MADDPG | random | linhkhanhtruong | `linhkhanhtruong/policy-maddpg-scale81` | v1 | 15:08 01/12/26 | scale=81, maddpg | 0.000 | hard | 0/0/100 | 0.0/99.8 | 0% / kill 0.0% | 55.1 |
 | 167 | qmix_scale81_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-scale81-combat` | v1 | 06:21 02/12/26 | scale=81, mask, atk=0.40 | 0.000 | hard | 0/0/100 | 0.0/99.9 | 0% / kill 0.0% | 55.0 |
 | 168 | qmix_combat | value-based | QMIX | random | phongnguyen0301 | `phongnguyen0301/value-qmix-combat` | v1 | 10:44 02/12/26 | dead=-0.2, step=-0.002, attack=0.00, mask, atk=0.40, appr=0.40 | 0.000 | hard | 0/0/100 | 0.0/100.0 | 0% / kill 0.0% | 55.1 |
+
+## Pending / running / failed
+
+| tag | family | algo | opp | account | kernel | ver | status | source | error |
+|---|---|---|---|---|---|---|---|---|---|
+| vdn_v19cfg | value-based | VDN | heuristic13_curriculum | Viettran12 | `viettran12/value-vdn-v19cfg` | - | running | - |  |
+| qtran_v19cfg | value-based | QTRAN | heuristic13_curriculum | TrgDinKai | `trgdinkai/value-qtran-v19cfg` | - | running | - |  |
+| vdn_bigreplay | value-based | VDN | heuristic13_curriculum | linhkhanhtruong | `linhkhanhtruong/value-vdn-bigreplay` | - | running | - |  |
+| qtran_bigreplay | value-based | QTRAN | heuristic13_curriculum | phongnguyen0301 | `phongnguyen0301/value-qtran-bigreplay` | - | running | - |  |
+| mappo_survival | policy-based | MAPPO | heuristic13_curriculum | Viettran12 | `viettran12/policy-mappo-survival` | - | running | - |  |
+| mappo_survival_v13 | policy-based | MAPPO | heuristic13 | TrgDinKai | `trgdinkai/policy-mappo-survival-v13` | - | running | - |  |
 
 ## Details
 
