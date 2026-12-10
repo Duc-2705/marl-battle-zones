@@ -2980,8 +2980,10 @@
       "retry_at": 0,
       "kernel_version": 1,
       "downloaded_at": "2026-12-10 14:03:47",
-      "needs_analysis": true,
-      "analysis_queued_at": "2026-12-10 14:03:47"
+      "needs_analysis": false,
+      "analysis_queued_at": "2026-12-10 14:03:47",
+      "analysis_done_at": "2026-12-10 16:19:41",
+      "analysis_text": "# vdn_qtran_aux_b24 \u2014 QTRAN aux head + replay 4096 + batch 24 (valid)\n\nConfig: QTRAN + aux 0.2 + floors, batch 24, replay 4096, n-step 1. S_B = **0.126** (hard 0.126 / transfer 0.126).\n\n## K\u1ebft qu\u1ea3\n- Hard vs base: win 2%, **thua 98%**, kill 62.0%, **death 99.9%**, 58 b\u01b0\u1edbc \u2192 0.128.\n- Easy vs base: **thua 100%**, kill 69.1%, death 99.3% \u2192 0.069.\n- Transfer vs base: win 6%, draw 2%, thua 92%, kill 65.8%, death 96.1% \u2192 0.133.\n- Vs random: 100% th\u1eafng.\n\n## \u0110\u00e1nh gi\u00e1\n| QTRAN | replay/batch | S_B hard |\n|---|---|---:|\n| qtran_aux | 512 / 16 | **0.934** |\n| **qtran_aux_b24** | 4096 / 24 | **0.126** |\n\n- C\u00f9ng k\u1ebft lu\u1eadn v\u1edbi VDN: **replay 4096 + batch 24 ph\u00e1 s\u1eadp** trong pipeline 55 ph\u00fat c\u1ee7a ta (death ~100%, tr\u1eadn 58 b\u01b0\u1edbc); replay 512 / batch 16 l\u00e0 v\u00f9ng an to\u00e0n.\n- Aux 1-b\u01b0\u1edbc an to\u00e0n nh\u01b0ng kh\u00f4ng v\u01b0\u1ee3t k\u1ef7 l\u1ee5c; scale replay l\u1edbn c\u1ee7a v19 kh\u00f4ng d\u00f9ng \u0111\u01b0\u1ee3c.\n\n## K\u1ebft lu\u1eadn\n- Recipe v19 ch\u1ec9 port \u0111\u01b0\u1ee3c ph\u1ea7n **floors + batch 16 + \u0111\u1ed1i th\u1ee7 v13** (\u0111\u00e3 c\u00f3), kh\u00f4ng port \u0111\u01b0\u1ee3c n-step/replay l\u1edbn/aux-b24.\n- C\u00f2n `vdn_qtran_aux_shaping` \u2014 run cu\u1ed1i c\u1ee7a v\u00f2ng 37.\n"
     },
     "vdn_qtran_aux_shaping": {
       "algo": "vdn",
@@ -4590,8 +4592,10 @@
       "retry_at": 0,
       "kernel_version": 1,
       "downloaded_at": "2026-12-10 12:03:06",
-      "needs_analysis": true,
-      "analysis_queued_at": "2026-12-10 12:03:06"
+      "needs_analysis": false,
+      "analysis_queued_at": "2026-12-10 12:03:06",
+      "analysis_done_at": "2026-12-10 16:19:41",
+      "analysis_text": "# vdn_qtran_bigreplay \u2014 QTRAN + replay 4096 + batch 24 + n-step 3 (valid)\n\nConfig: QTRAN, floors 0.03/0.08, `VDN_BATCH=24`, `VDN_REPLAY=4096`, `NSTEP=3`, kh\u00f4ng shaping. S_B = **0.926** (hard 0.926 / transfer 0.330).\n\n## K\u1ebft qu\u1ea3\n- Hard vs base: **win 100%**, kill 98.0%, death 71.7%, 243 b\u01b0\u1edbc \u2192 0.926.\n- Easy vs base: win 10%, kill 65.5%, death 95.6% \u2192 0.112.\n- Transfer vs base: win 30%, kill 68.1%, death 86.6% \u2192 0.330.\n- Vs random: 100% th\u1eafng.\n\n## \u0110\u00e1nh gi\u00e1\n| QTRAN | hard | transfer |\n|---|---:|---:|\n| **qtran_floor_b16** (k\u1ef7 l\u1ee5c) | **0.976** | **0.944** |\n| qtran_v19cfg (n-step + shaping) | 0.938 | 0.336 |\n| **qtran_bigreplay** (n-step, kh\u00f4ng shaping) | 0.926 | 0.330 |\n| vdn_bigreplay (c\u00f9ng c\u1ea5u h\u00ecnh, VDN) | 0.194 | 0.044 |\n\n- V\u1edbi QTRAN, n-step + replay l\u1edbn **kh\u00f4ng s\u1ee5p hard** nh\u01b0 VDN (0.926) nh\u01b0ng **transfer v\u1eabn h\u1ecfng** (0.330).\n- X\u00e1c nh\u1eadn: n-step 3 l\u00e0 th\u00e0nh ph\u1ea7n kh\u00f4ng t\u01b0\u01a1ng th\u00edch \u2014 QTRAN ch\u1ecbu \u0111\u01b0\u1ee3c \u1edf hard nh\u01b0ng m\u1ea5t kh\u1ea3 n\u0103ng chuy\u1ec3n setting.\n\n## K\u1ebft lu\u1eadn\n- Gi\u1eef n-step = 1; replay 512/batch 16 l\u00e0 c\u1ea5u h\u00ecnh t\u1ed1t nh\u1ea5t.\n"
     },
     "mappo_survival": {
       "algo": "mappo",

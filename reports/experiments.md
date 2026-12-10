@@ -1,6 +1,6 @@
 # Kaggle experiments — batch 1
 
-Generated 2026-12-10T16:17  
+Generated 2026-12-10T16:19  
 Accounts: Viettran12, TrgDinKai, linhkhanhtruong, phongnguyen0301  
 Metric: `S_B` computed on the staff base policy (proxy for Subtask B).
 Completed-run configuration comes from the downloaded results where recorded.
@@ -1699,7 +1699,29 @@ S_B(hard policy) = 0.9263 · S_B(easy→hard policy) = 0.3295
 | easy_to_hard | random | 50 | 100 | 0 | 0 | 98.00 | 0.07 | 1323.00 | 439 |
 | easy_to_hard | base_policy | 50 | 30 | 2 | 68 | 68.07 | 86.57 | 0.79 | 374 |
 
-*Chờ Claude phân tích (analysis queue).*
+# vdn_qtran_bigreplay — QTRAN + replay 4096 + batch 24 + n-step 3 (valid)
+
+Config: QTRAN, floors 0.03/0.08, `VDN_BATCH=24`, `VDN_REPLAY=4096`, `NSTEP=3`, không shaping. S_B = **0.926** (hard 0.926 / transfer 0.330).
+
+## Kết quả
+- Hard vs base: **win 100%**, kill 98.0%, death 71.7%, 243 bước → 0.926.
+- Easy vs base: win 10%, kill 65.5%, death 95.6% → 0.112.
+- Transfer vs base: win 30%, kill 68.1%, death 86.6% → 0.330.
+- Vs random: 100% thắng.
+
+## Đánh giá
+| QTRAN | hard | transfer |
+|---|---:|---:|
+| **qtran_floor_b16** (kỷ lục) | **0.976** | **0.944** |
+| qtran_v19cfg (n-step + shaping) | 0.938 | 0.336 |
+| **qtran_bigreplay** (n-step, không shaping) | 0.926 | 0.330 |
+| vdn_bigreplay (cùng cấu hình, VDN) | 0.194 | 0.044 |
+
+- Với QTRAN, n-step + replay lớn **không sụp hard** như VDN (0.926) nhưng **transfer vẫn hỏng** (0.330).
+- Xác nhận: n-step 3 là thành phần không tương thích — QTRAN chịu được ở hard nhưng mất khả năng chuyển setting.
+
+## Kết luận
+- Giữ n-step = 1; replay 512/batch 16 là cấu hình tốt nhất.
 
 ### qtran_rankcond_b16 — QTRAN visibility-conditional ranking floors + batch 16
 
@@ -6580,7 +6602,28 @@ S_B(hard policy) = 0.0781 · S_B(easy→hard policy) = 0.1256
 | easy_to_hard | random | 50 | 100 | 0 | 0 | 98.05 | 0.07 | 1323.67 | 437 |
 | easy_to_hard | base_policy | 50 | 6 | 2 | 92 | 65.78 | 96.15 | 0.68 | 309 |
 
-*Chờ Claude phân tích (analysis queue).*
+# vdn_qtran_aux_b24 — QTRAN aux head + replay 4096 + batch 24 (valid)
+
+Config: QTRAN + aux 0.2 + floors, batch 24, replay 4096, n-step 1. S_B = **0.126** (hard 0.126 / transfer 0.126).
+
+## Kết quả
+- Hard vs base: win 2%, **thua 98%**, kill 62.0%, **death 99.9%**, 58 bước → 0.128.
+- Easy vs base: **thua 100%**, kill 69.1%, death 99.3% → 0.069.
+- Transfer vs base: win 6%, draw 2%, thua 92%, kill 65.8%, death 96.1% → 0.133.
+- Vs random: 100% thắng.
+
+## Đánh giá
+| QTRAN | replay/batch | S_B hard |
+|---|---|---:|
+| qtran_aux | 512 / 16 | **0.934** |
+| **qtran_aux_b24** | 4096 / 24 | **0.126** |
+
+- Cùng kết luận với VDN: **replay 4096 + batch 24 phá sập** trong pipeline 55 phút của ta (death ~100%, trận 58 bước); replay 512 / batch 16 là vùng an toàn.
+- Aux 1-bước an toàn nhưng không vượt kỷ lục; scale replay lớn của v19 không dùng được.
+
+## Kết luận
+- Recipe v19 chỉ port được phần **floors + batch 16 + đối thủ v13** (đã có), không port được n-step/replay lớn/aux-b24.
+- Còn `vdn_qtran_aux_shaping` — run cuối của vòng 37.
 
 ### mappo_rand_nopen_dead15 — Random opponent + no attack penalty + death -1.5
 
