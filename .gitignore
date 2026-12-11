@@ -39,3 +39,9 @@ runs/
 .DS_Store
 __MACOSX/
 Thumbs.db
+
+# training figures and match visualisations (large media, added deliberately)
+!reports/figures/**
+!reports/visuals/**
+reports/visuals/**/gif/
+reports/visuals/**/frames/

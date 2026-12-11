@@ -1,0 +1,15 @@
+{
+  "a": "mappo_geo_sym",
+  "b": "staff base",
+  "episodes": 50,
+  "W": 50,
+  "D": 0,
+  "L": 0,
+  "total_kills": 3957,
+  "total_deaths": 1417,
+  "kill_pct": 97.70370370370371,
+  "death_pct": 34.98765432098765,
+  "kd_ratio": 2.792519407198306,
+  "mean_steps": 309.42,
+  "S_B": 0.962716049382716
+}

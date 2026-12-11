@@ -1,0 +1,155 @@
+[{"stream_name":"stderr","time":7.333787336,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.333825075,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.325720218,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.325752772,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.325758199,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.325761923,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.940406996,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.940439961,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.94044407,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.940461058,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.730140228,"data":"Installing battle_zones from: /tmp/battle_zones_src\n"}
+,{"stream_name":"stdout","time":46.0848726,"data":"base: /kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt\n"}
+,{"stream_name":"stdout","time":58.041677444,"data":"ep 01/50 seed=20261216 WIN kills 80 deaths 35 steps 500\n"}
+,{"stream_name":"stdout","time":59.119009444,"data":"ep 02/50 seed=20261217 WIN kills 81 deaths 8 steps 65\n"}
+,{"stream_name":"stdout","time":66.497841915,"data":"ep 03/50 seed=20261218 WIN kills 78 deaths 26 steps 500\n"}
+,{"stream_name":"stdout","time":67.576256155,"data":"ep 04/50 seed=20261219 WIN kills 81 deaths 36 steps 68\n"}
+,{"stream_name":"stdout","time":74.952249052,"data":"ep 05/50 seed=20261220 WIN kills 76 deaths 32 steps 500\n"}
+,{"stream_name":"stdout","time":82.311353059,"data":"ep 06/50 seed=20261221 WIN kills 80 deaths 29 steps 500\n"}
+,{"stream_name":"stdout","time":89.607232097,"data":"ep 07/50 seed=20261222 WIN kills 78 deaths 30 steps 500\n"}
+,{"stream_name":"stdout","time":91.180614704,"data":"ep 08/50 seed=20261223 WIN kills 81 deaths 31 steps 97\n"}
+,{"stream_name":"stdout","time":92.128805392,"data":"ep 09/50 seed=20261224 WIN kills 81 deaths 25 steps 55\n"}
+,{"stream_name":"stdout","time":99.165386743,"data":"ep 10/50 seed=20261225 WIN kills 80 deaths 37 steps 500\n"}
+,{"stream_name":"stdout","time":106.77358982,"data":"ep 11/50 seed=20261226 WIN kills 78 deaths 28 steps 500\n"}
+,{"stream_name":"stdout","time":107.657826234,"data":"ep 12/50 seed=20261227 WIN kills 81 deaths 31 steps 54\n"}
+,{"stream_name":"stdout","time":108.647251553,"data":"ep 13/50 seed=20261228 WIN kills 81 deaths 27 steps 60\n"}
+,{"stream_name":"stdout","time":115.937955098,"data":"ep 14/50 seed=20261229 WIN kills 80 deaths 29 steps 500\n"}
+,{"stream_name":"stdout","time":123.125783016,"data":"ep 15/50 seed=20261230 WIN kills 80 deaths 31 steps 500\n"}
+,{"stream_name":"stdout","time":124.294465032,"data":"ep 16/50 seed=20261231 WIN kills 81 deaths 33 steps 72\n"}
+,{"stream_name":"stdout","time":125.194932717,"data":"ep 17/50 seed=20261232 WIN kills 81 deaths 24 steps 53\n"}
+,{"stream_name":"stdout","time":126.323058548,"data":"ep 18/50 seed=20261233 WIN kills 81 deaths 32 steps 69\n"}
+,{"stream_name":"stdout","time":127.37445039,"data":"ep 19/50 seed=20261234 WIN kills 81 deaths 32 steps 65\n"}
+,{"stream_name":"stdout","time":134.589534389,"data":"ep 20/50 seed=20261235 WIN kills 80 deaths 27 steps 500\n"}
+,{"stream_name":"stdout","time":141.908464117,"data":"ep 21/50 seed=20261236 WIN kills 80 deaths 23 steps 500\n"}
+,{"stream_name":"stdout","time":142.774028435,"data":"ep 22/50 seed=20261237 WIN kills 81 deaths 26 steps 52\n"}
+,{"stream_name":"stdout","time":149.987513725,"data":"ep 23/50 seed=20261238 WIN kills 75 deaths 26 steps 500\n"}
+,{"stream_name":"stdout","time":157.319241016,"data":"ep 24/50 seed=20261239 WIN kills 66 deaths 35 steps 500\n"}
+,{"stream_name":"stdout","time":164.660065496,"data":"ep 25/50 seed=20261240 WIN kills 78 deaths 16 steps 500\n"}
+,{"stream_name":"stdout","time":165.642887541,"data":"ep 26/50 seed=20261241 WIN kills 81 deaths 29 steps 60\n"}
+,{"stream_name":"stdout","time":166.726040182,"data":"ep 27/50 seed=20261242 WIN kills 81 deaths 33 steps 67\n"}
+,{"stream_name":"stdout","time":167.962201142,"data":"ep 28/50 seed=20261243 WIN kills 81 deaths 36 steps 80\n"}
+,{"stream_name":"stdout","time":168.832815621,"data":"ep 29/50 seed=20261244 WIN kills 81 deaths 26 steps 54\n"}
+,{"stream_name":"stdout","time":175.908020904,"data":"ep 30/50 seed=20261245 WIN kills 80 deaths 41 steps 500\n"}
+,{"stream_name":"stdout","time":177.801468889,"data":"ep 31/50 seed=20261246 WIN kills 81 deaths 35 steps 126\n"}
+,{"stream_name":"stdout","time":185.032448945,"data":"ep 32/50 seed=20261247 WIN kills 80 deaths 25 steps 500\n"}
+,{"stream_name":"stdout","time":192.470715734,"data":"ep 33/50 seed=20261248 WIN kills 76 deaths 28 steps 500\n"}
+,{"stream_name":"stdout","time":193.360291699,"data":"ep 34/50 seed=20261249 WIN kills 81 deaths 26 steps 55\n"}
+,{"stream_name":"stdout","time":200.497074061,"data":"ep 35/50 seed=20261250 WIN kills 80 deaths 23 steps 500\n"}
+,{"stream_name":"stdout","time":201.473845622,"data":"ep 36/50 seed=20261251 WIN kills 81 deaths 26 steps 58\n"}
+,{"stream_name":"stdout","time":208.750592551,"data":"ep 37/50 seed=20261252 WIN kills 74 deaths 26 steps 500\n"}
+,{"stream_name":"stdout","time":215.942990679,"data":"ep 38/50 seed=20261253 WIN kills 80 deaths 30 steps 500\n"}
+,{"stream_name":"stdout","time":223.383802397,"data":"ep 39/50 seed=20261254 WIN kills 77 deaths 23 steps 500\n"}
+,{"stream_name":"stdout","time":230.496745157,"data":"ep 40/50 seed=20261255 WIN kills 77 deaths 26 steps 500\n"}
+,{"stream_name":"stdout","time":231.449200401,"data":"ep 41/50 seed=20261256 WIN kills 81 deaths 36 steps 58\n"}
+,{"stream_name":"stdout","time":232.440566604,"data":"ep 42/50 seed=20261257 WIN kills 81 deaths 20 steps 57\n"}
+,{"stream_name":"stdout","time":239.678807772,"data":"ep 43/50 seed=20261258 WIN kills 79 deaths 34 steps 500\n"}
+,{"stream_name":"stdout","time":247.006917828,"data":"ep 44/50 seed=20261259 WIN kills 80 deaths 29 steps 500\n"}
+,{"stream_name":"stdout","time":248.232732393,"data":"ep 45/50 seed=20261260 WIN kills 81 deaths 26 steps 77\n"}
+,{"stream_name":"stdout","time":255.636112829,"data":"ep 46/50 seed=20261261 WIN kills 78 deaths 20 steps 500\n"}
+,{"stream_name":"stdout","time":256.748218646,"data":"ep 47/50 seed=20261262 WIN kills 81 deaths 21 steps 69\n"}
+,{"stream_name":"stdout","time":264.076271115,"data":"ep 48/50 seed=20261263 WIN kills 76 deaths 23 steps 500\n"}
+,{"stream_name":"stdout","time":271.374419826,"data":"ep 49/50 seed=20261264 WIN kills 76 deaths 30 steps 500\n"}
+,{"stream_name":"stdout","time":278.514286288,"data":"ep 50/50 seed=20261265 WIN kills 73 deaths 36 steps 500\n"}
+,{"stream_name":"stdout","time":278.520876629,"data":"EVAL SERIES DONE {'a': 'mappo_geo_sym', 'b': 'staff base', 'episodes': 50, 'W': 50, 'D': 0, 'L': 0, 'total_kills': 3957, 'total_deaths': 1417, 'kill_pct': 97.70370370370371, 'death_pct': 34.98765432098765, 'kd_ratio': 2.792519407198306, 'mean_steps': 309.42, 'S_B': 0.962716049382716}\n"}
+,{"stream_name":"stdout","time":281.150782944,"data":"ep 01/50 seed=20261216 WIN kills 81 deaths 39 steps 37\n"}
+,{"stream_name":"stdout","time":281.855656333,"data":"ep 02/50 seed=20261217 WIN kills 81 deaths 40 steps 38\n"}
+,{"stream_name":"stdout","time":289.943704876,"data":"ep 03/50 seed=20261218 WIN kills 80 deaths 44 steps 500\n"}
+,{"stream_name":"stdout","time":290.691799316,"data":"ep 04/50 seed=20261219 WIN kills 81 deaths 39 steps 39\n"}
+,{"stream_name":"stdout","time":291.461313988,"data":"ep 05/50 seed=20261220 WIN kills 81 deaths 42 steps 40\n"}
+,{"stream_name":"stdout","time":292.219574943,"data":"ep 06/50 seed=20261221 WIN kills 81 deaths 40 steps 41\n"}
+,{"stream_name":"stdout","time":292.954868129,"data":"ep 07/50 seed=20261222 WIN kills 81 deaths 40 steps 39\n"}
+,{"stream_name":"stdout","time":293.64176934,"data":"ep 08/50 seed=20261223 WIN kills 81 deaths 45 steps 37\n"}
+,{"stream_name":"stdout","time":294.432076717,"data":"ep 09/50 seed=20261224 WIN kills 81 deaths 34 steps 40\n"}
+,{"stream_name":"stdout","time":295.262575446,"data":"ep 10/50 seed=20261225 WIN kills 81 deaths 37 steps 42\n"}
+,{"stream_name":"stdout","time":296.022248383,"data":"ep 11/50 seed=20261226 WIN kills 81 deaths 41 steps 41\n"}
+,{"stream_name":"stdout","time":298.113189321,"data":"ep 12/50 seed=20261227 WIN kills 81 deaths 43 steps 125\n"}
+,{"stream_name":"stdout","time":298.932660782,"data":"ep 13/50 seed=20261228 WIN kills 81 deaths 41 steps 44\n"}
+,{"stream_name":"stdout","time":306.946985325,"data":"ep 14/50 seed=20261229 WIN kills 79 deaths 41 steps 500\n"}
+,{"stream_name":"stdout","time":307.664592006,"data":"ep 15/50 seed=20261230 WIN kills 81 deaths 34 steps 38\n"}
+,{"stream_name":"stdout","time":315.640500015,"data":"ep 16/50 seed=20261231 WIN kills 80 deaths 38 steps 500\n"}
+,{"stream_name":"stdout","time":316.332076359,"data":"ep 17/50 seed=20261232 WIN kills 81 deaths 37 steps 37\n"}
+,{"stream_name":"stdout","time":317.045252564,"data":"ep 18/50 seed=20261233 WIN kills 81 deaths 31 steps 37\n"}
+,{"stream_name":"stdout","time":318.096298419,"data":"ep 19/50 seed=20261234 WIN kills 81 deaths 38 steps 57\n"}
+,{"stream_name":"stdout","time":318.834640266,"data":"ep 20/50 seed=20261235 WIN kills 81 deaths 36 steps 39\n"}
+,{"stream_name":"stdout","time":319.507920709,"data":"ep 21/50 seed=20261236 WIN kills 81 deaths 35 steps 36\n"}
+,{"stream_name":"stdout","time":320.196951707,"data":"ep 22/50 seed=20261237 WIN kills 81 deaths 46 steps 37\n"}
+,{"stream_name":"stdout","time":320.855950908,"data":"ep 23/50 seed=20261238 WIN kills 81 deaths 38 steps 34\n"}
+,{"stream_name":"stdout","time":321.572554758,"data":"ep 24/50 seed=20261239 WIN kills 81 deaths 41 steps 38\n"}
+,{"stream_name":"stdout","time":322.229440033,"data":"ep 25/50 seed=20261240 WIN kills 81 deaths 40 steps 36\n"}
+,{"stream_name":"stdout","time":322.935442975,"data":"ep 26/50 seed=20261241 WIN kills 81 deaths 40 steps 40\n"}
+,{"stream_name":"stdout","time":323.690946347,"data":"ep 27/50 seed=20261242 WIN kills 81 deaths 40 steps 41\n"}
+,{"stream_name":"stdout","time":324.364350385,"data":"ep 28/50 seed=20261243 WIN kills 81 deaths 45 steps 36\n"}
+,{"stream_name":"stdout","time":325.075028651,"data":"ep 29/50 seed=20261244 WIN kills 81 deaths 38 steps 38\n"}
+,{"stream_name":"stdout","time":325.824835868,"data":"ep 30/50 seed=20261245 WIN kills 81 deaths 32 steps 40\n"}
+,{"stream_name":"stdout","time":326.581380398,"data":"ep 31/50 seed=20261246 WIN kills 81 deaths 37 steps 41\n"}
+,{"stream_name":"stdout","time":327.283526077,"data":"ep 32/50 seed=20261247 WIN kills 81 deaths 41 steps 37\n"}
+,{"stream_name":"stdout","time":328.031801858,"data":"ep 33/50 seed=20261248 WIN kills 81 deaths 35 steps 40\n"}
+,{"stream_name":"stdout","time":328.775725885,"data":"ep 34/50 seed=20261249 WIN kills 81 deaths 35 steps 40\n"}
+,{"stream_name":"stdout","time":329.544555984,"data":"ep 35/50 seed=20261250 WIN kills 81 deaths 35 steps 41\n"}
+,{"stream_name":"stdout","time":330.337260381,"data":"ep 36/50 seed=20261251 WIN kills 81 deaths 35 steps 42\n"}
+,{"stream_name":"stdout","time":331.099378946,"data":"ep 37/50 seed=20261252 WIN kills 81 deaths 39 steps 39\n"}
+,{"stream_name":"stdout","time":331.831884517,"data":"ep 38/50 seed=20261253 WIN kills 81 deaths 37 steps 39\n"}
+,{"stream_name":"stdout","time":332.586039213,"data":"ep 39/50 seed=20261254 WIN kills 81 deaths 37 steps 41\n"}
+,{"stream_name":"stdout","time":333.349802233,"data":"ep 40/50 seed=20261255 WIN kills 81 deaths 48 steps 42\n"}
+,{"stream_name":"stdout","time":334.160543117,"data":"ep 41/50 seed=20261256 WIN kills 81 deaths 41 steps 45\n"}
+,{"stream_name":"stdout","time":334.837825903,"data":"ep 42/50 seed=20261257 WIN kills 81 deaths 40 steps 35\n"}
+,{"stream_name":"stdout","time":335.519739791,"data":"ep 43/50 seed=20261258 WIN kills 81 deaths 38 steps 36\n"}
+,{"stream_name":"stdout","time":336.227095945,"data":"ep 44/50 seed=20261259 WIN kills 81 deaths 41 steps 37\n"}
+,{"stream_name":"stdout","time":344.373357604,"data":"ep 45/50 seed=20261260 WIN kills 78 deaths 49 steps 500\n"}
+,{"stream_name":"stdout","time":345.133458892,"data":"ep 46/50 seed=20261261 WIN kills 81 deaths 37 steps 41\n"}
+,{"stream_name":"stdout","time":353.337219602,"data":"ep 47/50 seed=20261262 WIN kills 79 deaths 35 steps 500\n"}
+,{"stream_name":"stdout","time":361.415944901,"data":"ep 48/50 seed=20261263 WIN kills 80 deaths 39 steps 500\n"}
+,{"stream_name":"stdout","time":362.119783955,"data":"ep 49/50 seed=20261264 WIN kills 81 deaths 36 steps 37\n"}
+,{"stream_name":"stdout","time":362.92280286,"data":"ep 50/50 seed=20261265 WIN kills 81 deaths 42 steps 44\n"}
+,{"stream_name":"stdout","time":362.954493064,"data":"EVAL SERIES DONE {'a': 'qmix_v19', 'b': 'staff base', 'episodes': 50, 'W': 50, 'D': 0, 'L': 0, 'total_kills': 4040, 'total_deaths': 1952, 'kill_pct': 99.75308641975309, 'death_pct': 48.19753086419753, 'kd_ratio': 2.069672131147541, 'mean_steps': 96.48, 'S_B': 0.9515555555555556}\n"}
+,{"stream_name":"stdout","time":362.955613461,"data":"{\n"}
+,{"stream_name":"stdout","time":362.955633205,"data":"  \"mappo\": {\n"}
+,{"stream_name":"stdout","time":362.95563917,"data":"    \"a\": \"mappo_geo_sym\",\n"}
+,{"stream_name":"stdout","time":362.955644257,"data":"    \"b\": \"staff base\",\n"}
+,{"stream_name":"stdout","time":362.955649265,"data":"    \"episodes\": 50,\n"}
+,{"stream_name":"stdout","time":362.955653819,"data":"    \"W\": 50,\n"}
+,{"stream_name":"stdout","time":362.955658265,"data":"    \"D\": 0,\n"}
+,{"stream_name":"stdout","time":362.955662603,"data":"    \"L\": 0,\n"}
+,{"stream_name":"stdout","time":362.955666892,"data":"    \"total_kills\": 3957,\n"}
+,{"stream_name":"stdout","time":362.955671341,"data":"    \"total_deaths\": 1417,\n"}
+,{"stream_name":"stdout","time":362.955675751,"data":"    \"kill_pct\": 97.70370370370371,\n"}
+,{"stream_name":"stdout","time":362.95568017,"data":"    \"death_pct\": 34.98765432098765,\n"}
+,{"stream_name":"stdout","time":362.955684704,"data":"    \"kd_ratio\": 2.792519407198306,\n"}
+,{"stream_name":"stdout","time":362.955709964,"data":"    \"mean_steps\": 309.42,\n"}
+,{"stream_name":"stdout","time":362.955713607,"data":"    \"S_B\": 0.962716049382716\n"}
+,{"stream_name":"stdout","time":362.95573561,"data":"  },\n"}
+,{"stream_name":"stdout","time":362.955739537,"data":"  \"qmix\": {\n"}
+,{"stream_name":"stdout","time":362.955743139,"data":"    \"a\": \"qmix_v19\",\n"}
+,{"stream_name":"stdout","time":362.955746532,"data":"    \"b\": \"staff base\",\n"}
+,{"stream_name":"stdout","time":362.955750009,"data":"    \"episodes\": 50,\n"}
+,{"stream_name":"stdout","time":362.955753236,"data":"    \"W\": 50,\n"}
+,{"stream_name":"stdout","time":362.955756607,"data":"    \"D\": 0,\n"}
+,{"stream_name":"stdout","time":362.955760078,"data":"    \"L\": 0,\n"}
+,{"stream_name":"stdout","time":362.955763786,"data":"    \"total_kills\": 4040,\n"}
+,{"stream_name":"stdout","time":362.955767429,"data":"    \"total_deaths\": 1952,\n"}
+,{"stream_name":"stdout","time":362.955770807,"data":"    \"kill_pct\": 99.75308641975309,\n"}
+,{"stream_name":"stdout","time":362.955774501,"data":"    \"death_pct\": 48.19753086419753,\n"}
+,{"stream_name":"stdout","time":362.955778025,"data":"    \"kd_ratio\": 2.069672131147541,\n"}
+,{"stream_name":"stdout","time":362.955781447,"data":"    \"mean_steps\": 96.48,\n"}
+,{"stream_name":"stdout","time":362.955784777,"data":"    \"S_B\": 0.9515555555555556\n"}
+,{"stream_name":"stdout","time":362.955788005,"data":"  }\n"}
+,{"stream_name":"stdout","time":362.955791261,"data":"}\n"}
+,{"stream_name":"stderr","time":369.035935753,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":369.035969019,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":369.19130132,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":369.191326473,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":369.982473226,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":370.073893716,"data":"[NbConvertApp] Writing 26549 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":372.819437179,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":373.400687499,"data":"[NbConvertApp] Writing 355808 bytes to __results__.html\n"}
+]

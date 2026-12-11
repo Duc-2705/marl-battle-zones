@@ -1,0 +1,14 @@
+{
+  "a": "mappo_geo_sym",
+  "b": "staff base",
+  "games": 50,
+  "W": 50,
+  "D": 0,
+  "L": 0,
+  "total_kills": 3973,
+  "total_deaths": 1540,
+  "kill_pct": 98.09876543209876,
+  "death_pct": 38.02469135802469,
+  "mean_steps": 246.56,
+  "S_B": 0.9600740740740741
+}

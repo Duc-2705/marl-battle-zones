@@ -1,0 +1,14 @@
+{
+  "a": "qmix_v19",
+  "b": "staff base",
+  "games": 50,
+  "W": 50,
+  "D": 0,
+  "L": 0,
+  "total_kills": 4035,
+  "total_deaths": 2173,
+  "kill_pct": 99.62962962962963,
+  "death_pct": 53.65432098765432,
+  "mean_steps": 94.8,
+  "S_B": 0.9459753086419753
+}

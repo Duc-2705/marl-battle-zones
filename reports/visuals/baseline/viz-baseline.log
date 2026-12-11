@@ -1,0 +1,153 @@
+[{"stream_name":"stderr","time":8.608809834,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.60886058,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.718250347,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.718281258,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.718286612,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.71829041,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.366912173,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.366962999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.366969072,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.366973897,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.380677408,"data":"Installing battle_zones from: /tmp/battle_zones_src\n"}
+,{"stream_name":"stdout","time":49.187336569,"data":"base: /kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt\n"}
+,{"stream_name":"stdout","time":56.39783464,"data":"game 01/50 seed=20261216 sym=red WIN kills 81-31 deaths 31-81 steps 55\n"}
+,{"stream_name":"stdout","time":57.257948031,"data":"game 02/50 seed=20261217 sym=red WIN kills 81-38 deaths 38-81 steps 56\n"}
+,{"stream_name":"stdout","time":63.781043401,"data":"game 03/50 seed=20261218 sym=red WIN kills 78-35 deaths 35-78 steps 500\n"}
+,{"stream_name":"stdout","time":70.114863492,"data":"game 04/50 seed=20261219 sym=red WIN kills 78-42 deaths 42-78 steps 500\n"}
+,{"stream_name":"stdout","time":71.034661659,"data":"game 05/50 seed=20261220 sym=red WIN kills 81-18 deaths 18-81 steps 60\n"}
+,{"stream_name":"stdout","time":77.512703374,"data":"game 06/50 seed=20261221 sym=red WIN kills 79-29 deaths 29-79 steps 500\n"}
+,{"stream_name":"stdout","time":78.330348123,"data":"game 07/50 seed=20261222 sym=red WIN kills 81-29 deaths 29-81 steps 54\n"}
+,{"stream_name":"stdout","time":79.399000893,"data":"game 08/50 seed=20261223 sym=red WIN kills 81-12 deaths 12-81 steps 69\n"}
+,{"stream_name":"stdout","time":80.283214907,"data":"game 09/50 seed=20261224 sym=red WIN kills 81-25 deaths 25-81 steps 59\n"}
+,{"stream_name":"stdout","time":81.110160949,"data":"game 10/50 seed=20261225 sym=red WIN kills 81-23 deaths 23-81 steps 53\n"}
+,{"stream_name":"stdout","time":87.553158993,"data":"game 11/50 seed=20261226 sym=red WIN kills 73-37 deaths 37-73 steps 500\n"}
+,{"stream_name":"stdout","time":88.401788404,"data":"game 12/50 seed=20261227 sym=red WIN kills 81-33 deaths 33-81 steps 55\n"}
+,{"stream_name":"stdout","time":89.239755795,"data":"game 13/50 seed=20261228 sym=red WIN kills 81-22 deaths 22-81 steps 54\n"}
+,{"stream_name":"stdout","time":95.639490519,"data":"game 14/50 seed=20261229 sym=red WIN kills 76-35 deaths 35-76 steps 500\n"}
+,{"stream_name":"stdout","time":101.934852728,"data":"game 15/50 seed=20261230 sym=red WIN kills 80-32 deaths 32-80 steps 500\n"}
+,{"stream_name":"stdout","time":102.928699119,"data":"game 16/50 seed=20261231 sym=red WIN kills 81-29 deaths 29-81 steps 65\n"}
+,{"stream_name":"stdout","time":103.708892768,"data":"game 17/50 seed=20261232 sym=red WIN kills 81-27 deaths 27-81 steps 50\n"}
+,{"stream_name":"stdout","time":104.60125619,"data":"game 18/50 seed=20261233 sym=red WIN kills 81-32 deaths 32-81 steps 60\n"}
+,{"stream_name":"stdout","time":105.345925554,"data":"game 19/50 seed=20261234 sym=red WIN kills 81-26 deaths 26-81 steps 50\n"}
+,{"stream_name":"stdout","time":106.165124036,"data":"game 20/50 seed=20261235 sym=red WIN kills 81-32 deaths 32-81 steps 54\n"}
+,{"stream_name":"stdout","time":112.378743992,"data":"game 21/50 seed=20261236 sym=red WIN kills 74-28 deaths 28-74 steps 500\n"}
+,{"stream_name":"stdout","time":118.621616629,"data":"game 22/50 seed=20261237 sym=red WIN kills 70-35 deaths 35-70 steps 500\n"}
+,{"stream_name":"stdout","time":119.422075183,"data":"game 23/50 seed=20261238 sym=red WIN kills 81-36 deaths 36-81 steps 52\n"}
+,{"stream_name":"stdout","time":120.390136062,"data":"game 24/50 seed=20261239 sym=red WIN kills 81-34 deaths 34-81 steps 66\n"}
+,{"stream_name":"stdout","time":126.668585925,"data":"game 25/50 seed=20261240 sym=red WIN kills 77-32 deaths 32-77 steps 500\n"}
+,{"stream_name":"stdout","time":127.598925251,"data":"game 26/50 seed=20261241 sym=red WIN kills 81-20 deaths 20-81 steps 59\n"}
+,{"stream_name":"stdout","time":128.441448855,"data":"game 27/50 seed=20261242 sym=red WIN kills 81-30 deaths 30-81 steps 55\n"}
+,{"stream_name":"stdout","time":129.311224782,"data":"game 28/50 seed=20261243 sym=red WIN kills 81-34 deaths 34-81 steps 56\n"}
+,{"stream_name":"stdout","time":130.139138082,"data":"game 29/50 seed=20261244 sym=red WIN kills 81-29 deaths 29-81 steps 53\n"}
+,{"stream_name":"stdout","time":131.292246302,"data":"game 30/50 seed=20261245 sym=red WIN kills 81-34 deaths 34-81 steps 78\n"}
+,{"stream_name":"stdout","time":137.560024063,"data":"game 31/50 seed=20261246 sym=red WIN kills 80-35 deaths 35-80 steps 500\n"}
+,{"stream_name":"stdout","time":143.901632016,"data":"game 32/50 seed=20261247 sym=red WIN kills 78-45 deaths 45-78 steps 500\n"}
+,{"stream_name":"stdout","time":150.192417475,"data":"game 33/50 seed=20261248 sym=red WIN kills 80-24 deaths 24-80 steps 500\n"}
+,{"stream_name":"stdout","time":156.459854899,"data":"game 34/50 seed=20261249 sym=red WIN kills 80-31 deaths 31-80 steps 500\n"}
+,{"stream_name":"stdout","time":157.322458267,"data":"game 35/50 seed=20261250 sym=red WIN kills 81-38 deaths 38-81 steps 58\n"}
+,{"stream_name":"stdout","time":158.206354669,"data":"game 36/50 seed=20261251 sym=red WIN kills 81-24 deaths 24-81 steps 58\n"}
+,{"stream_name":"stdout","time":158.91044251,"data":"game 37/50 seed=20261252 sym=red WIN kills 81-23 deaths 23-81 steps 46\n"}
+,{"stream_name":"stdout","time":159.726699625,"data":"game 38/50 seed=20261253 sym=red WIN kills 81-25 deaths 25-81 steps 55\n"}
+,{"stream_name":"stdout","time":166.12439784,"data":"game 39/50 seed=20261254 sym=red WIN kills 71-42 deaths 42-71 steps 500\n"}
+,{"stream_name":"stdout","time":172.359850046,"data":"game 40/50 seed=20261255 sym=red WIN kills 79-20 deaths 20-79 steps 500\n"}
+,{"stream_name":"stdout","time":178.620547874,"data":"game 41/50 seed=20261256 sym=red WIN kills 79-31 deaths 31-79 steps 500\n"}
+,{"stream_name":"stdout","time":179.430126802,"data":"game 42/50 seed=20261257 sym=red WIN kills 81-26 deaths 26-81 steps 52\n"}
+,{"stream_name":"stdout","time":185.76402883,"data":"game 43/50 seed=20261258 sym=red WIN kills 73-37 deaths 37-73 steps 500\n"}
+,{"stream_name":"stdout","time":187.461307904,"data":"game 44/50 seed=20261259 sym=red WIN kills 81-34 deaths 34-81 steps 127\n"}
+,{"stream_name":"stdout","time":193.710031739,"data":"game 45/50 seed=20261260 sym=red WIN kills 80-44 deaths 44-80 steps 500\n"}
+,{"stream_name":"stdout","time":195.641834677,"data":"game 46/50 seed=20261261 sym=red WIN kills 81-33 deaths 33-81 steps 143\n"}
+,{"stream_name":"stdout","time":201.968255297,"data":"game 47/50 seed=20261262 sym=red WIN kills 80-32 deaths 32-80 steps 500\n"}
+,{"stream_name":"stdout","time":208.363049671,"data":"game 48/50 seed=20261263 sym=red WIN kills 79-30 deaths 30-79 steps 500\n"}
+,{"stream_name":"stdout","time":209.445979457,"data":"game 49/50 seed=20261264 sym=red WIN kills 81-35 deaths 35-81 steps 76\n"}
+,{"stream_name":"stdout","time":215.884115601,"data":"game 50/50 seed=20261265 sym=red WIN kills 80-32 deaths 32-80 steps 500\n"}
+,{"stream_name":"stdout","time":216.060479674,"data":"SERIES DONE {'a': 'mappo_geo_sym', 'b': 'staff base', 'games': 50, 'W': 50, 'D': 0, 'L': 0, 'total_kills': 3973, 'total_deaths': 1540, 'kill_pct': 98.09876543209876, 'death_pct': 38.02469135802469, 'mean_steps': 246.56, 'S_B': 0.9600740740740741}\n"}
+,{"stream_name":"stdout","time":219.064379836,"data":"game 01/50 seed=20261216 sym=red WIN kills 81-44 deaths 44-81 steps 35\n"}
+,{"stream_name":"stdout","time":219.70418037,"data":"game 02/50 seed=20261217 sym=red WIN kills 81-44 deaths 44-81 steps 36\n"}
+,{"stream_name":"stdout","time":220.392430254,"data":"game 03/50 seed=20261218 sym=red WIN kills 81-36 deaths 36-81 steps 40\n"}
+,{"stream_name":"stdout","time":221.059284613,"data":"game 04/50 seed=20261219 sym=red WIN kills 81-41 deaths 41-81 steps 39\n"}
+,{"stream_name":"stdout","time":221.781838475,"data":"game 05/50 seed=20261220 sym=red WIN kills 81-48 deaths 48-81 steps 42\n"}
+,{"stream_name":"stdout","time":222.495915576,"data":"game 06/50 seed=20261221 sym=red WIN kills 81-40 deaths 40-81 steps 42\n"}
+,{"stream_name":"stdout","time":223.267200035,"data":"game 07/50 seed=20261222 sym=red WIN kills 81-40 deaths 40-81 steps 42\n"}
+,{"stream_name":"stdout","time":223.920290606,"data":"game 08/50 seed=20261223 sym=red WIN kills 81-45 deaths 45-81 steps 37\n"}
+,{"stream_name":"stdout","time":224.635797791,"data":"game 09/50 seed=20261224 sym=red WIN kills 81-40 deaths 40-81 steps 42\n"}
+,{"stream_name":"stdout","time":225.311747352,"data":"game 10/50 seed=20261225 sym=red WIN kills 81-45 deaths 45-81 steps 39\n"}
+,{"stream_name":"stdout","time":226.062552657,"data":"game 11/50 seed=20261226 sym=red WIN kills 81-42 deaths 42-81 steps 43\n"}
+,{"stream_name":"stdout","time":233.3247936,"data":"game 12/50 seed=20261227 sym=red WIN kills 79-50 deaths 50-79 steps 500\n"}
+,{"stream_name":"stdout","time":234.033812473,"data":"game 13/50 seed=20261228 sym=red WIN kills 81-39 deaths 39-81 steps 40\n"}
+,{"stream_name":"stdout","time":234.785493121,"data":"game 14/50 seed=20261229 sym=red WIN kills 81-49 deaths 49-81 steps 44\n"}
+,{"stream_name":"stdout","time":242.013519779,"data":"game 15/50 seed=20261230 sym=red WIN kills 80-42 deaths 42-80 steps 500\n"}
+,{"stream_name":"stdout","time":242.693534704,"data":"game 16/50 seed=20261231 sym=red WIN kills 81-36 deaths 36-81 steps 38\n"}
+,{"stream_name":"stdout","time":243.394132894,"data":"game 17/50 seed=20261232 sym=red WIN kills 81-38 deaths 38-81 steps 38\n"}
+,{"stream_name":"stdout","time":244.030521149,"data":"game 18/50 seed=20261233 sym=red WIN kills 81-45 deaths 45-81 steps 37\n"}
+,{"stream_name":"stdout","time":251.28186319,"data":"game 19/50 seed=20261234 sym=red WIN kills 79-45 deaths 45-79 steps 500\n"}
+,{"stream_name":"stdout","time":252.002786484,"data":"game 20/50 seed=20261235 sym=red WIN kills 81-44 deaths 44-81 steps 40\n"}
+,{"stream_name":"stdout","time":252.66549342,"data":"game 21/50 seed=20261236 sym=red WIN kills 81-48 deaths 48-81 steps 38\n"}
+,{"stream_name":"stdout","time":253.405533514,"data":"game 22/50 seed=20261237 sym=red WIN kills 81-45 deaths 45-81 steps 41\n"}
+,{"stream_name":"stdout","time":254.153695612,"data":"game 23/50 seed=20261238 sym=red WIN kills 81-41 deaths 41-81 steps 43\n"}
+,{"stream_name":"stdout","time":254.849396098,"data":"game 24/50 seed=20261239 sym=red WIN kills 81-40 deaths 40-81 steps 40\n"}
+,{"stream_name":"stdout","time":255.554754687,"data":"game 25/50 seed=20261240 sym=red WIN kills 81-49 deaths 49-81 steps 42\n"}
+,{"stream_name":"stdout","time":256.237511588,"data":"game 26/50 seed=20261241 sym=red WIN kills 81-40 deaths 40-81 steps 40\n"}
+,{"stream_name":"stdout","time":256.984047082,"data":"game 27/50 seed=20261242 sym=red WIN kills 81-46 deaths 46-81 steps 44\n"}
+,{"stream_name":"stdout","time":257.576966969,"data":"game 28/50 seed=20261243 sym=red WIN kills 81-36 deaths 36-81 steps 34\n"}
+,{"stream_name":"stdout","time":258.268628925,"data":"game 29/50 seed=20261244 sym=red WIN kills 81-43 deaths 43-81 steps 40\n"}
+,{"stream_name":"stdout","time":258.969033654,"data":"game 30/50 seed=20261245 sym=red WIN kills 81-44 deaths 44-81 steps 41\n"}
+,{"stream_name":"stdout","time":259.682827952,"data":"game 31/50 seed=20261246 sym=red WIN kills 81-50 deaths 50-81 steps 40\n"}
+,{"stream_name":"stdout","time":266.991682791,"data":"game 32/50 seed=20261247 sym=red WIN kills 78-52 deaths 52-78 steps 500\n"}
+,{"stream_name":"stdout","time":267.645129888,"data":"game 33/50 seed=20261248 sym=red WIN kills 81-38 deaths 38-81 steps 37\n"}
+,{"stream_name":"stdout","time":274.897291235,"data":"game 34/50 seed=20261249 sym=red WIN kills 80-45 deaths 45-80 steps 500\n"}
+,{"stream_name":"stdout","time":275.555218957,"data":"game 35/50 seed=20261250 sym=red WIN kills 81-47 deaths 47-81 steps 37\n"}
+,{"stream_name":"stdout","time":276.253744832,"data":"game 36/50 seed=20261251 sym=red WIN kills 81-42 deaths 42-81 steps 38\n"}
+,{"stream_name":"stdout","time":276.94128805,"data":"game 37/50 seed=20261252 sym=red WIN kills 81-41 deaths 41-81 steps 38\n"}
+,{"stream_name":"stdout","time":277.634178315,"data":"game 38/50 seed=20261253 sym=red WIN kills 81-49 deaths 49-81 steps 41\n"}
+,{"stream_name":"stdout","time":278.301188585,"data":"game 39/50 seed=20261254 sym=red WIN kills 81-40 deaths 40-81 steps 38\n"}
+,{"stream_name":"stdout","time":279.020120438,"data":"game 40/50 seed=20261255 sym=red WIN kills 81-40 deaths 40-81 steps 42\n"}
+,{"stream_name":"stdout","time":279.726454874,"data":"game 41/50 seed=20261256 sym=red WIN kills 81-42 deaths 42-81 steps 41\n"}
+,{"stream_name":"stdout","time":280.334474615,"data":"game 42/50 seed=20261257 sym=red WIN kills 81-38 deaths 38-81 steps 34\n"}
+,{"stream_name":"stdout","time":281.018076753,"data":"game 43/50 seed=20261258 sym=red WIN kills 81-44 deaths 44-81 steps 39\n"}
+,{"stream_name":"stdout","time":281.735196477,"data":"game 44/50 seed=20261259 sym=red WIN kills 81-52 deaths 52-81 steps 42\n"}
+,{"stream_name":"stdout","time":282.418054247,"data":"game 45/50 seed=20261260 sym=red WIN kills 81-43 deaths 43-81 steps 38\n"}
+,{"stream_name":"stdout","time":283.140667165,"data":"game 46/50 seed=20261261 sym=red WIN kills 81-36 deaths 36-81 steps 40\n"}
+,{"stream_name":"stdout","time":290.458869486,"data":"game 47/50 seed=20261262 sym=red WIN kills 75-46 deaths 46-75 steps 500\n"}
+,{"stream_name":"stdout","time":291.13495775,"data":"game 48/50 seed=20261263 sym=red WIN kills 81-45 deaths 45-81 steps 39\n"}
+,{"stream_name":"stdout","time":291.761871658,"data":"game 49/50 seed=20261264 sym=red WIN kills 81-46 deaths 46-81 steps 36\n"}
+,{"stream_name":"stdout","time":292.499519406,"data":"game 50/50 seed=20261265 sym=red WIN kills 81-52 deaths 52-81 steps 43\n"}
+,{"stream_name":"stdout","time":292.631560165,"data":"SERIES DONE {'a': 'qmix_v19', 'b': 'staff base', 'games': 50, 'W': 50, 'D': 0, 'L': 0, 'total_kills': 4035, 'total_deaths': 2173, 'kill_pct': 99.62962962962963, 'death_pct': 53.65432098765432, 'mean_steps': 94.8, 'S_B': 0.9459753086419753}\n"}
+,{"stream_name":"stdout","time":292.632395395,"data":"{\n"}
+,{"stream_name":"stdout","time":292.63241348,"data":"  \"sym\": {\n"}
+,{"stream_name":"stdout","time":292.632418183,"data":"    \"a\": \"mappo_geo_sym\",\n"}
+,{"stream_name":"stdout","time":292.632422229,"data":"    \"b\": \"staff base\",\n"}
+,{"stream_name":"stdout","time":292.632426334,"data":"    \"games\": 50,\n"}
+,{"stream_name":"stdout","time":292.632429848,"data":"    \"W\": 50,\n"}
+,{"stream_name":"stdout","time":292.632432951,"data":"    \"D\": 0,\n"}
+,{"stream_name":"stdout","time":292.632436653,"data":"    \"L\": 0,\n"}
+,{"stream_name":"stdout","time":292.632440485,"data":"    \"total_kills\": 3973,\n"}
+,{"stream_name":"stdout","time":292.632444503,"data":"    \"total_deaths\": 1540,\n"}
+,{"stream_name":"stdout","time":292.632448485,"data":"    \"kill_pct\": 98.09876543209876,\n"}
+,{"stream_name":"stdout","time":292.632452468,"data":"    \"death_pct\": 38.02469135802469,\n"}
+,{"stream_name":"stdout","time":292.632456293,"data":"    \"mean_steps\": 246.56,\n"}
+,{"stream_name":"stdout","time":292.63246005,"data":"    \"S_B\": 0.9600740740740741\n"}
+,{"stream_name":"stdout","time":292.632463334,"data":"  },\n"}
+,{"stream_name":"stdout","time":292.632466389,"data":"  \"v19\": {\n"}
+,{"stream_name":"stdout","time":292.632469694,"data":"    \"a\": \"qmix_v19\",\n"}
+,{"stream_name":"stdout","time":292.632472989,"data":"    \"b\": \"staff base\",\n"}
+,{"stream_name":"stdout","time":292.632476291,"data":"    \"games\": 50,\n"}
+,{"stream_name":"stdout","time":292.632479373,"data":"    \"W\": 50,\n"}
+,{"stream_name":"stdout","time":292.632484031,"data":"    \"D\": 0,\n"}
+,{"stream_name":"stdout","time":292.63249146,"data":"    \"L\": 0,\n"}
+,{"stream_name":"stdout","time":292.632493746,"data":"    \"total_kills\": 4035,\n"}
+,{"stream_name":"stdout","time":292.632496036,"data":"    \"total_deaths\": 2173,\n"}
+,{"stream_name":"stdout","time":292.63249825,"data":"    \"kill_pct\": 99.62962962962963,\n"}
+,{"stream_name":"stdout","time":292.632500632,"data":"    \"death_pct\": 53.65432098765432,\n"}
+,{"stream_name":"stdout","time":292.632502822,"data":"    \"mean_steps\": 94.8,\n"}
+,{"stream_name":"stdout","time":292.632505076,"data":"    \"S_B\": 0.9459753086419753\n"}
+,{"stream_name":"stdout","time":292.632507208,"data":"  }\n"}
+,{"stream_name":"stdout","time":292.632509273,"data":"}\n"}
+,{"stream_name":"stderr","time":298.434734516,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":298.434781701,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":298.602548326,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":298.602584374,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":299.418250553,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":299.50555996,"data":"[NbConvertApp] Writing 29188 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":302.179557937,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":302.821903446,"data":"[NbConvertApp] Writing 367461 bytes to __results__.html\n"}
+]

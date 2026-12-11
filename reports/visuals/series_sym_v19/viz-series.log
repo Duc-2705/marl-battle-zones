@@ -1,0 +1,85 @@
+[{"stream_name":"stderr","time":6.605926305,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.605968692,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.501734811,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.501792057,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.501797853,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.50180217,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.10022726,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.100249379,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.100252506,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.100254987,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.141879209,"data":"Installing battle_zones from: /tmp/battle_zones_src\n"}
+,{"stream_name":"stdout","time":56.702775602,"data":"game 01/50 seed=20261216 sym=red LOSS kills 69-75 deaths 75-69 steps 500\n"}
+,{"stream_name":"stdout","time":63.58326155,"data":"game 02/50 seed=20261216 sym=blue DRAW kills 66-66 deaths 66-66 steps 500\n"}
+,{"stream_name":"stdout","time":70.681910651,"data":"game 03/50 seed=20261217 sym=red WIN kills 67-62 deaths 62-67 steps 500\n"}
+,{"stream_name":"stdout","time":77.422207325,"data":"game 04/50 seed=20261217 sym=blue WIN kills 73-67 deaths 67-73 steps 500\n"}
+,{"stream_name":"stdout","time":84.209578162,"data":"game 05/50 seed=20261218 sym=red LOSS kills 68-75 deaths 75-68 steps 500\n"}
+,{"stream_name":"stdout","time":90.890548446,"data":"game 06/50 seed=20261218 sym=blue LOSS kills 72-75 deaths 75-72 steps 500\n"}
+,{"stream_name":"stdout","time":97.771464043,"data":"game 07/50 seed=20261219 sym=red LOSS kills 64-66 deaths 66-64 steps 500\n"}
+,{"stream_name":"stdout","time":104.615965996,"data":"game 08/50 seed=20261219 sym=blue WIN kills 71-63 deaths 63-71 steps 500\n"}
+,{"stream_name":"stdout","time":111.367002519,"data":"game 09/50 seed=20261220 sym=red WIN kills 70-67 deaths 67-70 steps 500\n"}
+,{"stream_name":"stdout","time":118.134817143,"data":"game 10/50 seed=20261220 sym=blue WIN kills 70-68 deaths 68-70 steps 500\n"}
+,{"stream_name":"stdout","time":125.030430833,"data":"game 11/50 seed=20261221 sym=red LOSS kills 72-74 deaths 74-72 steps 500\n"}
+,{"stream_name":"stdout","time":132.008606417,"data":"game 12/50 seed=20261221 sym=blue LOSS kills 64-71 deaths 71-64 steps 500\n"}
+,{"stream_name":"stdout","time":138.899200187,"data":"game 13/50 seed=20261222 sym=red WIN kills 66-61 deaths 61-66 steps 500\n"}
+,{"stream_name":"stdout","time":145.688559556,"data":"game 14/50 seed=20261222 sym=blue WIN kills 66-64 deaths 64-66 steps 500\n"}
+,{"stream_name":"stdout","time":152.367013483,"data":"game 15/50 seed=20261223 sym=red LOSS kills 72-74 deaths 74-72 steps 500\n"}
+,{"stream_name":"stdout","time":159.060220281,"data":"game 16/50 seed=20261223 sym=blue DRAW kills 67-67 deaths 67-67 steps 500\n"}
+,{"stream_name":"stdout","time":165.941726233,"data":"game 17/50 seed=20261224 sym=red LOSS kills 68-75 deaths 75-68 steps 500\n"}
+,{"stream_name":"stdout","time":172.879330941,"data":"game 18/50 seed=20261224 sym=blue WIN kills 63-62 deaths 62-63 steps 500\n"}
+,{"stream_name":"stdout","time":179.59322738,"data":"game 19/50 seed=20261225 sym=red LOSS kills 68-75 deaths 75-68 steps 500\n"}
+,{"stream_name":"stdout","time":186.271908765,"data":"game 20/50 seed=20261225 sym=blue LOSS kills 70-74 deaths 74-70 steps 500\n"}
+,{"stream_name":"stdout","time":192.980819357,"data":"game 21/50 seed=20261226 sym=red WIN kills 70-67 deaths 67-70 steps 500\n"}
+,{"stream_name":"stdout","time":199.817960653,"data":"game 22/50 seed=20261226 sym=blue WIN kills 71-64 deaths 64-71 steps 500\n"}
+,{"stream_name":"stdout","time":206.615941281,"data":"game 23/50 seed=20261227 sym=red LOSS kills 70-72 deaths 72-70 steps 500\n"}
+,{"stream_name":"stdout","time":213.373017684,"data":"game 24/50 seed=20261227 sym=blue WIN kills 73-70 deaths 70-73 steps 500\n"}
+,{"stream_name":"stdout","time":220.164931268,"data":"game 25/50 seed=20261228 sym=red WIN kills 63-60 deaths 60-63 steps 500\n"}
+,{"stream_name":"stdout","time":226.879999628,"data":"game 26/50 seed=20261228 sym=blue DRAW kills 68-68 deaths 68-68 steps 500\n"}
+,{"stream_name":"stdout","time":233.663655134,"data":"game 27/50 seed=20261229 sym=red WIN kills 72-71 deaths 71-72 steps 500\n"}
+,{"stream_name":"stdout","time":240.427840594,"data":"game 28/50 seed=20261229 sym=blue WIN kills 68-56 deaths 56-68 steps 500\n"}
+,{"stream_name":"stdout","time":247.201609013,"data":"game 29/50 seed=20261230 sym=red WIN kills 71-69 deaths 69-71 steps 500\n"}
+,{"stream_name":"stdout","time":254.032812555,"data":"game 30/50 seed=20261230 sym=blue WIN kills 68-61 deaths 61-68 steps 500\n"}
+,{"stream_name":"stdout","time":260.775924823,"data":"game 31/50 seed=20261231 sym=red LOSS kills 64-65 deaths 65-64 steps 500\n"}
+,{"stream_name":"stdout","time":267.470260335,"data":"game 32/50 seed=20261231 sym=blue LOSS kills 72-74 deaths 74-72 steps 500\n"}
+,{"stream_name":"stdout","time":274.347503765,"data":"game 33/50 seed=20261232 sym=red LOSS kills 67-69 deaths 69-67 steps 500\n"}
+,{"stream_name":"stdout","time":281.096445883,"data":"game 34/50 seed=20261232 sym=blue LOSS kills 67-68 deaths 68-67 steps 500\n"}
+,{"stream_name":"stdout","time":287.800854986,"data":"game 35/50 seed=20261233 sym=red LOSS kills 66-72 deaths 72-66 steps 500\n"}
+,{"stream_name":"stdout","time":294.505755046,"data":"game 36/50 seed=20261233 sym=blue WIN kills 72-68 deaths 68-72 steps 500\n"}
+,{"stream_name":"stdout","time":301.268194792,"data":"game 37/50 seed=20261234 sym=red LOSS kills 70-72 deaths 72-70 steps 500\n"}
+,{"stream_name":"stdout","time":308.232908121,"data":"game 38/50 seed=20261234 sym=blue WIN kills 74-66 deaths 66-74 steps 500\n"}
+,{"stream_name":"stdout","time":315.023934782,"data":"game 39/50 seed=20261235 sym=red WIN kills 66-65 deaths 65-66 steps 500\n"}
+,{"stream_name":"stdout","time":321.67864582,"data":"game 40/50 seed=20261235 sym=blue WIN kills 74-69 deaths 69-74 steps 500\n"}
+,{"stream_name":"stdout","time":328.409852477,"data":"game 41/50 seed=20261236 sym=red WIN kills 66-65 deaths 65-66 steps 500\n"}
+,{"stream_name":"stdout","time":335.268574769,"data":"game 42/50 seed=20261236 sym=blue WIN kills 67-63 deaths 63-67 steps 500\n"}
+,{"stream_name":"stdout","time":342.100260051,"data":"game 43/50 seed=20261237 sym=red LOSS kills 69-70 deaths 70-69 steps 500\n"}
+,{"stream_name":"stdout","time":348.776997369,"data":"game 44/50 seed=20261237 sym=blue LOSS kills 67-70 deaths 70-67 steps 500\n"}
+,{"stream_name":"stdout","time":355.464899198,"data":"game 45/50 seed=20261238 sym=red LOSS kills 67-76 deaths 76-67 steps 500\n"}
+,{"stream_name":"stdout","time":362.251853076,"data":"game 46/50 seed=20261238 sym=blue WIN kills 71-68 deaths 68-71 steps 500\n"}
+,{"stream_name":"stdout","time":368.976198991,"data":"game 47/50 seed=20261239 sym=red LOSS kills 70-71 deaths 71-70 steps 500\n"}
+,{"stream_name":"stdout","time":375.56575803,"data":"game 48/50 seed=20261239 sym=blue WIN kills 74-70 deaths 70-74 steps 500\n"}
+,{"stream_name":"stdout","time":382.315906903,"data":"game 49/50 seed=20261240 sym=red WIN kills 69-62 deaths 62-69 steps 500\n"}
+,{"stream_name":"stdout","time":389.088228789,"data":"game 50/50 seed=20261240 sym=blue WIN kills 67-63 deaths 63-67 steps 500\n"}
+,{"stream_name":"stdout","time":389.247005523,"data":"SERIES DONE {'a': 'mappo_geo_sym', 'b': 'qmix_v19', 'games': 50, 'W': 26, 'D': 3, 'L': 21, 'total_kills': 3439, 'total_deaths': 3405, 'kill_pct': 84.91358024691358, 'death_pct': 84.07407407407408, 'mean_steps': 500.0, 'S_B': 0.5408395061728396}\n"}
+,{"stream_name":"stdout","time":389.247802523,"data":"{\n"}
+,{"stream_name":"stdout","time":389.247825904,"data":"  \"a\": \"mappo_geo_sym\",\n"}
+,{"stream_name":"stdout","time":389.247830321,"data":"  \"b\": \"qmix_v19\",\n"}
+,{"stream_name":"stdout","time":389.247833276,"data":"  \"games\": 50,\n"}
+,{"stream_name":"stdout","time":389.24783619,"data":"  \"W\": 26,\n"}
+,{"stream_name":"stdout","time":389.247838873,"data":"  \"D\": 3,\n"}
+,{"stream_name":"stdout","time":389.247841603,"data":"  \"L\": 21,\n"}
+,{"stream_name":"stdout","time":389.24784495,"data":"  \"total_kills\": 3439,\n"}
+,{"stream_name":"stdout","time":389.247869322,"data":"  \"total_deaths\": 3405,\n"}
+,{"stream_name":"stdout","time":389.247874395,"data":"  \"kill_pct\": 84.91358024691358,\n"}
+,{"stream_name":"stdout","time":389.24787936,"data":"  \"death_pct\": 84.07407407407408,\n"}
+,{"stream_name":"stdout","time":389.247884325,"data":"  \"mean_steps\": 500.0,\n"}
+,{"stream_name":"stdout","time":389.247888947,"data":"  \"S_B\": 0.5408395061728396\n"}
+,{"stream_name":"stdout","time":389.24789433,"data":"}\n"}
+,{"stream_name":"stderr","time":394.996755379,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":394.996802404,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":395.141461425,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":395.14150985,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":395.87761887,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":395.954860046,"data":"[NbConvertApp] Writing 23706 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":398.436911413,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":398.981695789,"data":"[NbConvertApp] Writing 360585 bytes to __results__.html\n"}
+]

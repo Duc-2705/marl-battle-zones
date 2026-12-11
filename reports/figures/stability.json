@@ -1,0 +1,62 @@
+[
+  {
+    "model": "mappo_geo_sym",
+    "setting": "easy",
+    "points": 163,
+    "steps": 208640,
+    "win_first_q": 0.455,
+    "win_last_q": 0.455,
+    "win_std": 0.158,
+    "win_step_change": 0.167,
+    "win_range": 0.8,
+    "loss_median": 3.7584,
+    "loss_p95_over_median": 1.6,
+    "loss_max": 8.4068,
+    "entropy_first_last": "2.91 -> 0.78"
+  },
+  {
+    "model": "mappo_geo_sym",
+    "setting": "hard",
+    "points": 197,
+    "steps": 252160,
+    "win_first_q": 0.499,
+    "win_last_q": 0.439,
+    "win_std": 0.173,
+    "win_step_change": 0.151,
+    "win_range": 0.9,
+    "loss_median": 3.2178,
+    "loss_p95_over_median": 1.84,
+    "loss_max": 7.3548,
+    "entropy_first_last": "2.89 -> 0.59"
+  },
+  {
+    "model": "qmix_v19",
+    "setting": "easy",
+    "points": 20,
+    "steps": 40000,
+    "win_first_q": 0.5,
+    "win_last_q": 0.44,
+    "win_std": 0.189,
+    "win_step_change": 0.121,
+    "win_range": 0.9,
+    "loss_median": 0.0117,
+    "loss_p95_over_median": 4.06,
+    "loss_max": 0.0603,
+    "imitation_first_last": "1.02 -> 0.00"
+  },
+  {
+    "model": "qmix_v19",
+    "setting": "hard",
+    "points": 40,
+    "steps": 80000,
+    "win_first_q": 0.5,
+    "win_last_q": 0.48,
+    "win_std": 0.189,
+    "win_step_change": 0.131,
+    "win_range": 0.9,
+    "loss_median": 0.0284,
+    "loss_p95_over_median": 5.29,
+    "loss_max": 0.2058,
+    "imitation_first_last": "1.00 -> 0.00"
+  }
+]

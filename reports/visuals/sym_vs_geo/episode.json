@@ -1,0 +1,18 @@
+{
+  "winner": "red",
+  "steps": 500,
+  "red_kills": 77,
+  "blue_kills": 57,
+  "red_deaths": 57,
+  "blue_deaths": 77,
+  "red": {
+    "policy": "mappo_geo_sym",
+    "path": "/kaggle/input/datasets/phongnguyen0301/policy-duel-ckpts-v14/geosym.pt"
+  },
+  "blue": {
+    "policy": "mappo_geo",
+    "path": "/kaggle/input/datasets/phongnguyen0301/policy-duel-ckpts-v14/geo.pt"
+  },
+  "seed": 20261216,
+  "setting": "hard"
+}
