@@ -11,7 +11,8 @@ MODELS = [("mappo_geo", "geo.pt"), ("qtran_floor_b16", "qtran.pt"), ("mappo_geo_
           ("maddpg_selfplay", "maddpg.pt"), ("vdn_geo_shaping", "vdnshaping.pt"),
           ("mappo_geo_sym", "geosym.pt"), ("mappo_geo_imit03", "imit03.pt"),
           ("ippo_geo_combat", "ippocombat.pt"), ("ippo_geo", "ippo.pt"),
-          ("mappo_heur13c_combat", "heur13c.pt"), ("qmix_v19", "v19.pt")]
+          ("mappo_heur13c_combat", "heur13c.pt"), ("qmix_v19", "v19.pt"),
+          ("mappo_geo_sym_floor", "geosymfloor.pt")]
 NAMES = [m[0] for m in MODELS]
 N = len(NAMES)
 TEAM = 81
@@ -38,7 +39,7 @@ def sb(cell):
     return 0.8 * (w + 0.5 * d) + 0.2 * (kill - death + 100) / 200, w, d, kill, death
 
 
-lines = ["# Round-robin tournament — top 10 experiments + QMIX v19", "",
+lines = ["# Round-robin tournament — top 11 experiments + QMIX v19", "",
          "Hard, 25 seed pairs per matchup (each seed played from both sides), greedy actions, 500 cycles.",
          "Cell = `W/D/L · K/D` of the row model against the column model (50 games per cell).",
          "`S_B` follows the Subtask B formula with the column model as the baseline opponent.", ""]
