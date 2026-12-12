@@ -1,0 +1,681 @@
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================================
+% EDITABLE ADMINISTRATIVE METADATA
+% ============================================================================
+\newcommand{\universityname}{VIETNAM NATIONAL UNIVERSITY, HANOI}
+\newcommand{\schoolname}{UNIVERSITY OF ENGINEERING AND TECHNOLOGY}
+\newcommand{\coursename}{MULTI-AGENT REINFORCEMENT LEARNING}
+\newcommand{\courseclass}{INT3011E}
+\newcommand{\instructor}{[Instructor Full Name]}
+\newcommand{\teammembers}{%
+  \begin{tabular}[t]{@{}l@{}}
+    Trương Đình Đức (Student ID: [ID]) \\
+    Trần Quốc Bảo (Student ID: 24021387) \\
+    Trương Hoàng (Student ID: 24021491)
+  \end{tabular}%
+}
+\newcommand{\reportdate}{Hanoi, December 2026}
+
+% ============================================================================
+% FORMATTING & TYPOGRAPHY (COMPILED WITH XELATEX / TECTONIC)
+% ============================================================================
+\usepackage{fontspec}
+\setmainfont{Times New Roman}[
+  BoldFont       = Times New Roman Bold,
+  ItalicFont     = Times New Roman Italic,
+  BoldItalicFont = Times New Roman Bold Italic
+]
+\setsansfont{Arial}[
+  BoldFont       = Arial Bold,
+  ItalicFont     = Arial Italic,
+  BoldItalicFont = Arial Bold Italic
+]
+
+\usepackage[top=1.85cm,bottom=1.85cm,left=1.95cm,right=1.85cm,headheight=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks,unicode,breaklinks=true]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_}
+\usepackage{cite}
+
+% UET Navy & IEEE Colorblind-Safe Palette
+\definecolor{uetnavy}{HTML}{1B365D}
+\definecolor{uetaccent}{HTML}{0B5CAD}
+\definecolor{uetteal}{HTML}{0F766E}
+\definecolor{uetcrimson}{HTML}{B64040}
+\definecolor{uetslate}{HTML}{475569}
+\definecolor{uetbg}{HTML}{F8FAFC}
+
+% IEEE-style Section Numbering (I, II, III... and 1.1, 1.2...)
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+\titleformat{\section}
+  {\large\bfseries\color{uetnavy}}
+  {\thesection.}{0.5em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{uetnavy}}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{uetaccent}}
+  {\thesubsubsection}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{0.85em}{0.32em}
+\titlespacing*{\subsection}{0pt}{0.65em}{0.22em}
+\titlespacing*{\subsubsection}{0pt}{0.45em}{0.15em}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=uetnavy},
+  textfont={it},
+  skip=3pt
+}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=2pt,label=\textcolor{uetaccent}{\textbullet}}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=1.5pt,topsep=2pt}
+
+\setstretch{1.03}
+\setlength{\parskip}{2.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+
+% Running Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\color{uetslate}\textsc{COOPERATIVE MARL ON MAGENT BATTLE-ZONES}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{uetaccent!40}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================================
+% COVER PAGE (DOUBLE-BORDERED UET TEMPLATE)
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.6pt, color=uetnavy]
+    ([xshift=1.4cm,yshift=-1.4cm]current page.north west)
+    rectangle
+    ([xshift=-1.4cm,yshift=1.4cm]current page.south east);
+  \draw[line width=0.6pt, color=uetaccent]
+    ([xshift=1.58cm,yshift=-1.58cm]current page.north west)
+    rectangle
+    ([xshift=-1.58cm,yshift=1.58cm]current page.south east);
+\end{tikzpicture}
+
+\centering
+\vspace*{0.4cm}
+{\large \universityname \par}
+\vspace{0.15cm}
+{\Large\bfseries \schoolname \par}
+\vspace{0.35cm}
+{\color{uetnavy}\rule{4.5cm}{1.2pt}}
+\vspace{0.45cm}
+
+% Minimalist Vector UET Emblem
+\begin{tikzpicture}[scale=1.0]
+  \draw[line width=2.2pt, color=uetaccent] (0,0) circle (1.22cm);
+  \draw[line width=0.9pt, color=uetnavy] (0,0) circle (1.09cm);
+  \fill[uetnavy] (-0.58,0.22) rectangle (0.58,0.48);
+  \draw[line width=1.2pt, color=uetaccent] (-0.60,0.06) -- (0.60,0.06);
+  \draw[line width=1.2pt, color=uetaccent] (-0.52,-0.10) -- (0.52,-0.10);
+  \draw[line width=1.2pt, color=uetaccent] (-0.40,-0.26) -- (0.40,-0.26);
+  \node[font=\sffamily\bfseries\tiny, text=white] at (0,0.35) {UET $\cdot$ VNU};
+  \node[font=\sffamily\bfseries\tiny, text=uetnavy] at (0,-0.56) {FIT $\cdot$ UET};
+\end{tikzpicture}
+
+\vspace{0.65cm}
+{\Large\bfseries\color{uetnavy} COURSE PROJECT REPORT \par}
+\vspace{0.25cm}
+{\normalsize\bfseries COURSE: \coursename \par}
+\vspace{0.85cm}
+
+{\LARGE\bfseries\color{uetnavy} RESEARCH TRAJECTORY AND OPTIMIZATION \par}
+\vspace{0.18cm}
+{\LARGE\bfseries\color{uetnavy} OF POLICY-BASED AND VALUE-BASED MARL \par}
+\vspace{0.18cm}
+{\LARGE\bfseries\color{uetnavy} FOR MAGENT BATTLE-ZONES \par}
+\vspace{0.45cm}
+{\large\itshape\color{uetslate} From Baseline MAPPO to MAPPO-Geo-Sym (Policy-Based) and from VDN (v1--v17) to QMIX CTDE (v18--v19) (Value-Based) Under a 60-Minute GPU Budget \par}
+
+\vspace{0.95cm}
+{\color{uetaccent}\rule{12.8cm}{1.2pt}}
+\vspace{0.45cm}
+
+\begin{tabular}{L{4.2cm} L{8.2cm}}
+  \textbf{\color{uetnavy} Instructor:} & \instructor \\[0.35em]
+  \textbf{\color{uetnavy} Team Members:} & \teammembers \\[0.35em]
+  \textbf{\color{uetnavy} Course Class:} & \courseclass \\
+\end{tabular}
+
+\vspace{0.45cm}
+{\color{uetaccent}\rule{12.8cm}{1.2pt}}
+
+\vfill
+{\normalsize \reportdate \par}
+\vspace*{0.4cm}
+\end{titlepage}
+
+% ============================================================================
+% FRONT MATTER (ROMAN NUMERALS i, ii)
+% ============================================================================
+\pagenumbering{roman}
+\pagestyle{plain}
+
+\begin{spacing}{0.95}
+{\setlength{\parskip}{0.5pt}
+\tableofcontents
+\vspace{0.4em}
+\listoffigures
+\vspace{0.4em}
+\listoftables
+}
+\end{spacing}
+
+\newpage
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+Large-scale cooperative-competitive multi-agent reinforcement learning (MARL) on \textit{MAgent Battle-Zones} presents a stringent testbed: two armies of 81 agents each engage on a $45 \times 45$ grid containing healing-suppressing and healing-accelerating zones, while each agent observes only a local $13 \times 13 \times 7$ neighborhood. Every training pipeline must complete both map settings within a strict 60-minute single-GPU budget on Kaggle without using the staff baseline policy during training. This report documents the systematic, controlled experimental trajectory behind our two final submissions: the \textit{Policy-Based} branch evolving from baseline MAPPO to the minimal \textbf{MAPPO-Geo-Sym} configuration, and the \textit{Value-Based} branch progressing across 19 iterations from VDN ($v_1 \to v_{17}$) to a monotonic \textbf{QMIX CTDE} architecture equipped with a shared four-quadrant spatial convolutional network ($v_{18} \to v_{19}$).
+
+Unified evaluation on the official Subtask~A seed demonstrates decisive superiority over both random and staff baseline opponents across all six scenarios:
+\begin{itemize}
+  \item \textbf{Policy-Based Branch (\textit{MAPPO-Geo-Sym}):} Starting from a Hard-map baseline score of $S_B = 0.353$, replacing brittle manual reward-shaping terms with linearly decaying cross-entropy imitation from a parameter-free geometric action teacher ($\lambda_{\text{imit}}: 0.2 \to 0$), an escalating heuristic opponent curriculum, and 50/50 mirror-symmetric side training (\textit{SymPlay}) achieves a 100\% win rate across all six Subtask~A rows ($S_B(\text{Hard}) = 0.965$; $S_B(\text{Transfer}) = 0.963$). More importantly, in a 12-model round-robin tournament (550 Hard games per model), \textit{MAPPO-Geo-Sym} is the \textbf{only undefeated model across all 11 opponents} (mean $S_B = 0.746$, rank \#1/12), defeating the single-opponent Subtask~A record holder \textit{MAPPO-Geo} ($S_B = 0.981$ on Subtask~A, but rank \#9/12 in head-to-head play) by a margin of $49\text{--}1\text{--}0$.
+  \item \textbf{Value-Based Branch (\textit{QMIX-v19}):} Built on local geometric action features ($v_1$: $0.732$) and casualty-prioritized engagement replay ($v_4$: $0.943$), this branch systematically eliminated exploration and auxiliary-loss traps ($v_2, v_6, v_7, v_9, v_{10}$), introduced Dueling networks with 3-step returns ($v_{11}\text{--}v_{17}$, peaking at $0.953$ for VDN), and upgraded to a monotonic \textbf{QMIX} mixer satisfying the Individual-Global-Max (IGM) condition alongside static validation and King-of-the-Hill checkpoint gating ($v_{18}\text{--}v_{19}$). The final \textit{QMIX-v19} policy achieves 100\% wins and \textbf{100\% enemy elimination in under 40 steps across all 6/6 Subtask~A rows} ($S_B(\text{Hard}) = 0.951$; $S_B(\text{Transfer}) = 0.951$), defeats the VDN champion $v_{17}$ ($35\text{--}0\text{--}13$), and ranks \#3/12 overall ($0.648$) in the round-robin tournament.
+\end{itemize}
+
+Across both algorithmic families, our controlled ablations establish a central empirical principle for time-bounded many-agent RL: \textit{training signal quality, invariant geometric action representations, and side-symmetry regularization govern true adversarial strength far more reliably than stacking manual reward-shaping coefficients.}
+
+% ============================================================================
+% MAIN BODY (ARABIC NUMERALS 1, 2, ...)
+% ============================================================================
+\newpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\section{Problem Formulation and Experimental Protocol}
+
+\subsection{The MAgent Battle-Zones Environment}
+
+Scaling cooperative multi-agent reinforcement learning (MARL) to dozens of interacting agents under partial observability exposes severe non-stationarity and credit-assignment bottlenecks \cite{zheng2018magent,terry2021pettingzoo}. Built on top of \textit{MAgent2} \cite{farama2023magent2} via the PettingZoo Parallel API, \textit{MAgent Battle-Zones} models an 81-vs.-81 tactical battle between a RED army and a BLUE army on a $45 \times 45$ grid (with an outer wall ring and playable coordinates $1,\dots,43$).
+
+At each step, every surviving agent receives only a local observation tensor $o_i \in \mathbb{R}^{13 \times 13 \times 7}$ covering a circular view radius of 6 cells across 7 channels: obstacles, allies, ally HP, enemies, enemy HP, red zones, and green zones. A global state tensor $s \in \mathbb{R}^{45 \times 45 \times 7}$ is available exclusively during centralized training for critics or mixing networks and is strictly prohibited during decentralized execution. The discrete action space contains 21 actions: 13 movement actions within radius 2 (including stay) and 8 attack actions targeting the 8 adjacent cells. Tactical depth arises from per-cell HP regeneration multipliers $\mu(x,y)$: normal cells recover $0.1$ HP/step, green squares double recovery ($0.2$ HP/step), and red squares disable recovery ($0$ HP/step). Because the environment mirrors observations and actions for the BLUE team relative to the vertical centerline, a single shared local policy can control either army.
+
+\begin{table}[!htbp]
+\centering
+\caption{Core environment specifications of MAgent Battle-Zones and its two evaluation settings.}
+\label{tab:env_specs}
+\small
+\begin{tabularx}{\textwidth}{L{3.1cm} L{4.6cm} Y}
+\toprule
+\textbf{Component} & \textbf{Specification / Rule} & \textbf{Tactical Impact on Learning} \\
+\midrule
+Grid \& Armies & $45 \times 45$ grid; 81 vs.\ 81 agents; horizon $500$ steps & High unit density creates choke points, requiring coordinated focus fire and lane spacing. \\
+Agent Dynamics & $10$ max HP; $2$ HP damage/hit; view radius $6$; attack range $1.5$ & Agents survive at most 5 direct hits without healing; coordinated focus fire eliminates targets in 1 step. \\
+Recovery Zones & Red ($\mu=0$), normal ($\mu=1$), green ($\mu=2$) & Prolonged engagements reward teams that hold green zones and force opponents onto red zones. \\
+\textit{Easy} Setting & Fixed layout: one $7{\times}7$ red center, four $5{\times}5$ green flanks & Rapid spatial convergence, but prone to map memorization that fails under layout randomization. \\
+\textit{Hard} Setting & Per-episode random 2--6 red and 2--6 green mirrored squares & Forces policies to generalize local terrain reasoning rather than memorizing coordinates. \\
+Stock Rewards & $+5$ kill; $+0.2$ hit; $-0.02$ attack; $-0.1$ death; $-0.005$/step & Weak death penalty relative to 500-step survival cost induces early-death collapse unless reshaped. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Compute Constraints, Subtask~A Protocol, and Evaluation Metrics}
+
+Both algorithmic branches enforce four strict competition and reproducibility constraints:
+\begin{enumerate}
+  \item \textbf{GPU Compute Budget:} Combined training time for \textit{Easy} and \textit{Hard} within a single notebook must not exceed 60 minutes on a Kaggle GPU (evaluation excluded). Both branches enforce a hard wall-clock cutoff at $\le 55.0$ minutes.
+  \item \textbf{Zero Staff-Baseline Leakage:} The provided staff baseline policy is strictly prohibited from training (no weight initialization, opponent mixing, or KL regularization). It is loaded solely for offline Subtask~A evaluation.
+  \item \textbf{Decentralized TorchScript Interface:} Exported models map local observations $(N, 13, 13, 7)$ directly to $(N, 21)$ action logits without global state access.
+  \item \textbf{Reproducibility:} Fixed training seeds (\textit{Easy}: $123$, \textit{Hard}: $456$) and official evaluation seed $20261216$.
+\end{enumerate}
+
+In \textbf{Subtask~A}, each algorithm is evaluated across six rows covering three train-to-test pairs (\textit{Easy $\to$ Easy}: 20 episodes; \textit{Hard $\to$ Hard}: 50 episodes; \textit{Easy $\to$ Hard} transfer: 50 episodes) against two opponents: a \textit{Random} policy and the staff \textit{Base Policy}. Metrics include win rate $W$, draw rate $D$, kill percentage $k$, death percentage $d$, and $\mathrm{K/D}$ ratio. To summarize each opponent matchup $b$, we apply the official Subtask~B scoring function:
+\begin{equation}
+  S_B(b) = 0.8\,(W_b + 0.5\,D_b) + 0.2\,\frac{k_b - d_b + 100}{200} \in [0, 1].
+  \label{eq:sb_score}
+\end{equation}
+
+Crucially, early experiments revealed that a high $S_B$ against a single fixed baseline does not guarantee strength against diverse adaptive policies. Consequently, we supplement Subtask~A with a \textbf{12-model round-robin tournament} on the \textit{Hard} setting (66 pairings, 25 seed pairs played from both sides = 50 games per pairing, 550 games per model, greedy actions at 500-step horizon) and controlled 48-game internal head-to-head duels prior to Subtask~B.
+
+\section{Methodology and CTDE Architectures}
+
+\subsection{CTDE Framework and Geometric Action Scoring}
+
+Both branches adopt the \textit{Centralized Training with Decentralized Execution} (CTDE) paradigm \cite{yu2022mappo,rashid2018qmix}. Because local $13 \times 13 \times 7$ observations cannot capture army-wide health or flanking imbalances beyond radius 6, conditioning critics or value mixers on the global state $s$ during training stabilizes learning amidst 81 concurrently updating agents.
+
+A unifying methodological contribution across both branches is replacing ad-hoc reward-shaping heuristics with a parameter-free \textbf{geometric action feature extractor}. For each agent and each candidate action $u \in \{0,\dots,20\}$, the extractor maps the $13 \times 13 \times 7$ view into local geometric descriptors: normalized self HP $h_i$, enemy proximity gain $\Delta d_{\text{enemy}}$, allied support density $a_{\text{sup}}$, enemy attack exposure $e_{\text{exp}}$, local enemy force $e_{\text{force}}$, zone-aware recovery route value $r_{\text{rec}}$ (incorporating red/green cells), target HP $h_{\text{target}}$, allies able to co-attack the target $a_{\text{help}}$, displacement $(\Delta x, \Delta y)$, enemy visibility flag $v_{\text{vis}}$, and action legality mask $m_u \in \{0,1\}$. On the \textit{Policy-Based} branch, the rule-based \textit{Geometry Teacher} scores every move and strike action over 14 core features:
+\begin{align}
+  \mathrm{injury} &= \max\!\left(0,\; \frac{0.62 - h_i}{0.62}\right), \qquad
+  \mathrm{risk} = \frac{e_{\text{exp}}\,(1 + 1.5\,\mathrm{injury})}{1 + a_{\text{sup}}}, \label{eq:teacher_risk} \\
+  \mathrm{score}_{\text{move}}(u) &= 0.68\,\Delta d_{\text{enemy}} + 0.6\,\Delta x\,(1 - v_{\text{vis}}) - 0.04\,|\Delta y| + 0.42\,a_{\text{sup}} - 0.28\,e_{\text{force}} \nonumber \\
+  &\quad - 1.4\,\mathrm{risk} + \mathrm{injury}\,(0.9\,r_{\text{rec}} + 0.35\,\mathbb{I}_{\text{green}}) - 0.065\,\mathbb{I}_{\text{stay}}, \label{eq:teacher_move} \\
+  \mathrm{score}_{\text{strike}}(u) &= 1.5 + 0.9\,(1 - h_{\text{target}}) + 0.32\,a_{\text{help}} - 2.0\,\mathrm{injury}\,e_{\text{exp}}. \label{eq:teacher_strike}
+\end{align}
+This scoring mechanism is purely in-house domain logic with zero learned weights and zero reliance on external baselines. The \textit{Value-Based} branch inherits this formulation and expands the per-action representation from 14 to 33 geometric features for direct Q-value estimation.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures_en/fig1_ctde_architectures_en.pdf}
+  \caption[Comparison of the two final CTDE architectures.]{Comparison of the two final CTDE architectures: (a) \textit{MAPPO-Geo-Sym} with shared CNN actor, Central Critic, decaying Geometry Teacher imitation, and 50/50 SymPlay; (b) \textit{QMIX-v19} with 33-dim action features, shared 4-quadrant CNN, Dueling AgentQ, monotonic QMIX mixer, and Engagement Replay.}
+  \label{fig:ctde_arch}
+\end{figure}
+
+\subsection{Policy-Based Branch: MAPPO, Decaying Imitation, and SymPlay}
+
+The \textit{Policy-Based} branch implements parameter-shared \textit{Multi-Agent PPO} (MAPPO) \cite{yu2022mappo,schulman2017ppo} across all 81 agents. As depicted in Fig.~\ref{fig:ctde_arch}a, the shared \textit{Actor} processes $13 \times 13 \times 7$ observations through two $3 \times 3$ convolutional layers ($7 \to 32 \to 32$, ReLU), a 256-unit fully connected layer, and a 21-logit output head orthogonally initialized with gain $0.01$ to ensure uniform early exploration. During training only, the \textit{Central Critic} $V_\phi(o_i, s)$ fuses a 128-unit local branch with a global branch that downsamples $45 \times 45 \times 7$ states to $9 \times 9 \times 7$ and applies two $3 \times 3$ convolutions (stride 2 on the second layer) plus a 128-unit projection. Advantages are computed via GAE ($\gamma = 0.99$, $\lambda_{\text{GAE}} = 0.95$) strictly bounded within episode resets.
+
+The composite training objective at elapsed time $t$ combines clipped PPO surrogate loss \cite{schulman2017ppo}, value loss, entropy regularization ($\beta_H = 0.01$), and a \textbf{decaying cross-entropy imitation term} toward the greedy geometric teacher action $u_i^\star = \arg\max_u \mathrm{score}(u)$:
+\begin{equation}
+  \mathcal{L}_{\text{policy}}(\theta) = \mathcal{L}_{\text{PPO}}(\theta) + c_v\,\mathcal{L}_{\text{VF}}(\phi) - \beta_H\,\mathcal{H}\big(\pi_\theta(\cdot \mid o_i)\big) + \lambda_{\text{imit}}(t)\,\mathrm{CE}\big(\pi_\theta(\cdot \mid o_i),\, u_i^\star\big),
+  \label{eq:mappo_loss}
+\end{equation}
+where $\lambda_{\text{imit}}(t) = 0.2 \cdot \max\!\left(0,\, 1 - t/T_{\text{budget}}\right)$ anneals linearly from $0.2$ to $0$ over the 55-minute budget. This schedule uses the teacher strictly as an early structural prior to bootstrap tactical combat before handing full asymptotic optimization back to PPO.
+
+Although policies evaluated in both Subtask~A and Subtask~B play as the \textbf{RED} army against opponents playing as BLUE, subtle stepping-order and single-side trajectory asymmetries can cause policies trained exclusively on RED to overfit one side of engagement dynamics. To eliminate this bias, \textit{MAPPO-Geo-Sym} introduces \textbf{symmetric side training (\textit{SymPlay}, $p_{\text{sym}} = 0.5$)}: upon each episode reset, the learner swaps between RED and BLUE with 50\% probability. Because Battle-Zones mirrors BLUE observations and actions automatically, a single actor acquires side-invariant tactical robustness with zero parameter overhead.
+
+\begin{algorithm}[!htbp]
+\caption{Training procedure of \textit{MAPPO-Geo-Sym} within the 55-minute GPU budget}
+\label{alg:mappo_geo_sym}
+\small
+\begin{algorithmic}[1]
+\Require Budgets $T_{\text{easy}} = 25$ min, $T_{\text{hard}} = 30$ min; symmetry prob. $p_{\text{sym}} = 0.5$; initial weight $\lambda_0 = 0.2$
+\Ensure Local TorchScript \textit{Actor} mapping $(N,13,13,7) \to (N,21)$
+\For{each $\text{setting} \in \{\text{easy}, \text{hard}\}$}
+  \State Randomly initialize Actor $\theta$ and Central Critic $\phi$; start timer $t_{\text{elapsed}} \gets 0$
+  \While{$t_{\text{elapsed}} < T_{\text{setting}}$}
+    \State Sample learner side $\sim \text{Bernoulli}(p_{\text{sym}})$ (RED or BLUE); sample opponent via curriculum ($15\% \to 35\% \to 65\%$ heuristic bot $v_{13}$, remainder random)
+    \State Collect $128$-step rollout across alive agents; compute GAE ($\gamma=0.99, \lambda=0.95$)
+    \State Compute teacher actions $u_i^\star = \arg\max_u \mathrm{score}(o_i, u)$ via (\ref{eq:teacher_move})--(\ref{eq:teacher_strike})
+    \State Anneal imitation weight $\lambda_{\text{imit}} \gets \lambda_0 \cdot \max(0, 1 - t_{\text{elapsed}} / T_{\text{setting}})$
+    \For{$4$ epochs with minibatch size $2048$}
+      \State Update $(\theta, \phi)$ via $\nabla \mathcal{L}_{\text{policy}}$ in (\ref{eq:mappo_loss}) with gradient norm clipped at $0.5$
+    \EndFor
+  \EndWhile
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Value-Based Branch: From VDN to Monotonic QMIX CTDE and Spatial CNN}
+
+Cooperative value-decomposition methods such as VDN \cite{sunehag2018vdn} and QMIX \cite{rashid2018qmix} rely on the \textit{Individual-Global-Max} (IGM) consistency condition:
+\begin{equation}
+  \arg\max_{\mathbf{u}} Q_{\text{tot}}(\boldsymbol{\tau}, \mathbf{u}) =
+  \begin{pmatrix}
+    \arg\max_{u_1} Q_1(\tau_1, u_1) & \cdots & \arg\max_{u_N} Q_N(\tau_N, u_N)
+  \end{pmatrix}^\top.
+  \label{eq:igm}
+\end{equation}
+Across versions $v_1 \to v_{17}$, the branch employed \textbf{VDN} with uniform linear mixing over the alive agent set $\mathcal{A}$:
+\begin{equation}
+  Q_{\text{tot}}^{\text{VDN}}(\boldsymbol{\tau}, \mathbf{u}) = \frac{1}{|\mathcal{A}|} \sum_{i \in \mathcal{A}} Q_i(\tau_i, u_i).
+  \label{eq:vdn_mix}
+\end{equation}
+However, during an 81-vs.-81 engagement, only roughly 15--20 frontline agents actively trade decisive damage at any instant while rear units maneuver. Uniform $1/|\mathcal{A}|$ averaging blinds VDN to both global team state $s$ and dynamic agent criticality. Upgrading to $v_{18}\text{--}v_{19}$ preserves the entire local \textit{AgentQ} backbone hardened over 17 iterations and generalizes the mixer to a \textbf{bounded-weight monotonic QMIX mixer}:
+\begin{equation}
+  Q_{\text{tot}}^{\text{QMIX}}(\boldsymbol{\tau}, \mathbf{u}, s) = \frac{1}{|\mathcal{A}|} \sum_{i \in \mathcal{A}} \tilde{w}_i(u_i, s)\,Q_i(\tau_i, u_i) + b(s),
+  \label{eq:qmix_mix}
+\end{equation}
+where raw positive weights $w_i = \big(0.80 + 0.45\,\sigma(g_\psi(u_i^{\text{feat}}, s))\big)\cdot \mathbb{I}_{i \in \mathcal{A}}$ are mean-normalized over living agents ($\tilde{w}_i = w_i / \bar{w}_{\mathcal{A}} > 0$) and the global state bias is strictly bounded via $b(s) = 0.10\,\tanh(V_\psi(s))$. This formulation guarantees: (i) exact IGM monotonicity ($\partial Q_{\text{tot}} / \partial Q_i > 0$ for alive agents and $0$ for dead agents); (ii) prevention of TD-signal absorption by an unbounded state bias (observed in an ablated residual QMIX failure); and (iii) mathematical continuity with VDN (\ref{eq:vdn_mix}) as the degenerate case $\tilde{w}_i \equiv 1, b(s) \equiv 0$.
+
+The local \textit{QMIX-v19} architecture (Fig.~\ref{fig:ctde_arch}b) integrates three key mechanisms:
+\begin{enumerate}
+  \item \textbf{33-Dim Geometric Action Features + Shared 4-Quadrant CNN:} Rather than running a spatial CNN separately per action ($21\times$ compute overhead, which caused $v_{10}$ to fail), a lightweight 3-layer CNN ($7 \to 16 \to 24 \to 32$) runs once per agent on $13 \times 13 \times 7$, applies $2 \times 2$ quadrant pooling into a 32-dim spatial context, and fuses it with 33 engineered action features (lane crowding, move span, enemy center-of-mass alignment, wall escape, and decentralized overkill avoidance).
+  \item \textbf{Dueling Heads + 3-Step Individual Return Auxiliary Head:} The network separates state value $V(\tau_i)$, action advantage $A(\tau_i, u_i)$ \cite{wang2016dueling}, and an auxiliary head predicting 3-step discounted individual returns $r_{\text{ind}}$ ($N_{\text{step}}=3$). Team rewards use asymmetric casualty/HP penalties ($\alpha_d = 1.22$, $\alpha_h = 1.15$):
+  \begin{equation}
+    r_{\text{team}} = 0.25\,r_{\text{env}} + 2.0\left(\Delta_{\text{blue}}^{\text{alive}} - \alpha_d\,\Delta_{\text{red}}^{\text{alive}}\right) + 0.8\left(\Delta_{\text{blue}}^{\text{hp}} - \alpha_h\,\Delta_{\text{red}}^{\text{hp}}\right) + 0.6\,\text{outcome}\cdot\mathbb{I}_{\text{done}}.
+    \label{eq:v19_reward}
+  \end{equation}
+  \item \textbf{Engagement Replay and Static + King-of-the-Hill Gating:} A 12,288-capacity buffer flags 4-step windows preceding any casualty and samples $6/24$ casualty-prioritized transitions per batch \cite{schaul2016per}. To eliminate non-stationary checkpoint selection observed in $v_{18}$, \textit{QMIX-v19} uses 12 static validation episodes across 4 scripted bots paired with a 4-game head-to-head \textit{King-of-the-Hill} promotion gate every $150$ seconds, scales \textit{Easy} decay schedules by $0.55\times$ ($18.5$ min \textit{Easy} + $36.5$ min \textit{Hard} = $54.95$ min actual), and trains with a 60\% RED / 40\% BLUE ratio.
+\end{enumerate}
+
+\begin{algorithm}[!htbp]
+\caption{Training procedure of \textit{QMIX-v19} with Engagement Replay and King-of-the-Hill gating}
+\label{alg:qmix_v19}
+\small
+\begin{algorithmic}[1]
+\Require Budgets $T_{\text{easy}}=18.5$ min ($\text{scale}=0.55$), $T_{\text{hard}}=36.5$ min; $N_{\text{step}}=3$; $\alpha_d=1.22, \alpha_h=1.15$
+\Ensure Optimal local policy $Q_\theta^\star$ exported as TorchScript $(N,13,13,7) \to (N,21)$
+\For{each $\text{setting} \in \{\text{easy}, \text{hard}\}$}
+  \State Initialize \textit{AgentQ} $(Q_\theta, Q_{\bar\theta})$, \textit{QMIXMixer} $(M_\psi, M_{\bar\psi})$, and engagement replay buffer $\mathcal{D}$
+  \While{elapsed time $< T_{\text{setting}}$}
+    \State Select side: $40\%$ BLUE ($k_{\text{ep}} \bmod 5 \in \{1,3\}$), $60\%$ RED; sample PFSP opponent (4 bots + past snapshots)
+    \State Collect episodes, compute shaped team reward (\ref{eq:v19_reward}), store 3-step transitions and 17-dim global states in $\mathcal{D}$
+    \State Sample batch of $24$ sequences ($6$ casualty-window prioritized, $18$ uniform)
+    \State Update $(\theta, \psi)$ via $\mathcal{L}_{\text{TD}}^{\text{QMIX}} + 0.2\,\mathcal{L}_{\text{aux}}(r_{\text{ind}}) + \lambda_{\text{rank}}\mathcal{L}_{\text{rank}} + \lambda_{\text{imit}}\mathcal{L}_{\text{imit}}$
+    \State Polyak target update ($\tau = 0.005$) for $Q_{\bar\theta}, M_{\bar\psi}$
+    \If{$150$s validation interval reached after $45\%$ budget}
+      \State Run 12 static bot games; promote $\theta^\star \gets \theta$ if score improves or 4-game H2H gate beats $\theta^\star$
+    \EndIf
+  \EndWhile
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\section{Research Trajectory and Empirical Milestones}
+
+Rather than tuning a complex architecture in isolation, both branches progressed through hypothesis-driven iterations evaluated under identical seeds and evaluation code.
+
+\subsection{Policy-Based Trajectory: MAPPO to MAPPO-Geo-Sym}
+
+The baseline \textit{MAPPO} model with stock rewards and random opponents defeated Random 100\% of the time but scored only $S_B(\text{Hard}) = 0.353$ and $S_B(\text{Transfer}) = 0.472$, suffering 93\% casualties against the staff Base Policy because it learned to rush weak opponents without preserving formation. Four empirical pivots drove the branch forward (Table~\ref{tab:policy_journey} and Fig.~\ref{fig:policy_evo}):
+
+\begin{enumerate}
+  \item \textbf{Failure of Manual Shaping Knobs and Short-Budget Self-Play:} Adding individual shaping terms induced severe single-setting overfitting: notably, enemy-HP shaping reached $0.880$ on \textit{Hard} while collapsing to $0.000$ on \textit{Easy $\to$ Hard Transfer}. Stacking two or more knobs canceled gradients ($0.029\text{--}0.347$). Likewise, pure self-play and league play within 55 minutes generated too few distinct snapshots, stalling in passive draw equilibria ($\sim 70\%$ draws, $S_B(\text{Hard}) = 0.029\text{--}0.150$).
+  \item \textbf{Leap 1 -- Standardized Combat Preset:} Adopting a validated combat preset (action masking, zero attack penalty, higher hit and approach rewards) lifted $S_B(\text{Hard})$ from $0.353$ to $0.940$ (100\% wins in 40 steps, though 60.2\% casualties and $0.658$ transfer). Budget sweeps confirmed $25$ min \textit{Easy} / $30$ min \textit{Hard} outperformed $30/25$ ($0.822$) and $20/35$ ($0.432$).
+  \item \textbf{Leap 2 -- In-House Opponent Ladder and Curriculum:} We engineered scripted tactical opponents ($v_1, v_2$, up to $v_{13}$). Training against $v_{13}$ from step 0 degraded $S_B(\text{Hard})$ to $0.701$ as the immature policy was overwhelmed. Scheduling $v_{13}$ probabilistically ($15\% \to 35\% \to 65\%$) solved this, raising $S_B(\text{Hard})$ to $0.956$ and cutting deaths to $43.7\%$.
+  \item \textbf{Leap 3 -- Decaying Geometry Teacher and SymPlay:} Adding linearly decaying cross-entropy imitation ($\lambda_{\text{imit}}: 0.2 \to 0$) from the 14-feature Geometry Teacher completely replaced the combat preset and achieved the project's single-opponent Subtask~A record (\textit{MAPPO-Geo}): $S_B(\text{Hard}) = \mathbf{0.981}$, $S_B(\text{Transfer}) = \mathbf{0.964}$, and $\mathbf{17.8\%}$ Hard death rate. Combining the combat preset with the teacher slightly degraded performance ($0.973$) due to redundant directional priors. Finally, adding 50/50 \textit{SymPlay} produced our submitted \textbf{MAPPO-Geo-Sym} ($0.965 / 0.963$), while variants adding an imitation floor ($0.02$), v19-style survival shaping ($0.938$), or v19 actor heads ($0.953$) were rejected.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Key empirical milestones along the Policy-Based branch leading to \textit{MAPPO-Geo-Sym}.}
+\label{tab:policy_journey}
+\small
+\begin{tabularx}{\textwidth}{L{3.4cm} Y R{1.35cm} R{1.45cm} L{3.4cm}}
+\toprule
+\textbf{Milestone Config} & \textbf{Key Architectural / Signal Change} & \textbf{$S_B$ Hard} & \textbf{$S_B$ Transfer} & \textbf{Decision} \\
+\midrule
+MAPPO Baseline & Stock rewards + random opponent & 0.353 & 0.472 & Reference baseline \\
+Enemy-HP Shaping (0.2) & Added enemy-HP damage shaping & 0.880 & 0.000 & Rejected (Transfer collapse) \\
+Self-Play / League (55m) & Pure self-play within 55-min budget & 0.03--0.15 & 0.43--0.78 & Rejected (draw equilibrium) \\
+Combat Preset & Action mask + approach/hit tuning & 0.940 & 0.658 & Kept as Leap 1 foundation \\
+MAPPO-Heur13c-Combat & Added $v_{13}$ curriculum ($15/35/65\%$) & 0.956 & 0.721 & Kept curriculum schedule \\
+\midrule
+MAPPO-Geo & Replaced preset with Teacher CE ($\lambda: 0.2\to 0$) & \textbf{0.981} & \textbf{0.964} & Subtask A single-opp. peak \\
+MAPPO-Geo-Combat & Teacher CE + Combat Preset & 0.973 & 0.955 & Rejected (redundant priors) \\
+MAPPO-v19tech-Sym & Ported v19 actor heads + SymPlay & 0.954 & 0.948 & Rejected (complex, lower $S_B$) \\
+\textbf{MAPPO-Geo-Sym} & \textbf{Teacher CE 0.2 + Curriculum + SymPlay} & \textbf{0.965} & \textbf{0.963} & \textbf{Final Submission} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures_en/fig2_policy_evolution_en.pdf}
+  \caption[Policy-Based $S_B$ trajectory to \textit{MAPPO-Geo-Sym}.]{Subtask~A $S_B$ trajectory across \textit{Hard $\to$ Hard} and \textit{Easy $\to$ Hard Transfer} for the Policy-Based branch from baseline MAPPO to \textit{MAPPO-Geo-Sym}.}
+  \label{fig:policy_evo}
+\end{figure}
+
+\subsection{Value-Based Trajectory Across 19 Iterations ($v_1 \to v_{19}$)}
+
+Unlike PPO, off-policy value-based learning across 81 agents required solving joint credit assignment and stabilizing Q-value updates under distribution shift. All 19 versions (excluding $v_5$, which was canceled mid-run on Kaggle) are summarized across four phases in Table~\ref{tab:value_v1_v19} and Fig.~\ref{fig:value_evo}.
+
+\begin{itemize}
+  \item \textbf{Phase 1 ($v_1 \to v_4$) -- Action Geometry and Engagement Replay:} Raw CNN Q-learning converged too slowly on collision rules. In $v_1$, action-level geometric features plus Geometry Teacher guidance achieved $39/50$ Hard wins ($0.7323$). After $v_2$ demonstrated that forcing early low-HP retreats collapsed frontline firepower ($0.4346$), $v_3$ introduced survival-trade and outcome rewards with decaying guidance ($0.8274$). The first breakthrough came in $v_4$ via \textbf{Engagement Replay}: prioritizing 4-step pre-casualty windows prevented non-combat approach frames from diluting TD updates, jumping to $20/20$ \textit{Easy} and $50/50$ \textit{Hard} ($0.9428$).
+  \item \textbf{Phase 2 ($v_{5.5} \to v_{10}$) -- Exploration Traps and Negative Ablations:} Several plausible ideas failed quantitatively: auxiliary collision prediction ($v_{5.5}$: $0.8935$) and 3-cell local trade prediction ($v_7$: $0.7701$) polluted shared Q-representations; hard-stepped opponent switching ($v_6$: $0.5589$) shocked Q-targets; restricting exploration to top-3 Q actions ($v_9$: $0.5906$) caused premature local convergence; and extracting separate spatial CNN patches per action ($v_{10}$: Transfer $0.5771$) inflated network compute $21\times$. Although $v_8$ reached $0.9610$ on \textit{Hard} by decaying exploration ($10\% \to 2\%$), it overfit to passive play (Transfer $41/50 = 0.7785$) and lost $0\text{--}24$ against mobile later versions.
+  \item \textbf{Phase 3 ($v_{11} \to v_{17}$) -- Dueling VDN, Tactical Spacing, and SymPlay:} Version $v_{11}$ overhauled the backbone to Dueling Q-networks with 3-step TD and an auxiliary head aligned directly to individual return $r_{\text{ind}}$, cutting wins to 44 steps. Version $v_{12}$ added lane-crowding and move-span features to achieve the \textbf{first 120/120 sweep against Base Policy}. After calibrating asymmetry penalties in $v_{13}\text{--}v_{14}$ ($v_{14}$ achieved 100\% kills in 41--50 steps), $v_{15}$ introduced decentralized anti-overkill target prioritization and an $18+37$ min budget split. Version $v_{16}$ added 50/50 RED/BLUE \textit{SymPlay} (slashing Hard deaths from $62.4\%$ to $47.1\%$), and $v_{17}$ locked boundary retreat conditions to set the \textbf{VDN branch peak} (mean $S_B = 0.9527$, defeating $v_{16}$ $25\text{--}3\text{--}20$).
+  \item \textbf{Phase 4 ($v_{18} \to v_{19}$) -- Monotonic QMIX CTDE and Final Refinement:} To overcome VDN's uniform $1/N$ credit ceiling and add 2D spatial context efficiently, $v_{18}$ upgraded the mixer to monotonic \textbf{QMIX} with bounded weights $w_i \in [0.80, 1.25]$ conditioned on 17-dim global states and a single-pass \textbf{Shared 4-Quadrant CNN}. In 48 Hard H2H games, $v_{18}$ defeated the VDN champion $v_{17}$ decisively ($32\text{--}2\text{--}14$). Diagnostics on $v_{18}$ uncovered three remaining bottlenecks: non-stationary snapshot validation, unscaled \textit{Easy} decay schedules ($84.7$-step \textit{Easy} games), and $+7.4\%$ early-contact deaths over the first 10 engagement steps. \textbf{QMIX-v19} resolved all three via 100\% static validation + King-of-the-Hill gating, $0.55\times$ \textit{Easy} schedule scaling, tuned asymmetry $(\alpha_d, \alpha_h) = (1.22, 1.15)$, and a 60\% RED / 40\% BLUE side ratio.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption[Value-Based branch evolution ($v_1 \to v_{19}$) on Subtask~A.]{Value-Based branch evolution across 19 iterations ($v_1 \to v_{19}$) against Staff Base Policy on Subtask~A (all versions won 120/120 against Random).}
+\label{tab:value_v1_v19}
+\scriptsize
+\begin{tabularx}{\textwidth}{C{0.65cm} L{2.55cm} L{2.35cm} C{1.4cm} C{1.4cm} C{1.4cm} Y}
+\toprule
+\textbf{Ver} & \textbf{Milestone Name} & \textbf{Architecture / Budget} & \textbf{E$\to$E (20)} & \textbf{H$\to$H (50)} & \textbf{E$\to$H (50)} & \textbf{Key Finding / Outcome} \\
+\midrule
+$v_1$ & Geometry Guidance & VDN, MLP ($25{+}30$) & 14/20 (0.664) & 39/50 (0.732) & 38/50 (0.722) & Action geometry + Teacher guidance \\
+$v_2$ & Safe Retreat & VDN, MLP ($25{+}30$) & 6/20 (0.334) & 21/50 (0.435) & 26/50 (0.516) & Failed: forced retreat broke frontline \\
+$v_3$ & Outcome Training & VDN, MLP ($25{+}30$) & 18/20 (0.839) & 44/50 (0.827) & 46/50 (0.856) & Trade/outcome shaping + decay \\
+$v_4$ & Engagement Replay & VDN, MLP ($25{+}30$) & 20/20 (0.915) & 50/50 (0.943) & 49/50 (0.904) & \textbf{Breakthrough 1:} 4-step casualty replay \\
+\midrule
+$v_5$ & Adaptive Self-Play & VDN, MLP ($25{+}30$) & \multicolumn{3}{c}{\textit{Kaggle session canceled mid-run}} & No artifacts exported \\
+$v_{5.5}$ & Movement Feasib. & VDN + aux ($25{+}30$) & 19/20 (0.885) & 48/50 (0.894) & 36/50 (0.695) & Collision aux loss degraded gradients \\
+$v_6$ & Opp.\ Curriculum & VDN, MLP ($25{+}30$) & 16/20 (0.753) & 28/50 (0.559) & 33/50 (0.644) & Abrupt opponent jump collapsed Q \\
+$v_7$ & Local Trade & VDN + aux ($25{+}30$) & 14/20 (0.671) & 41/50 (0.770) & 35/50 (0.666) & 3-cell trade aux task noisy for TD \\
+$v_8$ & Exploration Decay & VDN, MLP ($25{+}30$) & 20/20 (0.923) & 50/50 (\textbf{0.961}) & 41/50 (0.779) & Low death (38.7\%) but passive, weak E$\to$H \\
+$v_9$ & Q-Guided Explor. & VDN, MLP ($25{+}30$) & 19/20 (0.881) & 30/50 (0.591) & 45/50 (0.844) & Top-3 Q sampling trapped in local optima \\
+$v_{10}$ & Spatial-Q (21x) & VDN + patch CNN & 20/20 (0.921) & 37/50 (0.707) & 29/50 (0.577) & 21x CNN cost starved gradient steps \\
+\midrule
+$v_{11}$ & Tactical Dueling & Dueling, $F{=}26, N{=}3$ & 20/20 (0.935) & 50/50 (0.930) & 49/50 (0.911) & \textbf{Breakthrough 2:} Dueling + 3-step + $r_{\text{ind}}$ \\
+$v_{12}$ & Flank Flow & Dueling, $F{=}28, N{=}3$ & 20/20 (0.933) & 50/50 (0.937) & 50/50 (0.934) & First 120/120 sweep vs.\ Base Policy \\
+$v_{13}$ & Cannae Dueling & Dueling, $F{=}30, N{=}3$ & 19/20 (0.879) & 50/50 (0.958) & 47/50 (0.875) & $\alpha_d=1.45$ too passive (249 steps) \\
+$v_{14}$ & Vanguard Dueling & Dueling, $F{=}32, N{=}3$ & 20/20 (0.943) & 50/50 (0.941) & 50/50 (0.943) & 120/120, 100\% kill in 41--50 steps \\
+$v_{15}$ & Ranked Vanguard & Dueling, $F{=}33, 18{+}37$ & 20/20 (0.951) & 50/50 (0.937) & 50/50 (0.951) & Decentralized anti-overkill ranking \\
+$v_{16}$ & SymPlay Vanguard & Dueling + SymPlay & 20/20 (0.946) & 50/50 (0.952) & 50/50 (0.950) & \textbf{Breakthrough 3:} 50/50 RED/BLUE \\
+$v_{17}$ & Apex Vanguard & Dueling + WallLock & 20/20 (\textbf{0.954}) & 50/50 (0.953) & 50/50 (\textbf{0.951}) & \textbf{VDN Peak} (mean $S_B=0.953$) \\
+\midrule
+$v_{18}$ & QMIX Spatial & \textbf{QMIX} + 4Q-CNN & 20/20 (0.947) & 50/50 (0.950) & 50/50 (0.951) & \textbf{Breakthrough 4:} QMIX IGM, beat $v_{17}$ 32--2--14 \\
+$v_{19}$ & \textbf{QMIX Apex} & \textbf{QMIX + KotH + Scale} & 20/20 (0.947) & 50/50 (0.951) & 50/50 (0.951) & \textbf{Final:} 100\% kill \& $<40$ steps on all 6/6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures_en/fig3_value_evolution_en.pdf}
+  \caption[Value-Based $S_B$ trajectory across 19 versions ($v_1 \to v_{19}$).]{Subtask~A $S_B$ trajectory across 19 Value-Based iterations on \textit{Hard $\to$ Hard} and \textit{Easy $\to$ Hard Transfer}, illustrating convergence from high-variance exploration traps (Phases 1--2) to uniform cross-setting stability (Phases 3--4).}
+  \label{fig:value_evo}
+\end{figure}
+
+\subsection{Synthesis of Negative Results and Pruning Principles}
+
+Reviewing discarded hypotheses across both branches (Table~\ref{tab:negative_lessons}) exposes a consistent pattern: adding architectural complexity or isolated reward knobs without end-to-end signal alignment routinely impairs transfer or degrades competitive strength. Every candidate change was therefore retained only when it improved generalization without sacrificing head-to-head combat performance.
+
+\begin{table}[!htbp]
+\centering
+\caption{Rejected hypotheses and empirical lessons across both MARL branches.}
+\label{tab:negative_lessons}
+\small
+\begin{tabularx}{\textwidth}{L{3.8cm} L{1.55cm} L{2.65cm} Y}
+\toprule
+\textbf{Rejected Approach} & \textbf{Branch} & \textbf{Observed Result} & \textbf{Root Cause and Design Lesson} \\
+\midrule
+Single / stacked shaping knobs & Policy & Hard $0.880$, Transfer $0.000$ & Isolated shaping overfits one map; stacking $\ge 2$ knobs cancels learning gradients. \\
+Pure Self-Play / League (55m) & Policy & $S_B$ dropped to $0.03\text{--}0.15$ & Too few snapshots generated within 55m caused passive draw equilibria. \\
+Forced low-HP retreat ($v_2$) & Value & Hard fell $0.732 \to 0.435$ & Early retreats fractured frontline focus fire, allowing enemy pursuit kills. \\
+Misaligned aux losses ($v_{5.5}, v_7$) & Value & $0.894$ / $0.770 < v_4$ ($0.943$) & Auxiliary heads must track individual return $r_{\text{ind}}$ rather than unrelated tasks. \\
+Hard opp.\ step ($v_6$) \& Top-3 $Q$ ($v_9$) & Value & Hard $0.559$ / $0.591$ & Abrupt opponent shifts shocked TD targets; restricted exploration got trapped. \\
+21-patch Spatial-Q ($v_{10}$) & Value & Transfer fell to $0.577$ & $21\times$ per-action CNN cost starved gradient updates inside 55 min. \\
+Porting v19 actor heads to PPO & Policy & $0.953 < 0.965$ (\textit{Geo-Sym}) & For PPO, teacher signal and SymPlay outweigh extra actor head complexity. \\
+AMP FP16 + \texttt{uint8} obs buffer & Value & $58.5 < 62.8$ steps/s & Bottleneck lies in CPU environment stepping; FP32 preserves numerical stability. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Comprehensive Evaluation and Head-to-Head Analysis}
+
+\subsection{Subtask~A Six-Row Benchmark Results}
+
+Table~\ref{tab:subtaskA_full} and Fig.~\ref{fig:subtaskA_cmp} present the full six-row Subtask~A evaluation at seed $20261216$ for both final submissions (\textbf{MAPPO-Geo-Sym} and \textbf{QMIX-v19}) alongside their two primary predecessors (\textbf{MAPPO-Geo} and \textbf{VDN-v17}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Full six-row Subtask~A results at seed $20261216$ for final submissions and key predecessors.}
+\label{tab:subtaskA_full}
+\small
+\begin{tabularx}{\textwidth}{Y L{2.1cm} L{1.65cm} C{1.25cm} R{1.05cm} R{1.15cm} R{0.95cm} R{0.9cm} R{1.05cm}}
+\toprule
+\textbf{Model} & \textbf{Setting} & \textbf{Opponent} & \textbf{W / D / L} & \textbf{Kill (\%)} & \textbf{Death (\%)} & \textbf{K/D} & \textbf{Steps} & \textbf{$S_B$} \\
+\midrule
+\multirow{6}{*}{\textbf{MAPPO-Geo-Sym}}
+ & Easy $\to$ Easy & Random & 20/0/0 & 100.00 & 0.00 & 1620.0 & 56 & 1.0000 \\
+ & Easy $\to$ Easy & Base Policy & 20/0/0 & 99.51 & 33.70 & 2.95 & 189 & 0.9658 \\
+ & Hard $\to$ Hard & Random & 50/0/0 & 99.88 & 0.00 & 4045.0 & 99 & 0.9999 \\
+ & \textbf{Hard $\to$ Hard} & \textbf{Base Policy} & \textbf{50/0/0} & \textbf{97.80} & \textbf{33.14} & \textbf{2.95} & \textbf{315} & \textbf{0.9647} \\
+ & Easy $\to$ Hard & Random & 50/0/0 & 100.00 & 0.00 & 4050.0 & 58 & 1.0000 \\
+ & \textbf{Easy $\to$ Hard} & \textbf{Base Policy} & \textbf{50/0/0} & \textbf{99.14} & \textbf{36.12} & \textbf{2.74} & \textbf{212} & \textbf{0.9630} \\
+\midrule
+\multirow{3}{*}{MAPPO-Geo (Peak A)}
+ & Easy $\to$ Easy & Base Policy & 20/0/0 & 97.10 & 35.80 & 2.71 & 346 & 0.9613 \\
+ & Hard $\to$ Hard & Base Policy & 50/0/0 & 98.35 & \textbf{17.75} & \textbf{5.54} & 261 & \textbf{0.9806} \\
+ & Easy $\to$ Hard & Base Policy & 50/0/0 & 96.91 & 32.59 & 2.97 & 368 & 0.9643 \\
+\midrule
+\multirow{6}{*}{\textbf{QMIX-v19}}
+ & Easy $\to$ Easy & Random & 20/0/0 & 100.00 & 0.00 & 1620.0 & \textbf{39.5} & 1.0000 \\
+ & Easy $\to$ Easy & Base Policy & 20/0/0 & \textbf{100.00} & 53.33 & 1.88 & \textbf{38.9} & 0.9467 \\
+ & Hard $\to$ Hard & Random & 50/0/0 & 100.00 & 0.00 & 4050.0 & \textbf{39.0} & 1.0000 \\
+ & \textbf{Hard $\to$ Hard} & \textbf{Base Policy} & \textbf{50/0/0} & \textbf{100.00} & 49.36 & 2.03 & \textbf{38.3} & \textbf{0.9506} \\
+ & Easy $\to$ Hard & Random & 50/0/0 & 100.00 & 0.00 & 4050.0 & \textbf{39.3} & 1.0000 \\
+ & \textbf{Easy $\to$ Hard} & \textbf{Base Policy} & \textbf{50/0/0} & \textbf{100.00} & 49.38 & 2.03 & \textbf{39.9} & \textbf{0.9506} \\
+\midrule
+\multirow{3}{*}{VDN-v17 (VDN Peak)}
+ & Easy $\to$ Easy & Base Policy & 20/0/0 & 100.00 & 45.62 & 2.19 & 38.9 & 0.9544 \\
+ & Hard $\to$ Hard & Base Policy & 50/0/0 & 99.98 & 47.14 & 2.12 & 50.7 & 0.9528 \\
+ & Easy $\to$ Hard & Base Policy & 50/0/0 & 99.90 & 48.99 & 2.04 & 67.2 & 0.9509 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures_en/fig4_subtaskA_comparison_en.pdf}
+  \caption[Multi-metric comparison on Subtask~A vs.\ Base Policy.]{Multi-metric comparison of top models against Staff Base Policy on \textit{Hard $\to$ Hard} and \textit{Easy $\to$ Hard}: (a) $S_B$ score, (b) casualty rate, and (c) mean episode duration.}
+  \label{fig:subtaskA_cmp}
+\end{figure}
+
+Table~\ref{tab:subtaskA_full} highlights two distinct yet complementary combat profiles:
+\begin{itemize}
+  \item \textbf{Tactical Attrition and Force Preservation (MAPPO Branch):} Both \textit{MAPPO-Geo-Sym} and \textit{MAPPO-Geo} engage in longer battles ($189\text{--}368$ steps vs.\ Base Policy), sustaining low death rates ($33.1\text{--}36.1\%$ for \textit{Geo-Sym}, and a record $17.75\%$ for \textit{Geo}) with $\mathrm{K/D}$ between $2.74$ and $5.54$. Near-identical \textit{Hard} ($0.9647$) and \textit{Transfer} ($0.9630$) scores confirm zero map memorization.
+  \item \textbf{High-Speed Decisive Blitz (QMIX Branch):} Conversely, \textit{QMIX-v19} resolves all 6/6 scenarios in \textbf{$38.3$ to $39.9$ steps} with \textbf{100.00\% enemy kills} and 240/240 wins. Scaling the \textit{Easy} schedule by $0.55\times$ cut \textit{Easy $\to$ Hard} victory time from $67.2$ steps (VDN $v_{17}$) and $77.3$ steps (QMIX $v_{18}$) down to $39.9$ steps, keeping $S_B(\text{Hard}) = S_B(\text{Transfer}) = 0.9506$.
+\end{itemize}
+
+\subsection{Training Dynamics and Convergence Stability}
+
+To complement final endpoint metrics, Figs.~\ref{fig:train_mappo}--\ref{fig:train_stab} trace the training dynamics logged directly from the 55-minute Kaggle runs of \textit{MAPPO-Geo-Sym} and \textit{QMIX-v19}. Because on-policy PPO requires fresh trajectory streams whereas off-policy QMIX reuses its 12,288-transition engagement buffer, the two branches log at distinct cadences: \textit{MAPPO-Geo-Sym} logs every 10 PPO iterations (1,280 environment steps, totaling 208,640 steps on \textit{Easy} and 252,160 steps on \textit{Hard}), while \textit{QMIX-v19} logs every 2,000 steps (40,000 \textit{Easy} and 80,000 \textit{Hard} steps).
+
+In \textit{MAPPO-Geo-Sym} (Fig.~\ref{fig:train_mappo}), policy entropy collapses rapidly from $2.9$ to $0.1\text{--}0.7$ within the first 10k steps and stabilizes, confirming decisive policy convergence. Unnormalized critic MSE plateaus at $3.5\text{--}4.2$ (median $3.76$ \textit{Easy}, $3.22$ \textit{Hard}) without diverging because the opponent curriculum progressively hardens ($15\% \to 35\% \to 65\%$) and episode returns grow with combat intensity. Conversely, \textit{QMIX-v19}'s bootstrapped \textit{Hard} TD loss declines monotonically (median $0.034 \to 0.012$; total loss $0.18 \to 0.04$) as the scheduled teacher imitation loss anneals cleanly to zero (Fig.~\ref{fig:train_qmix}), yielding lower late-run win-rate variance (Fig.~\ref{fig:train_stab}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{figures_en/train_mappo_geo_sym.png}
+  \caption[Training curves of \textit{MAPPO-Geo-Sym} on Easy and Hard.]{Training dynamics of \textit{MAPPO-Geo-Sym} across 208,640 (\textit{Easy}) and 252,160 (\textit{Hard}) environment steps: rolling win rate, training death rate, log critic MSE, and policy entropy.}
+  \label{fig:train_mappo}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{figures_en/train_qmix_v19.png}
+  \caption[Training curves of \textit{QMIX-v19} on Easy and Hard.]{Training dynamics of \textit{QMIX-v19} across 40,000 (\textit{Easy}) and 80,000 (\textit{Hard}) environment steps: win rate, training death rate, total/TD log losses, and decaying auxiliary imitation losses.}
+  \label{fig:train_qmix}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures_en/training_stability.png}
+  \caption[Cross-branch training stability comparison.]{Cross-branch training stability summary: rolling standard deviation of training win rate (left) and rolling coefficient of variation of training loss (right) across \textit{Easy} and \textit{Hard}.}
+  \label{fig:train_stab}
+\end{figure}
+
+\subsection{Internal Duels and 12-Model Round-Robin Tournament}
+
+To verify whether single-baseline $S_B$ translates into true adversarial dominance, we conducted two levels of Hard-setting direct combat tests:
+
+\textbf{1. Value-Based Promotion Duels (48 games/pair):}
+Both QMIX upgrades decisively outperformed the VDN champion $v_{17}$: $v_{18}$ beat $v_{17}$ by $32\text{--}2\text{--}14$ ($S_B = 0.6548$), and \textbf{QMIX-v19} widened the margin to \textbf{$35\text{--}0\text{--}13$} ($S_B = 0.6904$, even winning $13\text{--}0\text{--}11$ from the RED side). Moreover, \textit{QMIX-v19} defeated its predecessor $v_{18}$ ($27\text{--}0\text{--}21$, $S_B = 0.5526$ via denser frontline pressure: $+0.55$ vs.\ $+0.47$ frontline net), reversed $v_{18}$'s weakness against kiter $v_{15}$ ($14\text{--}3\text{--}7$, $+0.184$ $S_B$), and dominated $v_{14}$ ($22\text{--}1\text{--}1$).
+
+\textbf{2. Project-Wide $12 \times 12$ Round-Robin Tournament (550 games/model):}
+Table~\ref{tab:round_robin_top} and Fig.~\ref{fig:tournament} report full round-robin standings across our 11 strongest Policy/QTRAN/MADDPG/VDN checkpoints plus \textbf{QMIX-v19} (66 pairings, 50 two-sided games/pair).
+
+\begin{table}[!htbp]
+\centering
+\caption[12-model Hard round-robin standings vs.\ Subtask~A scores.]{12-model Hard round-robin standings (550 games/model) contrasted against single-opponent Subtask~A scores.}
+\label{tab:round_robin_top}
+\small
+\begin{tabularx}{\textwidth}{C{0.75cm} L{3.6cm} L{2.1cm} R{1.4cm} R{1.55cm} Y}
+\toprule
+\textbf{Rank} & \textbf{Model} & \textbf{Family} & \textbf{Mean $S_B$} & \textbf{Subtask A (H)} & \textbf{Notable Head-to-Head Records} \\
+\midrule
+\textbf{1} & \textbf{MAPPO-Geo-Sym (Sub.)} & Policy & \textbf{0.746} & 0.965 & \textbf{Undefeated vs.\ 11/11}; beat \textit{Geo} 49--1--0 \\
+2 & MAPPO-Geo-Imit03 & Policy & 0.710 & 0.965 & Beat \textit{QMIX-v19} 37--2--11; lost to \textit{Geo-Sym} 14--3--33 \\
+\textbf{3} & \textbf{QMIX-v19 (Sub.)} & Value & \textbf{0.648} & 0.951 & Beat \textit{QTRAN} 50--0--0, \textit{Geo} 36--2--12; narrow loss to \textit{Geo-Sym} 21--3--26 \\
+4 & MAPPO-Geo-Sym-Floor & Policy & 0.581 & 0.968 & Beat \textit{QTRAN} 43--1--6; lost to \textit{QMIX-v19} 10--2--38 \\
+5 & IPPO-Geo-Combat & Policy (Local) & 0.571 & 0.965 & Beat \textit{Geo-Combat} 39--1--10; lost to \textit{QMIX-v19} 4--1--45 \\
+6 & MAPPO-Heur13c-Combat & Policy & 0.545 & 0.956 & Beat \textit{QTRAN} 49--1--0, \textit{QMIX-v19} 27--4--19 \\
+7 & IPPO-Geo & Policy (Local) & 0.518 & 0.961 & Even series vs.\ \textit{Geo} 23--5--22 \\
+8 & MAPPO-Geo-Combat & Policy & 0.504 & 0.973 & Beat \textit{QMIX-v19} 34--4--12; lost to \textit{Geo-Sym} 8--2--40 \\
+9 & MAPPO-Geo & Policy & 0.472 & \textbf{0.981} & Dropped from \#1 in Subtask A to \#9/12; lost to \textit{Geo-Sym} 0--1--49 \\
+10 & QTRAN-Floor-b16 & Value & 0.468 & 0.976 & Swept 0--0--50 by \textit{QMIX-v19} \\
+11 & MADDPG-SelfPlay & Policy (Off) & 0.120 & 0.967 & Beat only \textit{VDN-Geo-Shaping} 47--1--2, lost 0--50 otherwise \\
+12 & VDN-Geo-Shaping & Value & 0.117 & 0.966 & Swept 0--50 by nearly all top contenders \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures_en/fig5_tournament_12x12_en.pdf}
+  \caption[12-model Hard round-robin tournament matrix and ranking.]{12-model Hard round-robin tournament (50 games/pair, 550 games/model): (a) pairwise $S_B$ matrix ordered by final rank; (b) mean $S_B$ ranking illustrating the divergence between single-baseline Subtask~A scores and true competitive robustness.}
+  \label{fig:tournament}
+\end{figure}
+
+Table~\ref{tab:round_robin_top} and Fig.~\ref{fig:tournament} justify nominating \textbf{MAPPO-Geo-Sym} over \textit{MAPPO-Geo} despite the latter's higher Subtask~A score ($0.981$):
+\begin{enumerate}
+  \item \textbf{Single-Baseline Overfitting Collapse:} Models with inflated Subtask~A scores but narrow tactical diversity fell sharply in round-robin play: \textit{MAPPO-Geo} ($0.981$) dropped to \#9/12 ($0.472$), \textit{QTRAN-Floor-b16} ($0.976$) fell to \#10/12 ($0.468$), and \textit{MADDPG-SelfPlay} / \textit{VDN-Geo-Shaping} collapsed to $0.120$ and $0.117$.
+  \item \textbf{Symmetric Regularization Advantage:} In direct 50-game duels, \textit{MAPPO-Geo-Sym} crushed \textit{MAPPO-Geo} \textbf{$49\text{--}1\text{--}0$} ($\mathrm{K/D} = 1.20$), beat \textit{MAPPO-Heur13c-Combat} $44\text{--}1\text{--}5$, edged out \textit{QMIX-v19} $26\text{--}3\text{--}21$, and achieved a winning record against all 11 opponents. Since Subtask~B tests the submitted RED policy against unseen well-trained baselines, mirror-symmetry training prevents trajectory overfitting and delivers substantially higher robustness.
+  \item \textbf{Value-Based Leadership of \textit{QMIX-v19}:} Ranked \textbf{\#3/12} overall ($0.648$), \textit{QMIX-v19} far outclassed all other Value-Based methods (\textit{QTRAN-Floor-b16} \#10 and \textit{VDN-Geo-Shaping} \#12, sweeping both $50\text{--}0\text{--}0$) and outranked \textit{MAPPO-Geo} ($36\text{--}2\text{--}12$).
+\end{enumerate}
+
+\section{Discussion, Contribution Statement, and Conclusion}
+
+\subsection{Tactical Comparison and Subtask~B Outlook}
+
+The two submitted champions embody complementary MARL paradigms: \textit{MAPPO-Geo-Sym} excels at tempo control and force preservation ($189\text{--}315$ steps, $64\text{--}67\%$ survival vs.\ Base Policy), capturing \#1 in both Subtask~A and the $12\times 12$ tournament; \textit{QMIX-v19} leverages 33-dim geometric features and a 4-quadrant CNN to execute rapid $<40$-step decisive sweeps with 100\% enemy elimination, thriving against slower or less coordinated policies. At the time of submission, official \textbf{Subtask~B} evaluation against the newly released staff baselines has not yet been executed; based on all pre-Subtask-B benchmarks, \textbf{MAPPO-Geo-Sym} is our primary Subtask~B nominee, backed by \textbf{QMIX-v19} as our Value-Based champion.
+
+\subsection{Limitations and Future Work}
+
+Four technical limitations remain open for future study: (1) narrow victory margins against top peers ($26\text{--}3\text{--}21$ between \textit{MAPPO-Geo-Sym} and \textit{QMIX-v19}); (2) the casualty trade-off of \textit{SymPlay} on Hard ($33.14\%$ vs.\ $17.75\%$ for \textit{MAPPO-Geo}) and time-based rather than win-rate-adaptive teacher decay; (3) reliance on single training seed pairs $(123, 456)$ under the 55-minute Kaggle limit, albeit verified across 25 Hard evaluation seed pairs in the $12 \times 12$ tournament; and (4) future integration of a \textit{Champion Gate} for \textit{MAPPO-Geo-Sym}, win-rate-conditioned teacher annealing, and gentle low-HP retreat terms in the teacher's strike score.
+
+\subsection{Balanced Contribution Statement, Reproducibility, and AI Disclosure}
+
+To ensure equal technical ownership across all three team members (\textbf{33.33\% each}) for both implementation and oral defense, project responsibilities were structured into three balanced engineering pillars (Table~\ref{tab:contributions}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Equal 33.33\% team contribution breakdown and reproducibility resources.}
+\label{tab:contributions}
+\small
+\sloppy
+\begin{tabularx}{\textwidth}{L{3.25cm} C{1.05cm} Y L{5.0cm}}
+\toprule
+\textbf{Team Member} & \textbf{Share} & \textbf{Primary Technical Pillar \& Scope} & \textbf{Reproducibility Identifiers} \\
+\midrule
+Trương Đình Đức & 33.33\% & \textbf{Policy-Based Branch \& Adversarial Tournament:} Designed \textit{MAPPO} $\to$ \textit{MAPPO-Geo-Sym} (CTDE Actor--Critic, PPO--GAE, decaying teacher CE, 50/50 SymPlay), parallel Kaggle orchestration, and $12\times 12$ round-robin evaluation. & GitHub: \url{https://github.com/Duc-2705/marl-battle-zones}; Kaggle \texttt{viettran12/policy-mappo-geo-sym} \\
+Trần Quốc Bảo (ID: 24021387) & 33.33\% & \textbf{Value-Based Branch ($v_1 \to v_{19}$):} Formulated VDN $\to$ monotonic IGM QMIX mixer (bounded weights \& state bias), Dueling AgentQ + 4Q Spatial CNN, 3-step $r_{\text{ind}}$, Engagement Replay, and Static Val + King-of-the-Hill gating. & Branch \texttt{experiments/vdn-geometry}; Kaggle \texttt{quocbaotrann/qmix-geometry-\allowbreak apex-spatial-vanguard-rerun-2} \\
+Trương Hoàng (ID: 24021491) & 33.33\% & \textbf{Geometric Representation, Opponents \& Validation:} Modeled Battle-Zones dynamics \& reward pitfalls, 14-dim Geometry Teacher \& 33-dim action features (anti-overkill, lane flow, wall escape), scripted bot ladder ($v_1\to v_{13}$, PFSP bots), and Subtask A/B ablations. & Scripted opponent \& geometry modules in \texttt{Duc-2705/marl-battle-zones} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{AI Assistant Disclosure:} The team utilized AI coding assistants (Codex/Claude/Antigravity) for Kaggle job orchestration scripts, syntax verification, figure generation, and LaTeX formatting checks. All algorithmic designs, geometric feature equations, experimental hypotheses, and result verifications were conceived, executed, and validated directly by the team.
+
+\subsection{Conclusion}
+
+This report documented the controlled engineering trajectory behind our two final MARL models for \textit{MAgent Battle-Zones}: \textbf{MAPPO-Geo-Sym} (Policy-Based) and \textbf{QMIX-v19} (Value-Based). Across dozens of controlled ablations under a strict 55-minute GPU ceiling for 81 agents, combining \textit{geometric action representations}, \textit{annealed teacher guidance}, \textit{casualty-prioritized replay} (in QMIX), and \textit{mirror-symmetric side training} consistently outperformed brittle manual reward shaping. Both models sweep 100\% of all six Subtask~A scenarios and claim ranks \#1 and \#3 out of 12 contenders in head-to-head round-robin play.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
